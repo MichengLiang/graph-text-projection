@@ -1,8 +1,0 @@
-[#cross-book-xrefs]
-== 跨书引用
-
-同一个工作区里的书可以互相引用。引用另一本文档时，使用 Asciidoctor 的 inter-document xref。
-
-跨书引用写向 AsciiDoc 源文件。转换为 HTML 时，Asciidoctor 会把目标后缀改为输出格式对应的后缀。
-
-被其他书引用的位置建议写显式 ID，例如本章的 `cross-book-xrefs` 和第一章的 `book-boundary`。

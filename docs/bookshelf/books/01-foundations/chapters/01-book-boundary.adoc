@@ -1,8 +1,0 @@
-[#book-boundary]
-== 单本书边界
-
-一本书的边界由 `book.adoc` 集中表达。该入口定义书名、属性、章节顺序、书前内容和书后内容。
-
-在多书工作区中，每本书保留自己的 `book.adoc`。多本书并列存在，互相引用时仍保持各自的书籍边界。
-
-image::assets/images/foundations-map.svg[基础卷结构图]

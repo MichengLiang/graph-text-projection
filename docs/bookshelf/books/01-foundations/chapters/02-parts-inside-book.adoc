@@ -1,8 +1,0 @@
-[#parts-inside-book]
-== 书内 part
-
-AsciiDoc 的 `book` doctype 支持 part。part 是文档标题之后的 level 0 section，也就是继续使用 `=` 标题。
-
-part 适合表达同一本书内部的“第一部”“第二部”“上卷”“下卷”。如果上册和下册需要独立发布，则应拆成两本独立 book。
-
-本书的 `book.adoc` 中，“第一部：单书边界”“第二部：书内结构”“第三部：跨书引用”就是 part。

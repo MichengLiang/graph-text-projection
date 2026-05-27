@@ -1,6 +1,0 @@
-[#upper-foundations]
-== 上册基础
-
-本章作为下册引用的目标，展示上册和下册之间的跨书承接。
-
-image::assets/images/upper-map.svg[上册结构图]

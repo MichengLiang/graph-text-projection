@@ -1,9 +1,0 @@
-== 附录：常用命令
-
-[source,bash]
-----
-pnpm install
-pnpm run build
-----
-
-构建完成后，从 `build/html/catalog.html` 进入书目。

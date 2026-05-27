@@ -1,8 +1,0 @@
-[#reference-foundations]
-== 引用基础结构书
-
-实践工作流可以引用基础结构书中的稳定章节。
-
-参见 xref:{foundations-book}#book-boundary[基础结构书的“单本书边界”]。
-
-该引用写向 AsciiDoc 源文件。转换为 HTML 后，Asciidoctor 会把目标后缀改为 `.html`。

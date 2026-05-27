@@ -1,8 +1,0 @@
-[#future-antora-route]
-== Antora 站点化路线
-
-本示例保持 book-first：每本书有自己的 `book.adoc`，并输出连续 HTML。
-
-当需要站点导航、版本切换、站内搜索、按页面浏览和更强的跨组件引用时，可以研究 Antora。站点化路线可以把每本书映射为 Antora component，把 nav 当作书的目录。
-
-该路线适合更大的文档站；本示例的默认路线仍是多本独立 book 的共享工作区。

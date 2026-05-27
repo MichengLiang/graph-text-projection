@@ -1,8 +1,14 @@
 node_modules/
 build/
+docs/node_modules/
+docs/build/
+docs/tmp/
+packages/*/node_modules/
+packages/*/dist/
+packages/*/coverage/
+packages/*/tmp/
 dist/
 coverage/
-.DS_Store
-
-
 tmp/
+temporary/
+.DS_Store

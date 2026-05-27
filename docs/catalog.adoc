@@ -1,0 +1,19 @@
+= Graph Text Projection
+弥澄亮 <t103ooooo@stu.mju.edu.cn>
+v0.1.0, 2026-05
+:toc: left
+:toclevels: 2
+:icons: font
+:experimental:
+:idprefix:
+:idseparator: -
+
+本目录维护 Graph Text Projection (GTP) 的书籍化规范文档。
+
+== 书目
+
+* xref:books/06-gtp-core/book.adoc[Graph Text Projection (GTP) Core 设计规范]
+
+== 文档边界
+
+本工作区保留 GTP Core 规范书、构建脚本、共享属性和本地测试。`tmp/` 用于临时资料，不进入版本控制。HTML 构建产物位于 `build/`，不进入版本控制。

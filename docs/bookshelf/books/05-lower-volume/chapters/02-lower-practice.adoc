@@ -1,6 +1,0 @@
-[#lower-practice]
-== 下册实践
-
-下册可以有自己的章节、图片、附录和参考资料。它与上册共享工作区依赖，但保持独立书籍边界。
-
-image::assets/images/lower-map.svg[下册结构图]

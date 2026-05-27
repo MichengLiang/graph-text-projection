@@ -1,4 +1,0 @@
-[#lower-opening]
-== 下册开篇
-
-下册延续 xref:{upper-book}#upper-foundations[上册的基础讨论]，并进入实践部分。
