@@ -1,0 +1,57 @@
+[[adapter-contract]]
+== Adapter 合约
+
+Adapter 是 projection request 到 GTP Core 的语义入口。Adapter 读取 source、source result、declared projection kind、projection parameters，以及 query-based source 所需的 query text，按源系统标准解释对象，按 declared projection kind 生成对应 view，分配局部 ID，并输出规范表面或 diagnostics。
+
+GTP Core 不替 Adapter 解释源语义。Adapter 不把源语义隐含在实现内部。源对象进入投影时，Adapter 必须使消费者能够判断对象类型、引用、方向、属性归属和完整性。
+
+=== 输入职责
+
+Adapter 接收 projection request。Projection request 至少包含 source、source result 和 declared projection kind；query-based source 还必须包含 query text。Neo4j Adapter 接收 Neo4j/Cypher query text 与 result。RDF 1.2 Adapter 接收 RDF graph 或 RDF dataset 以及 projection kind。SPARQL 1.2 Adapter 接收 SPARQL query text 与 query result，并在需要解释 RDF term、graph 或 dataset 时调用 RDF 1.2 Adapter 的归档规则。
+
+Adapter 必须知道结果来源和 declared projection kind。缺少 source 或 projection kind 的 request 不能生成规范 GTP Core 文档。
+
+=== 归档职责
+
+Adapter 负责把源对象归档为 GTP Core 可投影对象。
+
+Neo4j Adapter 归档 node、relationship、path、record、scalar、list、map、null、label、relationship type 和 property。
+
+RDF 1.2 Adapter 归档 IRI、blank node、literal、triple、triple term、reifier、graph 和 dataset。SPARQL 1.2 Adapter 归档 SELECT binding、CONSTRUCT graph、DESCRIBE graph、ASK result 和 scalar/table result。
+
+归档不是转换为通用图本体。归档只决定当前投影中哪些源对象进入 node、edge、stmt、prop、binding 或 meta。
+
+=== Projection fulfillment responsibility
+
+Adapter 按 projection request 中声明的 projection kind 生成对应 view。Projection kind 与 view 的关系在 <<view-selection>> 和 <<projection-request>> 中定义。
+
+节点邻域由 `profile` projection kind 表达。路径结果由 `path` projection kind 表达。局部网络由 `subgraph` projection kind 表达。模式匹配结果由 `match` projection kind 表达。普通记录由 `table` projection kind 表达。单值结果由 `scalar` projection kind 表达。
+
+Adapter 不能把所有结果输出为 `table`。表格是非拓扑记录的投影，不是 graph result 的默认表面。
+
+Adapter 不从裸 source result 或 `query text + source result` 猜测观察意图。Declared projection kind 与 query text、source result 或 projection parameters 不匹配时，Adapter 必须输出 diagnostics。
+
+=== ID 分配职责
+
+Adapter 分配 view-local ID。ID 必须在 view 内唯一。Adapter 使用稳定顺序分配 ID，使相同输入在相同排序规则下产生相同输出。稳定性规则见 <<ordering-stability>>。
+
+Adapter 不把源系统内部 ID 直接当作 GTP Core ID。源系统内部 ID 可以出现在显示 term 或 property 中。
+
+=== 完整性职责
+
+Adapter 必须声明投影完整性。查询限制、分页、截断、属性省略、未投影 named graph、未投影 relationship property 或无法表达的源对象都必须进入 `meta`、`warning` 或 `error`。
+
+Adapter 不能把不完整投影伪装成完整结果。
+
+=== 输出职责
+
+Adapter 输出必须包含 `source`。输出必须使用 GTP Core canonical surface。Adapter 不输出 Pretty Skin。
+Adapter 输出的 string、term、predicate、list、map 和 literal surface 必须满足 <<lexical-contract>>。源值包含会破坏行边界或结构分隔符的内容时，Adapter 负责选择合法 value surface。
+
+Adapter 允许输出多个 view。每个 view 独立闭合，并拥有自己的 ID scope。
+
+=== 损失声明职责
+
+Adapter 对源语义的省略、折叠或改写必须进入投影表面。源结果中存在对象而当前 view 不投影该对象时，Adapter 使用 `meta` 或 `warning` 说明省略范围。源结果中存在当前 Adapter 无法归档的对象时，Adapter 输出 `error` 或 source-specific warning。
+
+损失声明不是实现日志。它是消费者判断回答边界的公共契约。

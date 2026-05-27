@@ -1,0 +1,64 @@
+== Subgraph View
+
+`subgraph` view 投影局部图网络。它适合包含多个节点、关系、陈述、属性、环路和交叉引用的查询结果。
+
+[source,text]
+----
+subgraph G1
+nodes:
+  node N1 <ex:Alan_Turing>
+  node N2 <ex:Bletchley_Park>
+  node N3 <ex:Winston_Churchill>
+  node N4 <ex:employment_1939>
+edges:
+  edge E1: N1 -[ex:workedAt]-> N2
+  edge E2: N3 -[ex:authorized]-> N4
+statements:
+  stmt S1: N4 reifies E1
+props:
+  prop N4 ex:startYear = 1939
+end
+----
+
+=== 节点与关系分离
+
+Subgraph view 不嵌套展开节点。所有节点在 `nodes:` 中声明，所有关系在 `edges:` 中声明。环路和复用通过 ID 引用表达。
+
+这种结构避免把图伪装成树。图中同一节点出现多次时，输出只声明一次 node，并在 edge 中引用其 ID。
+
+=== Statements
+
+`statements:` section 声明可引用陈述投影。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 使用该 section 表达 RDF 1.2 reifier 与被 reify triple 的投影关系。
+
+[source,text]
+----
+statements:
+  stmt S1: N4 reifies E1
+----
+
+`N4` 是当前 view 中的 node。`E1` 是当前 view 中的 edge。`S1` 是 statement projection ID。
+
+=== Properties
+
+`props:` section 可包含 node、edge 或 statement 的属性。
+
+[source,text]
+----
+props:
+  prop N1 rdfs:label = "Alan Turing"@en
+  prop E1 role = "cryptanalyst"
+  prop S1 ex:confidence = 0.93
+----
+
+Adapter 必须按源语义决定属性 owner。Core 不根据 section 位置推断 owner。
+
+=== 完整性
+
+Subgraph view 常由 CONSTRUCT、DESCRIBE 或局部网络查询产生。Adapter 如果限制节点数、边数、属性数或 statement 数，必须输出 `meta` 或 `warning`。
+
+[source,text]
+----
+meta nodes.shown = 100
+meta edges.shown = 250
+meta result.complete = false
+----

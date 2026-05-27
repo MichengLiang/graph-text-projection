@@ -1,0 +1,49 @@
+== 问题世界
+
+GTP Core 的问题世界由 Codex 环境中的图查询工具、Neo4j 数据源、RDF 1.2/SPARQL 1.2 数据源、SDK/Adapter 实现和 GPT/Codex 消费者共同构成。查询工具从图数据系统取得结果；GPT/Codex 读取这些结果，并在随后的对话中执行解释、核对、归纳、路径追踪、代码生成或文档生成。
+
+该问题世界中的摩擦不来自图数据本身存在，而来自查询结果进入语言模型上下文时的投影方式。机器交换格式能够准确承载查询结果，图形界面能够把查询结果渲染为可视化网络；这些表面并不自动成为适合 GPT/Codex 阅读的文本投影。
+
+=== 查询结果消费者
+
+GTP Core 的首要消费者是 GPT/Codex。人类工程师和轻量解析器是次级消费者。这个消费者次序决定了 GTP Core 的核心语义必须成立于一维文本序列中。
+
+GPT/Codex 读取的是 token 序列。它能够稳定利用重复的行级模式、显式关键字、本地引用、括号、赋值、缩进和单行关系表达。它不能可靠依赖跨多行、多列的二维几何对齐来恢复图结构。人类读者凭肉眼追踪屏幕中的线条和排版位置；语言模型不通过这种方式判断关系归属。
+
+轻量解析器是第三类消费者。GTP Core 不是只给模型看的自然语言说明；它的规范表面允许实现者编写 parser，检查 ID 引用、语句类型、属性归属、边方向和视图闭合。解析器不替代 GPT/Codex，但它提供可验证的结构边界。
+
+=== Agent-hosted 查询工具
+
+GTP 的主要产品位置是 Agent-hosted graph query tool 的 result surface。该工具调用环境通常能够同时提供 query text、source result 和 declared projection kind。Query text 和 source result 提供投影材料；declared projection kind 提供消费者观察动作。
+
+GTP Core 不把裸 source result 当作完整投影前提。Adapter 也不从 `query text + source result` 自动猜测消费者观察意图。观察意图必须在 projection request 中以 projection kind 或上层映射后的等价字段进入 Adapter。
+
+=== Neo4j 查询结果的投影摩擦
+
+Neo4j 的核心对象包括 node、relationship 和 path。Cypher 查询返回节点、关系、路径、标量、列表、映射和记录。Neo4j relationship 具有方向、类型和属性；path 是节点与关系的有序交替序列。
+
+这些对象进入表格时会失去阅读形状。一个 path 被拆成列或序列后，读者需要重建每一步的真实关系方向和遍历方向。一个 relationship 的属性如果嵌在 JSON 对象中，语言模型需要在多层键名中判断属性属于节点还是关系。一个 RETURN 记录包含多个节点和关系时，表格只显示值的并列关系，不显示它们在图中的拓扑关系。
+
+GTP Core 不改变 Neo4j 的源语义。Neo4j Adapter 负责解释 Neo4j 查询结果；GTP Core 负责提供可读、可验证的一维文本表面。
+
+=== RDF/SPARQL 查询结果的投影摩擦
+
+RDF 1.2 使用 subject、predicate、object 三元组表达图。RDF graph 视为由节点和有向弧组成的图。RDF 1.2 引入 triple term，使一个 RDF triple 作为 RDF term 出现在另一个 triple 中。RDF 1.2 的 reification 机制允许一个 reifier 指称一个 triple term，并被其他 triple 继续陈述。
+
+SPARQL 1.2 查询结果形态并不单一。`SELECT` 返回变量绑定，`CONSTRUCT` 返回 RDF graph，`DESCRIBE` 返回 RDF graph，`ASK` 返回布尔结果。CSV、TSV、JSON 和 XML 等结果格式服务机器交换；它们不是专门为 GPT/Codex 恢复图结构而设计。
+
+RDF/SPARQL 查询结果中的长 IRI、blank node、literal datatype、language tag、triple term、reifier、named graph 和变量绑定都会增加投影复杂度。GTP Core 不直接解释这些 RDF/SPARQL 源语义。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 负责根据本书引用的 W3C RDF 1.2 与 SPARQL 1.2 文档归档源对象，并把需要进入语言模型上下文的结果投影到 GTP Core 表面。
+
+=== 表格、交换格式和图形可视化的边界
+
+表格适合显示行记录和标量结果。表格不适合表达路径顺序、关系方向、局部子图、环路和关系属性归属。图查询结果被表格化后，消费者必须在列名和值之间重建图结构。
+
+JSON、XML、CSV、TSV 等交换格式适合程序间传递。它们的键名、嵌套层级、数组结构和序列化细节会占用语言模型上下文，并让消费者在交换结构和图结构之间进行额外转换。
+
+图形可视化适合人眼检查拓扑布局。Graphviz、Mermaid、Neo4j Browser 等表面生成图形；图形布局不是 GPT/Codex 的原生输入。GTP Core 使用文本投影，而不是二维图布局。
+
+=== 期望改变
+
+GTP Core 的期望改变是：Neo4j 与 RDF/SPARQL 查询结果进入 GPT/Codex 上下文时，消费者能够直接读取对象类型、关系方向、属性归属、路径步骤、变量绑定、陈述引用和结果完整性，而不需要从表格、交换格式或二维图形布局中重新恢复结构。
+
+该期望改变要求 GTP Core 提供稳定的规范表面、明确的适配器边界、可解析的语句结构和可验证的错误语义。

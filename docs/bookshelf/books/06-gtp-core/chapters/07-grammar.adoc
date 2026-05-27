@@ -1,0 +1,104 @@
+[[grammar]]
+== 文法
+
+本章给出 GTP Core 的抽象文法。文法用于实现 parser 和 formatter；解释规则仍由对象章节和语义章节定义。`Term`、`Predicate`、`Value` 和 `String` 的文本边界由 <<lexical-contract>> 定义。
+
+[source,text]
+----
+Document      ::= Header View+
+Header        ::= SourceDecl (PrefixDecl | BlankLine)*
+
+SourceDecl    ::= "source" Space SourceName Newline
+PrefixDecl    ::= "prefix" Space PrefixName Space "=" Space IRI Newline
+
+View          ::= ProfileView
+                | PathView
+                | SubgraphView
+                | MatchView
+                | TableView
+                | ScalarView
+                | DiagnosticView
+
+ProfileView   ::= "profile" Space NodeID Space Term Newline
+                  ViewBody*
+                  "end" Newline
+
+PathView      ::= "path" Space PathID Space "from" Space Ref Space "to" Space Ref Newline
+                  PathBody
+                  "end" Newline
+
+SubgraphView  ::= "subgraph" Space GraphID Newline
+                  ViewBody*
+                  "end" Newline
+
+MatchView     ::= "match" Space MatchID Newline
+                  MatchBody
+                  "end" Newline
+
+TableView     ::= "table" Space ResultID Newline
+                  (Row | MetaStmt)+
+                  "end" Newline
+
+ScalarView    ::= "scalar" Space ResultID Newline
+                  MetaStmt*
+                  "value" Space Value Newline
+                  "end" Newline
+
+DiagnosticView ::= ("warning" | "error") Space Code Space DiagnosticName Newline
+                   DiagnosticBody
+                   "end" Newline
+
+ViewBody      ::= Section | MetaStmt
+Section       ::= SectionName ":" Newline Statement+
+
+Statement     ::= NodeStmt | EdgeStmt | StmtStmt | PropStmt
+
+NodeStmt      ::= Indent "node" Space NodeID Space Term Newline
+EdgeStmt      ::= Indent "edge" Space EdgeID ":" Space Ref Space "-[" Predicate "]->" Space Ref Newline
+StmtStmt      ::= Indent "stmt" Space StmtID ":" Space NodeID Space "reifies" Space EdgeID Newline
+PropStmt      ::= Indent "prop" Space OwnerRef Space Predicate Space "=" Space Value Newline
+MetaStmt      ::= "meta" Space MetaKey Space "=" Space Value Newline
+
+PathBody      ::= (PathStep | PathVia | Section | MetaStmt)+
+PathStep      ::= "step" Space Integer ":" Space "node" Space NodeID (Space Term)? Newline
+PathVia       ::= "via" Space EdgeID ":" Space NodeID Space "-[" Predicate "]->" Space Ref Space Direction Newline
+Direction     ::= "forward" | "reverse"
+
+MatchBody     ::= MetaStmt* PatternSection (MatchObjectSection | MetaStmt)* ResultSection+
+PatternSection ::= "pattern:" Newline PatternStmt+
+MatchObjectSection ::= Section
+PatternStmt   ::= Indent "edge" Space Variable ":" Space VarOrRef Space "-[" Predicate "]->" Space VarOrRef Newline
+                | Indent "prop" Space VarOrRef Space Predicate Space "=" Space VarOrValue Newline
+
+ResultSection ::= "result" Space Integer ":" Newline Binding+
+Binding       ::= Indent Variable Space "=" Space BindingValue Newline
+
+Row           ::= "row" Space Integer ":" Space RowBinding ("," Space RowBinding)* Newline
+RowBinding    ::= Variable Space "=" Space BindingValue
+
+DiagnosticBody ::= (MessageLine | WhereLine | MetaStmt)*
+MessageLine   ::= "message" Space "=" Space String Newline
+WhereLine     ::= "where" Space "=" Space String Newline
+
+Ref           ::= NodeID | StmtID | ViewID | Term
+OwnerRef      ::= NodeID | EdgeID | StmtID | ViewID
+BindingValue  ::= Ref | EdgeID | Value
+VarOrRef      ::= Variable | Ref
+VarOrValue    ::= Variable | Value
+----
+
+=== 文法解释
+
+`Ref` 不包含 `EdgeID`。关系 target 需要引用可陈述关系时，adapter 使用 `stmt` 建立 `StmtID`，再把 `StmtID` 用作 target。`BindingValue` 单独允许 `EdgeID`，因为 `match` result 可以把关系变量绑定到当前 view 中已声明的 edge。`prop` 的 owner 使用 `OwnerRef`；`OwnerRef` 包含 `EdgeID`，因为 Neo4j relationship property 和其他关系属性需要以 edge 作为属性 owner。
+
+`StmtStmt` 的 reifier 位置使用 `NodeID`。该限制保留 RDF 1.2 reifier 作为资源的投影形态，也避免把 edge ID 直接冒充可陈述对象。需要引用关系陈述时，adapter 先声明 `stmt`，再引用 `StmtID`。
+
+`MetaStmt` 是 view-level 语句。它不属于 `nodes:`、`edges:`、`props:` 或其他 section。该规则使完整性声明与源对象声明分离。
+
+`PathBody` 允许 `Section`，因为 path view 可以包含 path 中涉及的 node、edge、prop 或 statement 声明。`step` 和 `via` 表达路径顺序；section 表达补充对象表。
+
+`MatchBody` 允许 `nodes:`、`edges:`、`statements:` 和 `props:` section，因为 match binding 可以绑定到当前 view 中声明的局部对象。
+
+`DiagnosticView` 使用 `end` 闭合，使 warning 和 error 与普通 view 拥有相同边界规则。
+
+文法不定义源语言语义。`source` 声明和 adapter 章节定义源对象如何进入这些语句。源语义归档职责见 <<adapter-contract>>。

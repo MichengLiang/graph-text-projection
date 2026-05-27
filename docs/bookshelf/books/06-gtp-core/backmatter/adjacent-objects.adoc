@@ -1,0 +1,20 @@
+[[adjacent-objects]]
+== 相邻对象
+
+Pretty Skin 是 GTP Core 的相邻对象。它负责人类终端视觉效果，不参与 Core 语义。
+
+Inspector 是 GTP Core 的相邻对象。它可以解析 GTP Document 并提供 Web、Jupyter、VS Code 或终端检查界面，但不改变 Core canonical surface。
+
+Graphviz DOT 与 Mermaid 是参考坐标。它们提供文本图语料和符号参考，不是当前 Adapter 承诺。
+
+Neo4j Browser、Graphviz layout 和 Mermaid renderer 是图形投影工具。它们服务人类视觉检查，不服务 GPT/Codex 的一维文本读取。
+
+查询执行计划投影是相邻对象。GTP Core 表达查询结果，不表达数据库执行算子、索引使用、成本估计或优化器计划。
+
+Agent runtime 是相邻对象。它负责工具调用调度、对话状态、重试、memory 和跨轮证据管理，不参与 Core 语义。
+
+Context packer 是相邻对象。它负责把 GTP Core text、tool call metadata、自然语言提示、citation instruction、token budget 或其他上下文组合成发送给 Agent 的消息。
+
+Tool call envelope 和 conversation-level evidence address 是相邻对象。它们可以引用 GTP view-local ID，但不改变 GTP Core 的 view-local scope。
+
+Prompt wrapper 是相邻对象。它可以根据 GTP diagnostics 生成自然语言说明，但不能替代 `meta`、`warning` 或 `error`。

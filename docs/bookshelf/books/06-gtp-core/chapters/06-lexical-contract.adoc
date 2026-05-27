@@ -1,0 +1,128 @@
+[[lexical-contract]]
+== 词法契约
+
+GTP Core 的词法契约定义 canonical surface 中 token、term、predicate、string 和 value 的文本边界。它服务 parser round-trip、Adapter fixture、诊断表面和 GPT/Codex 行级读取。词法契约不解释源系统数据模型，也不把 RDF、SPARQL、Cypher、JSON、Turtle 或 Neo4j value 的完整词法纳入 Core。
+
+词法契约处理的是 Core 结构如何在一维文本中保持可判定边界。源对象是什么，由 Adapter 归档；源值意味着什么，由源系统语义解释；Core 只规定这些对象进入公共投影表面时，哪些字符形成结构边界，哪些字符保留在 value 内部。
+
+=== 行边界
+
+Canonical GTP Core 输出中的每条语句占一行。String、term、list、map 和 diagnostic field 不跨越 structural newline。
+
+源值包含换行时，Adapter 必须选择单行 value surface。该表面必须保留消费者判断源值身份所需的信息，同时不能让源换行产生新的 Core 语句。
+
+Parser 把 newline 解释为当前语句结束。Formatter 不输出多行 string、多行 list 或多行 map。
+
+=== 结构分隔符
+
+GTP Core 的结构分隔符包括 space、colon、equals sign、arrow surface、square brackets、braces、angle brackets、double quote 和 comma。分隔符只有在对应结构层位中才承担 Core 语义。
+
+String、angle term、list 和 map 内部的分隔符不改变外层语句结构。Parser 必须在 string state、angle state 和 bracket depth 之外识别 statement-level 分隔符。
+
+=== String
+
+String 使用 double-quoted surface。String 从未转义的 double quote 开始，到同一行内下一个未转义的 double quote 结束。
+
+String 内部的 double quote、backslash、newline、tab 和控制字符必须使用 escape surface。Parser 不把 string 内部的 space、colon、equals sign、comma、arrow、ID-like text 或 section-like text 解释为 Core 结构。
+
+Diagnostic `message` 和 `where` 使用 String。String 内部文本面向人类和 GPT/Codex，但不参与 Core 结构解析。
+
+[source,text]
+----
+message = "edge E2 targets missing ref S1"
+where = "subgraph G1 edges"
+----
+
+=== Angle term
+
+Angle term 从 `<` 开始，到同一行内下一个 `>` 结束。Angle term 内部承载完整 IRI display 或 compact IRI display。
+
+Compact IRI display 中的 prefix 必须由 header 中的 `prefix` 声明约束。Angle term 不承担 RDF/Turtle 语法解释；它只为 GTP Core 提供一个不被 space、colon 或 slash 破坏的 term boundary。
+
+[source,text]
+----
+<http://example.org/Alice>
+<ex:Alice>
+----
+
+缺少闭合 `>` 的 angle term 不是合法 term。Parser 必须把该输入归入词法错误，而不是猜测 term 边界。
+
+=== Predicate
+
+Predicate 是 `edge` 和 `prop` 语句中的关系标签或属性键。Edge predicate 由 `-[` 与 `]->` 定界。Prop predicate 由 owner 后的 space 与 ` = ` 前的 space 定界。
+
+Canonical bare predicate 不包含未转义 space。QName predicate 的 prefix 必须可解释。需要承载会破坏 delimiter 的源 predicate 时，Adapter 必须使用 angle predicate 或 source-specific opaque predicate surface，并在 Adapter 规则中声明。
+
+[source,text]
+----
+edge E1: N1 -[ex:knows]-> N2
+prop N1 rdfs:label = "Alice"@en
+----
+
+Predicate 的源语义由 Adapter 解释。Core 只规定 predicate 在语句中的边界。
+
+=== Value
+
+Value 的外层边界由所在语句决定。
+
+`prop`、`meta` 和 scalar `value` 语句中的 value 从其 value 起始位置延伸到行尾。
+
+[source,text]
+----
+prop N1 metadata = {source: "neo4j", score: 0.98}
+meta result.complete = false
+value true
+----
+
+`row` 语句中的 binding value 从 `=` 后的 space 开始，延伸到下一个 top-level comma 或行尾。String、angle term、list 和 map 内部的 comma 不分隔 row binding。Parser 必须以 string state、angle state 和 bracket depth 判断 top-level comma。
+
+[source,text]
+----
+row 1: ?name = "Turing, Alan", ?aliases = ["A. Turing", "Alan Mathison Turing"]
+----
+
+Diagnostic `message` 和 `where` 不使用任意 value；它们使用 String。
+
+=== List 与 map value
+
+List value 使用 square bracket surface。Map value 使用 brace surface。Core parser 识别其外层平衡边界，并把完整 list 或 map 保留为单个 value surface。
+
+List 和 map 的源语义由 Adapter 解释。Core parser 不把 list/map 内部键、元素或嵌套结构提升为 Core statement。
+
+List/map 内部出现 String、angle term、nested list 或 nested map 时，其内部 delimiter 不改变外层 Core 结构。
+
+[source,text]
+----
+prop N1 aliases = ["A. Turing", "Alan Mathison Turing"]
+prop N1 metadata = {source: "neo4j", score: 0.98}
+----
+
+List 或 map 中包含需要局部 ID 的图对象时，Adapter 不把该对象藏入 value surface。Projection request 必须声明能够暴露这些图对象的 projection kind，例如 `match`、`subgraph`、`path` 或多个明确授权的 view。
+
+=== RDF literal suffix
+
+RDF literal value 由 quoted lexical form 和可选 literal suffix 组成。Language tag、directional language tag 和 datatype marker 属于同一个 value surface。
+
+[source,text]
+----
+"Alice"@en
+"1912-06-23"^^xsd:date
+----
+
+Datatype 使用 QName 或 angle term 时，其 prefix 解释遵循 header prefix 规则。Core parser 保留 literal surface；RDF 1.2 Adapter 负责解释 datatype、language tag 和 directional language tag 的源语义。
+
+=== Prefix reference
+
+Prefix reference 出现在 compact IRI display 或 QName predicate 中。使用 prefix reference 的 surface 必须能在 header 中找到对应 `prefix` 声明。
+
+未声明 prefix 的 colon form 只允许出现在源适配器定义的 bare predicate 或 opaque display term 中。Adapter 必须在 source-specific 规则中说明这种 surface 的解释方式。
+
+Parser 对无法解释的 prefix reference 报告词法或 prefix 错误。它不能把未知 prefix 静默当作普通文本。
+
+=== 词法错误
+
+不能形成合法 token、String、Angle term、balanced value 或 prefix reference 的文本不是完整 GTP Core 文档。Parser 必须输出 error view 或结构化 parser error。
+
+词法错误不由 formatter 或 parser 静默修复。错误表面应包含稳定 code、message 和 where，使消费者能够判断失败位置。
+
+Core 词法错误使用 `GTP010` 到 `GTP014`。错误码含义由 <<errors-completeness>> 统一定义。

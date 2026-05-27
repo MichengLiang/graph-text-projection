@@ -1,0 +1,28 @@
+[[language-bindings]]
+== Language Bindings
+
+Language bindings 把 GTP Core 和 Adapter contract 暴露给不同开发生态。各语言 binding 必须保持同一 Core semantics 和 canonical output。
+
+=== Rust core
+
+Rust core 是 parser、formatter、validator、AST、diagnostics、projection request types、adapter contract 和 conformance support 的规范实现中心。
+
+Rust core 不应绑定单一数据库 driver 作为 Core 前提。Source-specific driver integration 可以由 feature、adapter crate 或上层 binding 提供。
+
+=== Python binding
+
+Python binding 服务 Neo4j Python driver、RDF/SPARQL Python ecosystem、Jupyter、data workflow 和 Agent tool integration。
+
+Python binding 应复用 Rust core 或通过 conformance suite 保持语义一致。Python binding 不应独立发明 Core grammar。
+
+=== TypeScript binding
+
+TypeScript binding 服务 Node.js、MCP server、Web Inspector、Pretty Skin 和 frontend tooling。
+
+TypeScript binding 应复用 Rust core、WASM/native binding 或通过 conformance suite 保持输出一致。TypeScript binding 不应独立发明 Core grammar。
+
+=== Binding boundary
+
+Language bindings 可以提供 idiomatic API。它们不得改变 projection request 的必要性、projection kind 的闭合枚举、Core ID scope、diagnostic meaning 或 canonical surface。
+
+完整语言 SDK 参考手册属于工程发布层，不属于本章。

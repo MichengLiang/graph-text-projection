@@ -1,0 +1,59 @@
+== 当前对象与非目标
+
+GTP Core 是 adapter output language。Neo4j Adapter、RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 接收 projection request，解释各自源系统中的 source result，并在 query-based source 中使用 query text 和 declared projection kind 把结果投影为 GTP Core 文本。GTP Core 规定该文本的规范表面、对象边界、视图结构、错误语义和完整性声明。
+
+GTP Core 的首要消费者是 GPT/Codex。GTP Core 的核心语义不依赖颜色、字体、Unicode box drawing、列对齐、二维连线或浏览器图形布局。人类可读性是必要约束；语言模型可读性是主导约束。
+
+=== 源承诺
+
+GTP Core 的源承诺包括 Neo4j、RDF 1.2 与 SPARQL 1.2。
+
+Neo4j Adapter 按 Neo4j/Cypher 当前语义解释 node、relationship、path、record、property、label、relationship type、null、list、map 和 scalar。它把这些源对象投影为 GTP Core 中的 node、edge、path、table、match、prop 或 scalar。
+
+RDF 1.2 Adapter 按本书引用的 W3C RDF 1.2 文档解释 RDF term、triple、triple term、reifier、graph 和 dataset。SPARQL 1.2 Adapter 按本书引用的 W3C SPARQL 1.2 文档解释 SPARQL binding、CONSTRUCT graph、DESCRIBE graph 和 ASK result。它们把这些源对象投影为 GTP Core 中的 node、edge、stmt、prop、subgraph、profile、match、table 或 scalar。
+
+Graphviz DOT、Mermaid、Rust diagnostics、Biome 和 Ruff 不是 GTP Core 的源承诺。它们作为符号设计、文本结构、reporter 分层或诊断输出的参考坐标；它们不构成 adapter 目标。
+
+=== Core 与 Adapter 的边界
+
+GTP Core 不解释源语言语义。GTP Core 只定义投影文本如何表达 adapter 已经归档的对象。
+
+Adapter 负责源语义归档，并按 declared projection kind 生成对应 view。Neo4j Adapter 负责判断一个返回值是 node、relationship、path、record 还是 scalar。RDF 1.2 Adapter 负责判断一个值是 IRI、blank node、literal、triple term、reifier 或 graph member。SPARQL 1.2 Adapter 负责判断查询结果形态和 binding，并在需要解释 RDF term 时使用 RDF 1.2 Adapter 规则。各 Adapter 的共同职责在 <<adapter-contract>> 中定义，source-specific 规则在 <<neo4j-adapter>>、<<rdf12-adapter>> 和 <<sparql12-adapter>> 中定义。
+
+GTP Core 负责公共表面。`edge E1: N1 -[p]-> N2` 表示当前投影视图中的有向关系投影。它不自动声称该关系来自 RDF triple、Neo4j relationship 或其他源系统对象。该判断由 `source` 声明和对应 adapter 规则提供。
+
+=== 非目标
+
+GTP Core 不替代 Neo4j、Cypher、RDF、SPARQL、Turtle、JSON-LD、SPARQL Results JSON、SPARQL CSV/TSV 或任何标准交换格式。
+
+RDF/SPARQL 源语义以本书引用的 W3C RDF 1.2 与 SPARQL 1.2 文档为坐标；这些引用约束 Adapter 归档，不把 GTP Core 变成 RDF 或 SPARQL 的替代规范。
+
+GTP Core 不定义图查询语言。它不执行查询，不优化查询，不描述查询计划，不表达索引选择、成本估计或数据库执行算子。
+
+GTP Core 不做二维图布局。它不计算节点坐标，不最小化交叉边，不绘制跨行连线，不输出浏览器图形。
+
+GTP Core 不包含 Pretty Skin。Pretty Skin 把 Core 渲染为有颜色、边框、Unicode 线条或终端分组的输出；这些表面不参与 Core 语义。
+
+GTP Core 不定义 Agent runtime、tool call envelope、conversation-level evidence address、context packing 或 prompt wrapper。这些对象可以消费 GTP Core text 或 SDK 暴露的 structured Document API，但它们不进入 Core canonical surface。
+
+GTP Core 不保证底层事实正确。它把方向、引用和属性归属暴露为可审查表面；它不能替数据源判断领域事实是否成立。
+
+GTP Core 不承诺语言模型不会出错。它提供低歧义结构和可验证表面；消费者正确性仍需通过解析测试、adapter fixture 和语言模型抽取评估来判断。
+
+=== 构成性条件
+
+GTP Core 作为当前对象成立，依赖以下构成性条件。
+
+每个公共表面单位必须声明对象类型。节点、关系、陈述、属性、视图、元信息、诊断和绑定不能依赖自然语言标题或视觉位置来识别。
+
+关系方向必须显式表达。GTP Core 使用单一规范表面表达有向关系，避免同一方向关系出现多种等价写法。
+
+属性必须声明归属者。属性不能依赖缩进、相邻行或上下文猜测归属。
+
+引用必须使用局部 ID。图查询结果中的复用、环路、长标识符和跨段引用通过本地 ID 处理。
+
+视图必须对应消费者动作。`profile`、`path`、`subgraph`、`match`、`table` 和 `scalar` 是不同阅读任务的投影形态，不是视觉模板。
+
+Projection kind 必须在 Adapter 投影前确定。Adapter 不从裸 source result 或 `query text + source result` 猜测消费者观察意图。
+
+完整性必须可见。截断、省略、adapter 损失和错误必须进入 `meta`、`warning` 或 `error` 表面，不能隐藏在实现内部。完整性与错误语义在 <<errors-completeness>> 中定义。

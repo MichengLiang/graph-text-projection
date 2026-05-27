@@ -1,0 +1,9 @@
+= 前言
+
+Graph Text Projection (GTP) 是面向 GPT/Codex 阅读的图查询结果文本投影规范族。GTP Core 是该规范族的核心语言，用于把 Neo4j、RDF 1.2 与 SPARQL 1.2 查询结果投影成稳定的一维文本表面，使语言模型能够读取节点、关系、路径、变量绑定、属性归属、陈述引用和结果完整性。
+
+本书以 GTP Core 为中心，定义围绕 Core surface 的 <<projection-request,projection request>>、<<adapter-contract,Adapter contract>>、<<sdk-surface,SDK public objects>>、diagnostics and <<verification,verification requirements>>。书中的规则面向实现者：读者应能够依据这些规则编写 GTP Core formatter、parser、validator、Neo4j Adapter、RDF 1.2 Adapter、SPARQL 1.2 Adapter、SDK binding 和验证 fixture。
+
+SDK/API 章节规定实现必须满足的开发者表面，不替代语言绑定的完整参考手册。Projection request 和 SDK objects 不属于 GTP Core canonical surface；它们定义 Adapter 和开发者如何请求、验证和消费 GTP Core output。
+
+GTP Core 不替代 Neo4j、Cypher、RDF、SPARQL、Turtle、JSON-LD、SPARQL Results 格式或图可视化语言。GTP Core 也不包含 Pretty Skin。颜色、box drawing、Unicode 图形符号、终端对齐和浏览器图布局属于相邻投影层，不参与 Core 语义。

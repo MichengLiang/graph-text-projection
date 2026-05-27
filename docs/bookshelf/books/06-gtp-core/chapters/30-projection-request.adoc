@@ -1,0 +1,73 @@
+[[projection-request]]
+== Projection Request
+
+Projection request 是 Adapter 生成 GTP Core Document 的输入边界。它声明当前源结果应被投影成哪一种 GTP Core view，并提供生成该 view 所需的 source result、query text 或其他 source-specific materials 以及投影参数。
+
+Projection request 不属于 GTP Core canonical surface。它属于 SDK/API 与 Adapter contract 层。
+
+=== 必需字段
+
+Projection request 必须包含 source、source result 和 projection kind。Query-based source 的 projection request 还必须包含 query text。某些 projection kind 需要 focus、path variable、pattern source 或其他 projection parameters。
+
+`source`::
+声明源适配器。当前源承诺包括 `neo4j`、`rdf12` 和 `sparql12`。
+
+`source result`::
+源系统返回或提供的结果对象。Source result 提供 Adapter 归档 node、edge、statement、property、binding、table row 或 scalar value 所需的源对象和值。Neo4j 和 SPARQL projection request 的 source result 是 query result；RDF 1.2 projection request 的 source result 可以是 RDF graph 或 dataset。
+
+`projection kind`::
+声明 source result 应投影为哪一种 GTP Core view。Projection kind 是请求契约，不是偏好、启发式提示或 fallback 顺序。
+
+`query text`::
+Query-based source 的源查询原文，例如 Cypher 或 SPARQL。Query text 提供 variable、RETURN item、path variable、pattern、prefix、query form、CONSTRUCT template 和 DESCRIBE target 等投影材料。Direct RDF graph projection 可以没有 query text；需要 pattern、focus 或 query form 的 projection kind 必须提供等价 source-specific material。
+
+=== Projection kind
+
+Projection kind 是闭合枚举。当前取值与 GTP Core view 类型一致：
+
+* `profile`
+* `path`
+* `subgraph`
+* `match`
+* `table`
+* `scalar`
+
+Adapter 必须按 declared projection kind 生成对应 view，或在 query text、source result 或 projection parameters 不支撑该 projection kind 时输出 diagnostics。
+
+=== 条件参数
+
+某些 projection kind 需要附加参数。
+
+`profile`::
+需要 focus node、focus term 或 focus variable。无法唯一确定 focus 时，Adapter 报告 projection focus diagnostic。
+
+`path`::
+需要 path value、path variable 或 source-specific path result。结果中没有可投影 path 时，Adapter 报告 path unavailable diagnostic。
+
+`match`::
+需要 query pattern 或等价 pattern source，以及 result bindings。无法获得 pattern 时，Adapter 报告 pattern unavailable diagnostic。
+
+`subgraph`::
+需要可归档为局部图的 node、edge、statement、RDF graph、dataset fragment 或 source-specific graph result。
+
+`table`::
+用于普通 record、aggregate、statistics、literal-only rows 或不需要恢复 graph topology 的记录。
+
+`scalar`::
+用于 ASK result、single count、exists-like result 或单个 scalar value。
+
+=== Query text and source result
+
+Query text 和 source result 是投影材料。它们帮助 Adapter 构造和验证 declared projection kind。
+
+Query text 和 source result 不替代 projection kind。Adapter 不把裸 source result 或 `query text + source result` 当作消费者观察意图的充分来源。
+
+=== Mismatch
+
+Projection kind 与 query text、source result 或 required parameters 不一致时，Adapter 必须输出 diagnostics。Adapter 不得静默选择另一个 view，不得 fallback 到 `table`，也不得把 mismatch 伪装成 empty result。
+
+=== Observation intent
+
+Agent-facing tool schema 可以使用 observation intent 表达消费者动作。Observation intent 可以由工具层映射为 projection kind。
+
+Observation intent 不属于 GTP Core canonical surface。Adapter 接收 projection request 时，projection kind 必须已经确定。

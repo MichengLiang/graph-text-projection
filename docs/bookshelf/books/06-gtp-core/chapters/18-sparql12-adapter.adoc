@@ -1,0 +1,100 @@
+[[sparql12-adapter]]
+== SPARQL 1.2 Adapter
+
+SPARQL 1.2 Adapter 将 SPARQL projection request 投影为 GTP Core。它按 SPARQL 1.2 query forms 区分 `SELECT`、`CONSTRUCT`、`DESCRIBE` 和 `ASK`，并按 declared projection kind 生成对应 view。
+
+SPARQL 1.2 Adapter 输出使用：
+
+[source,text]
+----
+source sparql12
+----
+
+=== Projection request
+
+SPARQL 1.2 Adapter 接收 SPARQL query text、SPARQL query result、declared projection kind 和 projection parameters。Query form 提供投影材料；projection kind 提供消费者动作。
+
+Adapter 不把 `SELECT`、`CONSTRUCT`、`DESCRIBE` 或 `ASK` 自动解释为唯一 view。Projection kind 与 query form 或 query result 不兼容时，Adapter 输出 diagnostics。
+
+=== SELECT
+
+`SELECT` 返回变量绑定。Declared projection kind 决定 SELECT result 进入 `match` 还是 `table`。
+
+当 projection kind 是 `match` 时，Adapter 使用 query text 中的 graph pattern 和 SELECT bindings 生成 `match` view。
+
+[source,text]
+----
+match M1
+pattern:
+  edge ?match: ?s -[ex:knows]-> ?o
+nodes:
+  node N1 <ex:Alice>
+  node N2 <ex:Bob>
+edges:
+  edge E1: N1 -[ex:knows]-> N2
+result 1:
+  ?s = N1
+  ?o = N2
+end
+----
+
+当 projection kind 是 `table` 时，Adapter 将聚合、统计或普通记录投影为 `table` view。
+
+SELECT binding 中的 RDF term 由 RDF 1.2 Adapter 解释。Binding value 对应当前 match pattern 中的 node、edge 或 statement 时，Adapter 生成局部 ID 并绑定该 ID。Binding value 只是 literal 或 scalar 时，Adapter 直接使用 value 表面。`match` binding 的可用值域由 <<grammar>> 约束。
+
+[source,text]
+----
+table R1
+row 1: ?type = <ex:Scientist>, ?count = 42
+end
+----
+
+=== CONSTRUCT
+
+`CONSTRUCT` 返回 RDF graph。`CONSTRUCT` 支撑 declared `subgraph` projection。Adapter 使用 RDF 1.2 Adapter 解释 graph，并输出 `subgraph` view。
+
+[source,text]
+----
+subgraph G1
+nodes:
+  node N1 <ex:Alice>
+  node N2 <ex:Bob>
+edges:
+  edge E1: N1 -[ex:knows]-> N2
+end
+----
+
+CONSTRUCT 结果的 RDF term、triple term、reifier 和 literal 规则由 RDF 1.2 Adapter 章节定义。
+
+=== DESCRIBE
+
+`DESCRIBE` 返回 RDF graph。Declared projection kind 可以是 `profile` 或 `subgraph`。
+
+`profile` projection 需要 focus term。`subgraph` projection 将 DESCRIBE graph 作为局部网络阅读。缺少 focus 或 declared projection kind 与 result 不兼容时，Adapter 输出 diagnostics。
+
+=== ASK
+
+`ASK` 返回布尔结果。`ASK` 支撑 declared `scalar` projection。
+
+[source,text]
+----
+scalar R1
+value true
+end
+----
+
+=== Binding value
+
+SPARQL binding value 可以是 IRI、blank node、literal、triple term 或 SPARQL 1.2 结果格式允许的其他 RDF term。Adapter 必须按 RDF 1.2 Adapter 规则投影这些 value。
+
+Variable 名称来自 SPARQL 查询结果。Adapter 不重命名变量，除非源变量名无法作为 GTP Core variable 表面表示。重命名时必须输出 meta。
+
+=== Result completeness
+
+SPARQL result 可能受 `LIMIT`、`OFFSET`、query tool paging 或 endpoint policy 影响。Adapter 知道结果被限制时，必须输出完整性声明。
+
+[source,text]
+----
+meta result.complete = false
+meta result.limit = 100
+----

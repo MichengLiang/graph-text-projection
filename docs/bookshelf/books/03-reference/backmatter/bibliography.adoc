@@ -1,0 +1,3 @@
+== 参考资料
+
+* [[[antora-xref]]] Antora Docs, Xref Macros and Page Links, https://docs.antora.org/antora/latest/page/xref/

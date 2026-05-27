@@ -1,0 +1,55 @@
+== Match View
+
+`match` view 投影图模式和结果绑定。Declared `match` projection 适合 SPARQL `SELECT`、Cypher `MATCH ... RETURN` 和 motif 查询结果。
+
+[source,text]
+----
+match M1
+pattern:
+  edge ?employmentEdge: ?employee -[ex:employedBy]-> ?employer
+  edge ?authorization: ?guarantor -[ex:authorized]-> ?employment
+nodes:
+  node N1 <ex:Alan_Turing>
+  node N2 <ex:MI6>
+  node N3 <ex:Winston_Churchill>
+  node N4 <ex:employment_1939>
+edges:
+  edge E1: N1 -[ex:employedBy]-> N2
+  edge E2: N3 -[ex:authorized]-> N4
+statements:
+  stmt S1: N4 reifies E1
+result 1:
+  ?employee = N1
+  ?employer = N2
+  ?guarantor = N3
+  ?employment = N4
+  ?employmentEdge = E1
+  ?authorization = E2
+end
+----
+
+=== Pattern
+
+`pattern:` section 描述结果绑定对应的图形状。Pattern 中的变量使用 `?` 前缀。
+
+Pattern 不是源查询的完整语法。它是结果解释模板。Adapter 不在 pattern 中投影 FILTER、ORDER、LIMIT 等查询操作；这些操作影响结果完整性或排序时，必须通过 `meta` 或 `warning` 声明。
+
+=== Result
+
+`result n:` section 声明第 n 个匹配结果。每行 binding 使用 `?var = value`。
+
+Binding value 的取值域包括 node ID、edge ID、statement ID、literal、IRI、list 和 map。绑定值对应当前 view 中已声明对象时，Adapter 必须绑定到局部 ID，使消费者可以继续追踪对象。
+
+当 binding 对应 RDF reifier resource 时，Adapter 绑定该 resource 的 node projection。Statement projection ID 表达 reifier 与被 reify edge 的投影关系，不替代 source binding。
+
+Match view 在 `pattern:` 与 `result` 之间允许声明 `nodes:`、`edges:`、`statements:` 和 `props:` section。这些 section 为 result binding 提供局部对象表。Binding 不得在同一行重复声明对象 term。
+
+=== Match 与 Table 的区别
+
+`match` 用于结果行对应某个图模式的情况。`table` 用于普通记录、聚合、统计或 literal-only 结果。
+
+如果 projection request 声明 `table`，并且查询返回 `?person ?project ?score` 这类不需要恢复图模式的记录，Adapter 输出 `table`。如果 projection request 声明 `match`，并且 query pattern 与 result bindings 支撑 `?a -[?r]-> ?b` 这类图模式阅读，Adapter 输出 `match`。
+
+=== 多模式结果
+
+一个查询结果包含多个不同模式时，Adapter 输出多个 `match` view，或把模式差异明确放入 `pattern:`。同一个 `match` view 中的所有 result 必须满足同一 pattern。

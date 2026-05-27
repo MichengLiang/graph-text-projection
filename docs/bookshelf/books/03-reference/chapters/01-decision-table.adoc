@@ -1,0 +1,23 @@
+[#decision-table]
+== 结构选择表
+
+[cols="1,2,2", options="header"]
+|===
+|场景 |推荐结构 |理由
+
+|一本书内部有第一部、第二部
+|在同一个 `book.adoc` 中使用 part
+|这是 AsciiDoc book 原生支持的书内结构
+
+|上册和下册可以独立发布
+|拆成两个 `books/<id>/book.adoc`
+|它们是两本书，各自保留 `book.adoc`
+
+|多本书共享依赖和构建
+|使用一个 workspace 根 `package.json`
+|依赖由工作区统一固定
+
+|需要站点导航、版本和搜索
+|考虑 Antora
+|Antora 是页面和组件组织工具，适合站点化
+|===

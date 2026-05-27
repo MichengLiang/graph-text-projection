@@ -1,0 +1,50 @@
+[[projector-api]]
+== Projector API
+
+Projector API 把 <<projection-request,projection request>> 投影为 GTP Core Document。它是 SDK 面向 Adapter 使用者的主要入口。
+
+=== Input contract
+
+Projector 接收 source、source result、projection kind、projection options，以及 query-based source 所需的 query text。
+
+[source,text]
+----
+project(source, source_result, projection_kind, options) -> Document | Diagnostics
+project_query(source, query_text, query_result, projection_kind, options) -> Document | Diagnostics
+----
+
+该接口形状是对象契约说明，不是 GTP Core syntax。
+
+=== Projection kind
+
+Projection kind 必填。Projector 不使用 `prefer`、`auto`、`guess` 或 best-effort view selection。
+
+View-specific convenience API 可以存在：
+
+[source,text]
+----
+project_path(query_text, query_result, options) -> Document | Diagnostics
+project_profile(query_text, query_result, focus, options) -> Document | Diagnostics
+project_subgraph(query_text, query_result, options) -> Document | Diagnostics
+project_match(query_text, query_result, options) -> Document | Diagnostics
+project_table(query_text, query_result, options) -> Document | Diagnostics
+project_scalar(query_text, query_result, options) -> Document | Diagnostics
+----
+
+View-specific API 仍必须验证 query text 和 source result 是否支撑对应 projection。
+
+=== Projection parameters
+
+Projection options 可以包含 focus、path variable、pattern source、budget、limit、prefix policy 和 loss policy。
+
+Projection options 不改变 Core grammar。它们只影响 Adapter 如何从 source query/result 生成 declared projection kind 的 Document。
+
+=== Diagnostics
+
+Projector 遇到 projection mismatch 时必须返回 structured diagnostics。它不能静默选择另一个 projection kind，也不能把 mismatch 表示为空结果。
+
+Diagnostics 至少应能表达 missing projection kind、missing parameter、focus ambiguity、path unavailable、pattern unavailable、unsupported source feature 和 adapter loss。
+
+=== Output
+
+Projector 输出 structured Document 或 diagnostics。Canonical GTP Core text 是 Document 的格式化表面。

@@ -1,0 +1,153 @@
+[[neo4j-adapter]]
+== Neo4j Adapter
+
+Neo4j Adapter 将 Neo4j/Cypher projection request 投影为 GTP Core。它按本书引用的 Neo4j Cypher Manual 解释 node、relationship、path、record、property、label、relationship type、list、map、null 和 scalar。
+
+Neo4j Adapter 输出使用：
+
+[source,text]
+----
+source neo4j
+----
+
+=== Projection request
+
+Neo4j Adapter 接收 Neo4j query text、Neo4j query result、declared projection kind 和 projection parameters。Projection kind 必须在 Adapter 投影前确定。
+
+`path` projection 要求 Neo4j path value、path variable 或可明确恢复的 path result。`profile` projection 要求 focus node 或 focus variable。`subgraph` projection 要求 node/relationship collection 或可归档为局部网络的 result。`match` projection 要求 query pattern 和 result bindings。`table` projection 用于普通 records、aggregates 或 scalar collections。`scalar` projection 用于 single scalar。
+
+Projection kind 与 query text 或 query result 不匹配时，Neo4j Adapter 输出 diagnostics。Adapter 不 fallback 到另一个 view。
+
+=== Node 映射
+
+Neo4j node 映射为 `node`。Node 的显示 term 必须能稳定标识源 node。Adapter 使用查询工具选择的 Neo4j node identity 表面；该表面可以来自 `elementId`、内部 id 或工具生成的 URI-like display term。Adapter 必须在实现文档中固定一种 identity 选择规则。
+
+[source,text]
+----
+node N1 <neo4j:node/123>
+----
+
+Node labels 映射为属性。
+
+[source,text]
+----
+prop N1 labels = ["Person", "Scientist"]
+----
+
+Labels 的顺序必须稳定。源结果提供稳定 label 顺序时，Adapter 保留源顺序；源顺序不稳定时，Adapter 使用字典序。
+
+Node properties 映射为 `prop N...`。
+
+[source,text]
+----
+prop N1 name = "Alan Turing"
+prop N1 born = 1912
+----
+
+=== Relationship 映射
+
+Neo4j relationship 映射为 `edge`。Relationship type 映射为 edge predicate。
+
+[source,text]
+----
+edge E1: N1 -[WORKED_AT]-> N2
+----
+
+Relationship properties 映射为 `prop E...`。
+
+[source,text]
+----
+prop E1 startYear = 1939
+prop E1 role = "cryptanalyst"
+----
+
+Neo4j relationship property 不需要 `stmt`。Relationship 在 Neo4j 中已经是可拥有属性的源对象，GTP Core 用 edge owner 表达该属性归属。
+
+Relationship direction 使用源 relationship 的真实方向。Cypher pattern 使用无向匹配时，Adapter 仍按 source relationship direction 输出 `edge`，并在 path view 的 `via` 行使用 `forward` 或 `reverse` 表达遍历方向。
+
+=== Path 映射
+
+Declared `path` projection 将 Neo4j path 映射为 `path` view。Path 中的 node 映射为 `step`。Path 中的 relationship 映射为 `via`。
+
+[source,text]
+----
+path P1 from N1 to N3
+step 0: node N1 <neo4j:node/1>
+via E1: N1 -[KNOWS]-> N2 forward
+step 1: node N2 <neo4j:node/2>
+via E2: N3 -[MEMBER_OF]-> N2 reverse
+step 2: node N3 <neo4j:node/3>
+end
+----
+
+`forward` 表示 path traversal 与 relationship 方向一致。`reverse` 表示 path traversal 与 relationship 方向相反。
+
+Path 中每个 relationship 必须在相邻两个 step 之间出现一次。Path 中重复出现的 node 或 relationship 保持同一 view-local ID。Path 为空时，Adapter 输出只有 `step 0` 的 path view，并使用相同 node 作为 `from` 与 `to`。
+
+如果 projection kind 是 `path`，但 query result 不包含 Neo4j path value 或可明确恢复的 path result，Adapter 报告 path unavailable diagnostic。
+
+=== Record 映射
+
+Cypher RETURN record 可以支撑 declared `match` 或 `table` projection。
+
+当 projection kind 是 `match` 时，Adapter 使用 query text 中的 pattern 和 result bindings 生成 `match` view。
+
+[source,text]
+----
+match M1
+pattern:
+  edge ?r: ?a -[KNOWS]-> ?b
+nodes:
+  node N1 <neo4j:node/1>
+  node N2 <neo4j:node/2>
+edges:
+  edge E1: N1 -[KNOWS]-> N2
+result 1:
+  ?a = N1
+  ?r = E1
+  ?b = N2
+end
+----
+
+当 projection kind 是 `table` 时，Adapter 将聚合、统计或普通标量集合投影为 `table` view。
+
+[source,text]
+----
+table R1
+row 1: ?label = "Person", ?count = 42
+end
+----
+
+=== Scalar、List、Map 和 Null
+
+Neo4j scalar 直接映射为 GTP Core value。List 使用 bracket 表面。Map 使用 brace 表面。Null 使用 `null`。
+
+[source,text]
+----
+prop N1 aliases = ["A. Turing", "Alan Mathison Turing"]
+prop N1 metadata = {source: "neo4j", score: 0.98}
+prop N1 nickname = null
+----
+
+Map 和 list 是 value 表面，不是 Core statement。Adapter 负责保证其中值满足 Core 词法契约，并保留消费者判断源值身份所需的信息。
+
+List 中包含 node、relationship 或 path value 时，Adapter 不把该 list 压成不可追踪字符串。Projection request 必须声明能够暴露这些图对象的 projection kind，例如 `match`、`subgraph` 或 `path`。Map 中包含图对象时同样适用。
+
+=== Statement 使用边界
+
+Neo4j Adapter 不为普通 relationship property 生成 `stmt`。只有当查询结果需要把 relationship 本身作为可引用对象参与另一个投影关系时，Adapter 才生成 `stmt`。
+
+这种情况属于查询工具的显式结果设计，不是 relationship property 的默认投影。
+
+=== 完整性
+
+Neo4j Adapter 如果省略 labels、properties、relationship properties、path segment 或 record values，必须输出 `meta` 或 `warning`。
+
+[source,text]
+----
+meta result.complete = false
+warning GTP201 neo4j-property-omitted
+message = "relationship properties were not requested by the query tool"
+where = "edge E1"
+end
+----

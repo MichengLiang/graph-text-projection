@@ -1,0 +1,44 @@
+[[sdk-surface]]
+== SDK Surface
+
+GTP SDK 是开发者访问 GTP Core 和 Adapter 的公共表面。SDK 提供 parser、formatter、validator、diagnostics、<<projector-api,projector>>、<<structured-document-api,structured Document API>>、<<cli-and-fixtures,fixture support>> 和 <<language-bindings,language bindings>>。
+
+SDK 不定义 Agent runtime、context packing、conversation-level evidence address、prompt wrapper、graph layout、query execution plan projection、database connection lifecycle 或 transaction retry policy。
+
+=== Public responsibilities
+
+SDK 必须支持以下职责：
+
+* parse GTP Core text into structured Document；
+* format structured Document into canonical GTP Core text；
+* validate Document and text against Core invariants；
+* expose diagnostics as structured objects；
+* project source query/result through declared projection kind；
+* support projection request fixtures and snapshot tests；
+* preserve Core semantics across language bindings。
+
+=== Developer experience principles
+
+Explicit projection::
+Projection kind 是请求契约。SDK 不使用 auto view guessing。
+
+Structured first::
+SDK 返回 Document 和 Diagnostics。Canonical string 是 Document 的输出表面之一。
+
+Canonical output::
+所有语言绑定必须输出同一 GTP Core surface。
+
+Diagnostics as objects::
+错误和 warning 必须可由程序读取。
+
+Layered composition::
+SDK 提供 GTP Core text 与 structured Document API，使上层 context packer、Pretty Skin、Inspector 或 Agent runtime 能够消费 GTP 输出；SDK 不定义这些相邻层。
+
+Fixture first::
+SDK 和 Adapter 应支持 projection request fixtures、snapshot tests 和 conformance tests。
+
+=== Non-goals
+
+SDK 可以提供 source driver convenience integration，但 GTP SDK 的核心职责不是执行查询。Database connection、authentication、transaction management、retry policy 和 query execution plan 属于源系统或上层工具。
+
+SDK 可以提供 Pretty Skin 或 Inspector support，但这些显示层不改变 Core canonical surface。

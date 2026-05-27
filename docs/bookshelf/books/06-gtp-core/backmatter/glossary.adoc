@@ -1,0 +1,56 @@
+[[glossary]]
+== 术语表
+
+Graph Text Projection (GTP)::
+面向 GPT/Codex 阅读的图查询结果文本投影规范族。它以 GTP Core 为核心语言，并通过 Adapter 把 Neo4j、RDF 1.2 和 SPARQL 1.2 查询结果投影到 canonical text surface。
+
+GTP Core::
+Graph Text Projection 的核心语言。它定义 canonical surface、view、statement、lexical contract、adapter contract、错误语义和验证方式。
+
+Adapter::
+读取 projection request、归档源对象、验证 declared projection kind 并输出 GTP Core 文本或 diagnostics 的组件。Neo4j Adapter、RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 是当前源承诺。
+
+Projection::
+查询结果面向消费者的可见表达。GTP Core 是文本投影，不是源数据格式。
+
+Canonical surface::
+GTP Core 规定的规范书写表面。
+
+Text surface::
+查询结果进入 GPT/Codex 上下文时的线性文本承载面。Text surface 是 Projection 的具体输出表面，不等于源数据格式。
+
+View::
+服务特定消费者动作的投影结构，例如 `profile`、`path`、`subgraph`、`match`、`table` 和 `scalar`。
+
+Projection request::
+Adapter 执行投影的输入对象。它至少包含 source、source result 和 declared projection kind；query-based source 还必须包含 query text。
+
+Projection kind::
+声明当前源查询结果应投影为哪一种 GTP Core view 的闭合枚举。当前取值为 `profile`、`path`、`subgraph`、`match`、`table` 和 `scalar`。
+
+Observation intent::
+Agent-facing tool schema 可选使用的动作化意图。它可以映射到 projection kind，但不属于 GTP Core canonical surface。
+
+Node::
+当前投影视图中的节点投影单位。
+
+Edge::
+当前投影视图中的有向关系投影单位。
+
+Statement::
+当前投影视图中的可引用陈述投影单位。
+
+Property::
+归属于 node、edge、statement、view 或 result 的 key-value 投影单位。
+
+Pretty Skin::
+Core 之外的显示层。它添加颜色、Unicode 线条、box drawing 或终端分组，但不改变 Core 语义。
+
+Structured Document API::
+SDK 暴露的解析后对象模型。它允许上层工具遍历、验证和格式化 Document、View、Node、Edge、Statement、Property、Meta 和 Diagnostic。
+
+Context packer::
+上层相邻对象。它把 GTP Core 文本、自然语言说明、tool call metadata、token budget、citation instruction 或其他上下文组合成发送给 Agent 的消息。
+
+Evidence address::
+上层 runtime 或 context packer 对工具调用结果、文档、view 和局部 ID 的组合引用方式。它不属于 GTP Core 语义。

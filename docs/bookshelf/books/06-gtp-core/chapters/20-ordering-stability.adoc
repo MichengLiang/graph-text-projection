@@ -1,0 +1,53 @@
+[[ordering-stability]]
+== 排序、稳定性与快照
+
+GTP Core 输出进入 GPT/Codex 上下文，也进入测试 fixture 和快照。相同 source、query text、source result、projection kind 和 projection options 产生不稳定输出会增加审查成本，并使语言模型在重复上下文中读取不同 ID。
+
+=== 稳定 ID 分配
+
+Adapter 按稳定顺序分配局部 ID。稳定顺序来自源结果顺序、查询工具排序规则或 canonical 排序规则。Adapter 必须在自身规范中声明使用哪一种。
+
+同一 view 内，先出现的节点获得较小 NodeID。先出现的关系获得较小 EdgeID。该规则只在 Adapter 未声明更强排序时使用。
+
+=== Section 顺序
+
+同一 view 类型使用稳定 section 顺序。
+
+Profile view section 顺序：
+
+[source,text]
+----
+props:
+out:
+in:
+nodes:
+statements:
+----
+
+Profile view 中的 view-level `meta` 不写成 `meta:` section。约束整个 view 的 `meta` 出现在第一个 section 之前；约束局部分组的 `meta` 出现在被约束 section 之前或之后，但不得破坏 section 内语句连续性。
+
+Subgraph view section 顺序：
+
+[source,text]
+----
+nodes:
+edges:
+statements:
+props:
+----
+
+Subgraph view 中的 view-level `meta` 遵循同一规则，不作为 section 名称出现。
+
+Path view 顺序由 path 步骤决定。补充 section 出现在 path steps 之后。
+
+=== 保留源顺序
+
+当源系统返回有意义顺序时，Adapter 保留源顺序。Path step 顺序、SPARQL ordered result、Cypher ordered result 都属于有意义顺序。
+
+当源顺序无意义或不稳定时，Adapter 使用 canonical 排序。Canonical 排序按显示 term、predicate、source ID、target ID 或 property key 组合排序。
+
+=== 快照测试
+
+GTP Core 实现使用快照测试验证输出稳定性。快照测试不替代语义测试，但它能暴露 ID 分配、section 顺序、属性排序和诊断输出的漂移。
+
+快照输入必须记录 projection kind。快照内容必须包含 source、view、node、edge、prop、stmt、meta 和 warning/error 表面。缺少这些表面的快照不能验证完整投影。

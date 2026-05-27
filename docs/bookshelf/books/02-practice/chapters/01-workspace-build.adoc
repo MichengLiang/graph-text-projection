@@ -1,0 +1,8 @@
+[#workspace-build]
+== 工作区构建
+
+多本书共享根目录的 `package.json`。作者只需要在工作区根目录安装依赖，再运行统一构建命令。
+
+构建脚本会逐本处理 `books/*/book.adoc`，并把输出写入对应的 `build/html/books/<book-id>/` 目录。
+
+image::assets/images/practice-flow.svg[实践卷构建流程]

@@ -1,0 +1,58 @@
+== Table 与 Scalar View
+
+`table` 和 `scalar` view 投影非拓扑查询结果。它们防止普通记录或单值结果被强行伪装成图结构。
+
+=== Table View
+
+`table` view 表示一组记录。
+
+[source,text]
+----
+table R1
+row 1: ?type = <ex:Scientist>, ?count = 42
+row 2: ?type = <ex:Engineer>, ?count = 17
+end
+----
+
+Table row 使用变量绑定表面。Row 不表达图关系。若行内变量之间存在需要消费者恢复的图模式，projection request 应声明 `match` projection kind。
+
+`table` view 允许 view-level `meta`。空结果使用 `meta result.empty = true` 表达。
+
+=== Scalar View
+
+`scalar` view 表示单个结果值。
+
+[source,text]
+----
+scalar R2
+value true
+end
+----
+
+`scalar` view 允许 view-level `meta` 出现在 `value` 之前。
+
+SPARQL `ASK`、单值 count、exists-like 查询和只返回一个标量的 Cypher 查询可以支撑 declared `scalar` projection。
+
+=== 聚合结果
+
+聚合结果可以支撑 declared `table` 或 `scalar` projection。如果聚合按组返回多行，projection request 声明 `table`。如果聚合返回单值，projection request 声明 `scalar`。
+
+[source,text]
+----
+scalar R3
+value 42
+end
+----
+
+=== 空结果
+
+空结果必须显式表示。
+
+[source,text]
+----
+table R4
+meta result.empty = true
+end
+----
+
+空结果不是缺失输出。消费者看到 `result.empty = true` 后，应理解查询成功但没有结果行。

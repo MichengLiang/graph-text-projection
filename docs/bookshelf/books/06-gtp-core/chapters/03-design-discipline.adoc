@@ -1,0 +1,57 @@
+== 设计纪律
+
+GTP Core 的规则进入规范之前，必须具备判断资格。一个规则能否进入当前对象，取决于它是否回应 Neo4j、RDF 1.2 或 SPARQL 1.2 查询结果中的事实，是否服务 GPT/Codex 的消费动作，是否改变投影规约，是否引入可审查成本，以及是否具有验证方式。
+
+=== 事实、需求与规约
+
+Neo4j 查询结果、RDF 1.2 graph/dataset 与 SPARQL 1.2 query result 是 GTP Core 的领域事实来源。GPT/Codex 对查询结果的阅读、解释、核对和推理是期望改变所在。GTP Core 能控制的是投影规约：文本中出现哪些语句、语句如何组合、引用如何建立、错误如何暴露。
+
+GTP Core 不直接改变数据源，也不直接改变语言模型能力。它通过投影结构降低消费者恢复图结构的成本。
+
+Projection kind 是 Adapter 进行投影的上游前提。Query text 和 source result 提供源材料；projection kind 声明消费者动作。缺少 projection kind 时，Adapter 缺少生成特定 view 的判断前提。
+
+=== 表面单位准入
+
+GTP Core 的每个表面单位都需要获得消费者行动授权。
+
+`node` 使消费者能够把局部 ID 与源对象显示项关联。没有 `node`，关系端点只能使用长 IRI、数据库内部值或自然语言标签，引用不稳定。
+
+`edge` 使消费者能够在一行内读取 source、predicate 和 target。没有 `edge`，关系方向必须从表格列名、JSON 嵌套或图形位置中恢复。
+
+`stmt` 使消费者能够读取可引用陈述。没有 `stmt`，RDF 1.2 reifier/triple term 相关结构会与普通节点属性或边属性混淆。
+
+`prop` 使消费者能够判断属性归属。没有 owner 的属性会在节点、关系、陈述或结果之间漂移。
+
+`meta`、`warning` 和 `error` 使消费者能够判断结果完整性和可信范围。没有这些表面，截断和 adapter 损失会被误读为完整事实。
+
+=== Adapter 归档纪律
+
+Adapter 是源语言语义的归档位置。Core 不能替 Adapter 判断一个 Neo4j value 或 RDF term 的源语义。
+
+Neo4j relationship property 不能被 Core 自动解释为 RDF reification。RDF reifier 不能被 Core 自动解释为 property graph relationship property。两者可以投影到相似的文本结构，但它们的来源语义由各自 Adapter 说明。
+
+Adapter 必须声明 source。没有 source 的 GTP Core 文档缺少解释前提，消费者无法判断 `stmt`、literal、ID、relationship property 或 RDF reifier 的来源语义。
+
+Adapter 必须按 declared projection kind 生成对应 view。Adapter 不能把未声明的消费者动作隐藏在实现内部，也不能在 projection kind 与 query/result 不匹配时静默选择另一个 view。
+
+=== 过程语汇限制
+
+GTP Core 规范不使用阶段词替代对象边界。规则不能写成“第一版支持”“后续支持”“先做”“默认轻量”。当前对象负责某个结构时，正文说明它回应的事实和消费者动作；当前对象不负责某个结构时，正文把它归档为相邻对象或 adapter 外部职责。
+
+实施计划可以使用阶段安排。规范定义不能使用阶段安排说明对象本体。
+
+`auto`、`prefer`、`best effort` 和 view guessing 不能替代 projection contract。Projection kind 是请求契约，不是 Adapter 的启发式偏好。
+
+=== 引用坐标
+
+引用坐标只在参与判断时出现。
+
+W3C RDF 1.2 文档用于约束 RDF 1.2 Adapter。W3C SPARQL 1.2 文档用于约束 SPARQL 1.2 Adapter。Neo4j/Cypher 文档用于约束 Neo4j Adapter。Graphviz DOT 与 Mermaid 用于说明 `->`、edge label 和文本图语料的参考地位。Rust diagnostics、Biome 和 Ruff 用于说明 reporter 分层和诊断输出的参考地位。参考坐标列于 <<_参考资料>>。
+
+引用不能替代规则。规则必须在 GTP Core 的对象边界内写明。
+
+=== 完成声明
+
+GTP Core 的完成声明依赖验证。规范存在不证明实现正确；formatter 能输出文本不证明消费者能正确读取；语言模型一次回答正确不证明投影满足需求。
+
+完成判断至少需要 parser round-trip、projection request fixture、Neo4j fixture、RDF 1.2 fixture、SPARQL 1.2 fixture、错误诊断样例和语言模型抽取评估。验证规则在 <<verification>> 中定义。

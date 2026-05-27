@@ -1,0 +1,240 @@
+== 端到端示例
+
+本章给出 projection request 与 GTP Core output 的组合示例。示例用于展示规则组合，不替代前文规则。
+
+=== Neo4j Profile
+
+Projection request:
+
+[source,text]
+----
+source: neo4j
+projection kind: profile
+focus: n
+query text: MATCH (n {id: $id})-[r]-(m) RETURN n, r, m
+----
+
+GTP output:
+
+[source,text]
+----
+source neo4j
+
+profile N1 <neo4j:node/1>
+props:
+  prop N1 labels = ["Person"]
+  prop N1 name = "Alan Turing"
+out:
+  edge E1: N1 -[WORKED_AT]-> N2
+in:
+  edge E2: N3 -[INFLUENCED_BY]-> N1
+nodes:
+  node N1 <neo4j:node/1>
+  node N2 <neo4j:node/2>
+  node N3 <neo4j:node/3>
+end
+----
+
+=== Neo4j Path
+
+Projection request:
+
+[source,text]
+----
+source: neo4j
+projection kind: path
+query text: MATCH p = ... RETURN p
+----
+
+GTP output:
+
+[source,text]
+----
+source neo4j
+
+path P1 from N1 to N3
+step 0: node N1 <neo4j:node/1>
+via E1: N1 -[KNOWS]-> N2 forward
+step 1: node N2 <neo4j:node/2>
+via E2: N3 -[MEMBER_OF]-> N2 reverse
+step 2: node N3 <neo4j:node/3>
+props:
+  prop E1 since = 1940
+end
+----
+
+=== RDF 1.2 Reifier Subgraph
+
+Projection request:
+
+[source,text]
+----
+source: rdf12
+projection kind: subgraph
+source result: RDF graph fragment containing reifier <ex:employment_1939>
+----
+
+GTP output:
+
+[source,text]
+----
+source rdf12
+prefix ex = <http://example.org/>
+
+subgraph G1
+nodes:
+  node N1 <ex:Alan_Turing>
+  node N2 <ex:Bletchley_Park>
+  node N3 <ex:Winston_Churchill>
+  node N4 <ex:employment_1939>
+edges:
+  edge E1: N1 -[ex:workedAt]-> N2
+  edge E2: N3 -[ex:authorized]-> N4
+statements:
+  stmt S1: N4 reifies E1
+props:
+  prop N4 ex:startYear = 1939
+end
+----
+
+If a source binding returns the reifier resource, the binding points to `N4`. `S1` identifies the statement projection and does not replace the source variable.
+
+=== SPARQL SELECT Match
+
+Projection request:
+
+[source,text]
+----
+source: sparql12
+projection kind: match
+query text: SELECT ?s ?o WHERE { ?s ex:knows ?o }
+----
+
+GTP output:
+
+[source,text]
+----
+source sparql12
+prefix ex = <http://example.org/>
+
+match M1
+pattern:
+  edge ?match: ?s -[ex:knows]-> ?o
+nodes:
+  node N1 <ex:Alice>
+  node N2 <ex:Bob>
+  node N3 <ex:Carol>
+edges:
+  edge E1: N1 -[ex:knows]-> N2
+  edge E2: N3 -[ex:knows]-> N2
+result 1:
+  ?s = N1
+  ?o = N2
+result 2:
+  ?s = N3
+  ?o = N2
+end
+----
+
+=== SPARQL SELECT Table
+
+Projection request:
+
+[source,text]
+----
+source: sparql12
+projection kind: table
+query text: SELECT ?type (COUNT(?s) AS ?count) WHERE { ?s a ?type } GROUP BY ?type
+----
+
+GTP output:
+
+[source,text]
+----
+source sparql12
+prefix ex = <http://example.org/>
+
+table R1
+row 1: ?type = <ex:Scientist>, ?count = 42
+row 2: ?type = <ex:Engineer>, ?count = 17
+end
+----
+
+=== SPARQL ASK Scalar
+
+Projection request:
+
+[source,text]
+----
+source: sparql12
+projection kind: scalar
+query text: ASK { ?s ex:knows ?o }
+----
+
+GTP output:
+
+[source,text]
+----
+source sparql12
+
+scalar R1
+value true
+end
+----
+
+=== Truncated Subgraph
+
+Projection request:
+
+[source,text]
+----
+source: neo4j
+projection kind: subgraph
+query text: MATCH (a)-[r]->(b) RETURN a, r, b LIMIT 50
+----
+
+GTP output:
+
+[source,text]
+----
+source neo4j
+
+subgraph G1
+meta result.complete = false
+meta edges.count = 327
+meta edges.shown = 50
+nodes:
+  node N1 <neo4j:node/1>
+  node N2 <neo4j:node/2>
+edges:
+  edge E1: N1 -[RELATED_TO]-> N2
+end
+
+warning GTP009 truncated-result
+message = "edges limited to 50 of 327"
+where = "subgraph G1 edges"
+end
+----
+
+=== Projection Mismatch Error
+
+Projection request:
+
+[source,text]
+----
+source: neo4j
+projection kind: path
+query text: MATCH (n) RETURN count(n)
+----
+
+GTP output:
+
+[source,text]
+----
+source neo4j
+
+error GTP020 projection-path-unavailable
+message = "path projection requires a path value, but source result contains a single scalar"
+where = "RETURN count(n)"
+end
+----

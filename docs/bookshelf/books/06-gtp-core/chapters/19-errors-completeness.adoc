@@ -1,0 +1,129 @@
+[[errors-completeness]]
+== 错误与完整性语义
+
+GTP Core 的错误与完整性语义用于限制消费者对投影结果的信任范围。查询结果不完整、源语义未投影、引用损坏或语法错误时，输出必须显式暴露这些状态。
+
+=== `meta result.complete`
+
+`meta result.complete` 表示当前 view 是否完整覆盖 Adapter 所声明的结果范围。
+
+[source,text]
+----
+meta result.complete = true
+----
+
+[source,text]
+----
+meta result.complete = false
+----
+
+`false` 表示消费者不能把当前 view 当作完整结果。Adapter 必须同时说明限制来源，例如 shown/count、limit、paging 或 source omission。
+
+=== 截断
+
+截断是非致命完整性限制。Adapter 截断节点、关系、属性、路径或行记录时，必须输出 `meta` 或 `warning`。
+
+[source,text]
+----
+meta edges.count = 327
+meta edges.shown = 50
+meta result.complete = false
+----
+
+=== Warning
+
+Warning 表示当前 view 可读，但存在影响解释的限制。
+
+[source,text]
+----
+warning GTP009 truncated-result
+message = "edges limited to 50 of 327"
+where = "subgraph G1 edges"
+end
+----
+
+Warning 不阻止消费者继续读取结果。消费者必须把 warning 纳入回答范围。
+
+=== Error
+
+Error 表示当前投影无法作为完整 GTP Core 结果使用。
+
+[source,text]
+----
+error GTP001 unknown-ref
+message = "edge E2 targets missing ref S1"
+where = "edge E2"
+end
+----
+
+Error view 是查询工具失败输出或 parser 对无效文档的诊断输出。
+
+=== 错误码
+
+`GTP001 unknown-ref`::
+语句引用了当前 view 中未声明的 ID。
+
+`GTP002 duplicate-id`::
+同一 view 内重复声明同一 ID。
+
+`GTP003 invalid-edge-surface`::
+`edge` 语句不符合 `edge E1: N1 -[predicate]-> N2`。
+
+`GTP004 prop-owner-missing`::
+`prop` owner 不存在或无法解释。
+
+`GTP005 view-missing-end`::
+View 未使用 `end` 闭合。
+
+`GTP006 source-missing`::
+文档缺少 source 声明。
+
+`GTP007 adapter-loss`::
+Adapter 发现源语义无法完整投影。
+
+`GTP008 unsupported-source-feature`::
+源结果包含当前 Adapter 合约外的对象。
+
+`GTP009 truncated-result`::
+结果被截断或分页。
+
+`GTP010 invalid-token`::
+输入包含不能进入当前语句位置的 token。
+
+`GTP011 unterminated-string`::
+String 缺少同一行内的闭合 double quote。
+
+`GTP012 unterminated-angle-term`::
+Angle term 缺少同一行内的闭合 `>`。
+
+`GTP013 unbalanced-value-surface`::
+List、map 或 nested value surface 的 bracket/brace 不平衡。
+
+`GTP014 invalid-prefix-ref`::
+Compact IRI display 或 QName predicate 使用了无法解释的 prefix reference。
+
+Adapter 允许定义 source-specific 错误码。Source-specific 错误码不得覆盖 Core 错误码含义。
+
+=== Projection request diagnostics
+
+Projection request diagnostics 表示 Adapter 无法按 declared projection kind 生成对应 view。
+
+`GTP015 projection-kind-missing`::
+Projection request 缺少 projection kind。调用者必须补充 projection kind 或由上层 observation intent 映射出 projection kind。
+
+`GTP016 projection-result-mismatch`::
+Declared projection kind 与 query text 或 source result 不兼容。调用者必须修改 projection kind 或修改查询。
+
+`GTP017 projection-parameter-missing`::
+Projection kind 所需参数缺失，例如 profile focus、path variable 或 pattern source。
+
+`GTP018 projection-focus-ambiguous`::
+Profile projection 无法唯一确定 focus。调用者必须声明 focus。
+
+`GTP019 projection-pattern-unavailable`::
+Match projection 需要 pattern，但 query text 或 query parse result 不可用。
+
+`GTP020 projection-path-unavailable`::
+Path projection 需要 path value 或可明确恢复的 path result，但 source result 不提供该对象。
+
+Projection request diagnostics 可以作为 error view 输出，也可以作为 SDK structured diagnostics 返回。它们不得被静默修复。

@@ -1,0 +1,83 @@
+[[core-semantics]]
+== Core 语义
+
+GTP Core 的语义是投影语义。它描述文本表面如何建立当前 view 内的引用、关系、属性、陈述、完整性和诊断。它不替源语言定义数据模型。
+
+=== ID 绑定
+
+`node`、`edge` 和 `stmt` 语句建立局部 ID 绑定。ID 绑定只在当前 view 内有效。重复 ID 是错误。
+
+[source,text]
+----
+node N1 <ex:Alice>
+edge E1: N1 -[ex:knows]-> N2
+----
+
+上例中，`N1` 由 node 语句绑定。`E1` 由 edge 语句绑定。`N2` 必须在当前 view 中由 node 语句绑定，或者由 adapter 规则允许作为前向引用并在 view 结束前声明。
+
+=== 关系方向
+
+`edge` 语句表达真实投影方向。`N1 -[ex:knows]-> N2` 表示该投影关系从 `N1` 指向 `N2`。`in:` 或 `out:` section 不改变该方向。
+
+Profile view 中的入边必须仍以真实方向书写。
+
+[source,text]
+----
+in:
+  edge E2: N3 -[ex:namedAfter]-> N1
+----
+
+该语句表示 `N3` 指向 focus node `N1`。它不使用反向箭头表面。
+
+=== Statement 语义
+
+`stmt` 语句把一个可引用陈述投影单位与一个关系投影关联起来。
+
+[source,text]
+----
+stmt S1: N4 reifies E1
+----
+
+`S1` 是 statement projection ID。`N4` 是代表源系统中可陈述对象的 node projection。`E1` 是被该对象 reify 或指称的关系投影。
+
+在 RDF 1.2 Adapter 中，`N4 reifies E1` 对应 RDF 1.2 reifier 与 triple term 的投影关系。SPARQL 1.2 Adapter 在投影 RDF term 或 graph result 时使用同一 RDF 1.2 归档规则。在 Neo4j Adapter 中，普通 relationship property 不产生 `stmt`；Neo4j Adapter 只有在查询结果需要把 relationship value 作为可引用对象时使用 `stmt`。
+
+=== 属性归属
+
+`prop` 的 owner 决定属性归属。
+
+[source,text]
+----
+prop N1 rdfs:label = "Alice"@en
+prop E1 since = 2020
+prop S1 ex:confidence = 0.93
+----
+
+这些语句分别把属性归属于 node、edge 和 statement。缩进、section 名称和相邻语句不改变 owner。
+
+=== 完整性语义
+
+`meta` 语句描述投影状态。它不描述源图事实。
+
+[source,text]
+----
+meta result.complete = false
+meta out.count = 327
+meta out.shown = 50
+----
+
+消费者读取 `result.complete = false` 后，不能把当前 view 当作完整查询结果。`out.count` 与 `out.shown` 描述投影范围，而不是图中的关系。
+
+=== 诊断语义
+
+`warning` 表示投影可读但存在限制。`error` 表示投影不可作为完整结果使用。
+
+Warning 和 error 的 `message` 面向人类与语言模型；`where` 指向产生诊断的投影位置。诊断不改变源数据，只改变消费者对当前投影的信任范围。
+
+=== 源语义边界
+
+`source` 声明决定 adapter 解释规则。相同 Core 表面在不同 source 下可来自不同源对象。
+
+在 `source neo4j` 下，`prop E1 since = 2020` 表示 Neo4j Adapter 投影的 relationship property。
+
+在 `source rdf12` 下，`prop N1 rdfs:label = "Alice"@en` 表示 RDF Adapter 将 literal-valued triple 投影为 node property 表面。该投影不把 RDF graph 改写为 property graph；它只为消费者提供更直接的阅读表面。

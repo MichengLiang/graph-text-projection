@@ -1,0 +1,72 @@
+[[document-structure]]
+== 文档结构与作用域
+
+GTP Core 文档由必需 header 和一个或多个 view 构成。Header 声明 source、prefix 和其他适用于其后 view 的解释前提。View 承载 projection request 生成的一个投影表面，并使用 `end` 显式闭合。
+
+GTP Core 文档不是自然语言段落集合。每个非空行都属于 header、view、section、statement、diagnostic 或闭合标记。实现者可以用行级 parser 读取 GTP Core 文档。
+
+Projection request、query text、tool call metadata、observation intent、context packing instruction 和 evidence address 不属于 GTP Core document body。它们属于 SDK/API、Adapter 输入或上层相邻对象。
+
+=== Header
+
+Header 出现在第一个 view 之前。Header 包含一个 `source` 声明和零个或多个 `prefix` 声明。
+
+`source` 声明当前文档的源适配器。GTP Core 的源承诺包括 `neo4j`、`rdf12` 和 `sparql12`。一个 GTP Core 文档只包含一个 source；混合来源结果由查询工具拆分为多个 GTP Core 文档。
+
+[source,text]
+----
+source neo4j
+----
+
+`prefix` 声明紧凑 IRI 前缀。前缀声明服务 RDF 1.2 Adapter 与 SPARQL 1.2 Adapter，也服务 Neo4j Adapter 生成的显示项。GTP Core 文档中出现 compact IRI term 或 QName predicate 时，对应 prefix 必须在 header 中声明。未声明 prefix 的冒号形式只允许出现在源适配器定义的 bare predicate 或 opaque display term 中。
+
+[source,text]
+----
+prefix ex = <http://example.org/>
+prefix rdf = <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+----
+
+Header 不承载查询结果对象。节点、关系、属性、路径步骤和变量绑定必须出现在 view 中。
+
+=== View
+
+View 是 GTP Core 的结果投影单位。每个 view 使用 view 关键字开启，并使用 `end` 闭合。View 内允许出现 view-level `meta` 语句和该 view 类型允许的 section。
+
+[source,text]
+----
+subgraph G1
+nodes:
+  node N1 <ex:Alice>
+end
+----
+
+View 类型包括 `profile`、`path`、`subgraph`、`match`、`table` 和 `scalar`。每个 view 类型对应一种消费者动作。Projection request 声明 projection kind；Adapter 按该 projection kind 生成对应 view。
+
+=== Section
+
+Section 是 view 内部的同类语句分组。Section 名称以冒号结尾。GTP Core 允许的 section 由 view 类型限制。`meta` 是 view-level 语句，不需要放入 section。
+
+[source,text]
+----
+nodes:
+  node N1 <ex:Alice>
+  node N2 <ex:Bob>
+edges:
+  edge E1: N1 -[ex:knows]-> N2
+----
+
+Section 只组织语句，不改变语句语义。`edge` 的方向由 `edge` 语句本身决定，不由 `out:` 或 `in:` 的视觉位置决定。`out:` 和 `in:` 只表示 profile view 中相对于 focus node 的分组。
+
+=== 作用域
+
+GTP Core 的局部 ID 作用域为单个 view。`N1`、`E1`、`S1` 等 ID 只在当前 view 内有效。另一个 view 中出现同名 ID 时，它指向另一个局部对象，除非该 view 重新声明相同显示项。
+
+View-local scope 降低语言模型跨远距离维护 ID 表的成本。它也使每个 view 能够被独立复制、测试和解析。
+
+Header 中的 prefix 作用于同一文档内所有 view。Source 声明同样作用于同一文档内所有 view。View 内不重新声明 source。
+
+=== 闭合规则
+
+每个 view 必须以 `end` 闭合。`end` 标记结束最近打开的 view。GTP Core 不使用缩进或空行闭合 view。
+
+缺少 `end` 的文档不是完整 GTP Core 文档。Parser 报告 view 未闭合错误。

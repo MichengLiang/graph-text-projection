@@ -1,0 +1,114 @@
+[[lexical-values]]
+== 词法与基本值
+
+GTP Core 的词法使用 ASCII canonical surface。Core 语义不依赖 Unicode 图形符号、颜色、终端列宽或字体渲染。Token、term、predicate、string 和 value 的文本边界由 <<lexical-contract>> 定义。
+
+=== 行与空白
+
+GTP Core 是行级文本格式。每条语句占一行。空行只出现在 view 之间，用于人类阅读；空行不表达对象语义。
+
+缩进用于提升扫描性。缩进不承担归属语义。属性归属由 owner ID 表达；关系方向由 `edge` 语句表达；view 边界由 view 关键字和 `end` 表达。
+
+Core 输出不产生注释。注释容易让 GPT/Codex 混淆规范表面与解释性文字。解释属于文档，查询结果输出属于 Core。
+
+=== ID
+
+ID 是 GTP Core 文档中的局部引用。ID 不等于源数据库持久 ID。
+
+节点 ID 使用 `N` 加正整数。
+
+[source,text]
+----
+N1
+N2
+N37
+----
+
+关系 ID 使用 `E` 加正整数。
+
+[source,text]
+----
+E1
+E2
+----
+
+陈述 ID 使用 `S` 加正整数。
+
+[source,text]
+----
+S1
+S2
+----
+
+View ID 使用对应前缀加正整数。`G` 表示 subgraph，`P` 表示 path，`M` 表示 match，`R` 表示 table 或 scalar result。
+
+[source,text]
+----
+G1
+P1
+M1
+R1
+----
+
+ID 由 adapter 分配。Adapter 在同一 view 内保持 ID 唯一。ID 分配保持稳定，使同一输入在相同排序规则下产生相同输出。
+
+=== Term
+
+Term 是 GTP Core 中显示源对象或值的表面。Term 的边界规则由 <<lexical-contract>> 定义。
+
+IRI term 使用 angle form。Angle form 内部可以是完整 IRI，也可以是已由 `prefix` 声明约束的 compact IRI display。
+
+[source,text]
+----
+<http://example.org/Alice>
+<ex:Alice>
+----
+
+Blank node 使用 RDF blank node 表面。
+
+[source,text]
+----
+_:b1
+----
+
+Literal 保留源 lexical form。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 保留 datatype、language tag 和 directional language tag。Neo4j Adapter 保留标量、列表和映射的可读表面。
+
+[source,text]
+----
+"Alice"@en
+"1912-06-23"^^xsd:date
+42
+true
+null
+["Person", "Scientist"]
+{name: "Alice", score: 0.98}
+----
+
+List 和 map 值是 value 表面，不是 GTP Core 的结构语句。Parser 把完整 list 或 map 作为单个 value 解析单元保留；源语义由 adapter 解释。List/map 的平衡边界和 row binding 中的 value 分隔规则见 <<lexical-contract>>。
+
+=== Predicate
+
+Predicate 表示关系标签或属性键。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 可使用 QName 或 IRI。Neo4j Adapter 可使用 relationship type 或 property key。Predicate 的语句内边界由 <<lexical-contract>> 定义。
+
+[source,text]
+----
+ex:knows
+rdf:type
+WORKED_AT
+name
+----
+
+Predicate 出现在 `edge` 或 `prop` 语句中。GTP Core 不使用 `#predicate` 作为 Core 表面，避免与注释、fragment 和私有符号习惯混淆。
+
+=== Variable
+
+Variable 用于 match 和 table view 中的查询绑定。Variable 使用问号前缀。
+
+[source,text]
+----
+?person
+?relationship
+?count
+----
+
+Variable 名称来自源查询或 adapter 生成的稳定名称。

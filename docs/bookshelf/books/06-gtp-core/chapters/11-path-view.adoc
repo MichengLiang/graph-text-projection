@@ -1,0 +1,70 @@
+== Path View
+
+`path` view 投影节点与关系的有序行走。它同时表达真实关系方向和路径遍历方向。
+
+[source,text]
+----
+path P1 from N1 to N4
+step 0: node N1 <ex:Alice>
+via E1: N1 -[ex:knows]-> N2 forward
+step 1: node N2 <ex:Bob>
+via E2: N2 -[ex:worksAt]-> N3 forward
+step 2: node N3 <ex:Lab>
+via E3: N4 -[ex:memberOf]-> N3 reverse
+step 3: node N4 <ex:Carol>
+end
+----
+
+Path view 中由 `step` 声明的 node ID 与由 `via` 声明的 edge ID 具有绑定效力。补充 `props:` 或 `statements:` section 引用这些 ID 时，不需要重复声明相同 node 或 edge。
+
+=== Header
+
+Path header 声明 path ID、起点和终点。
+
+[source,text]
+----
+path P1 from N1 to N4
+----
+
+`from` 与 `to` 表示遍历序列的起点和终点。它们不改变任何 edge 的真实方向。
+
+=== Step
+
+`step` 语句声明路径中的节点位置。Step index 从 `0` 开始，按路径顺序递增。
+
+[source,text]
+----
+step 2: node N3 <ex:Lab>
+----
+
+Step index 是路径坐标。消费者可以用它回答“第几步发生反向遍历”或“某节点位于路径第几步”。
+
+=== Via
+
+`via` 语句声明相邻 step 之间使用的关系。
+
+[source,text]
+----
+via E3: N4 -[ex:memberOf]-> N3 reverse
+----
+
+Edge expression 表示真实关系方向。`forward` 表示路径行走方向与 edge 方向一致。`reverse` 表示路径行走方向与 edge 方向相反。
+
+`reverse` 不改变 edge。它只描述 path traversal。
+
+=== Path 中的属性
+
+Path view 可以包含 `props:` section，用于声明路径中 node、edge 或 statement 的属性。
+
+[source,text]
+----
+props:
+  prop E1 since = 2020
+  prop E3 confidence = 0.87
+----
+
+属性归属仍由 owner ID 决定。
+
+=== 多路径结果
+
+一个查询返回多条路径时，Adapter 输出多个 `path` view，或在 `match` view 中绑定多个 path ID。每个 path view 拥有独立 ID scope。

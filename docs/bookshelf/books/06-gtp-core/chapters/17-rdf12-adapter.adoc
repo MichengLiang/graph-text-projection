@@ -1,0 +1,116 @@
+[[rdf12-adapter]]
+== RDF 1.2 Adapter
+
+RDF 1.2 Adapter 将 RDF projection request 投影为 GTP Core。它按本书引用的 W3C RDF 1.2 文档解释 RDF term、triple、triple term、reifier、graph 和 dataset。
+
+RDF 1.2 Adapter 输出使用：
+
+[source,text]
+----
+source rdf12
+----
+
+=== Projection request
+
+RDF 1.2 Adapter 接收 RDF graph 或 dataset、declared projection kind 和 projection parameters。`subgraph` projection 用于 RDF graph 或 dataset fragment。`profile` projection 需要 focus term。Projection kind 与 RDF input 不匹配时，Adapter 输出 diagnostics。
+
+RDF Adapter 不从 graph 形状猜测观察意图。同一个 graph fragment 可以被投影为 `profile` 或 `subgraph`；projection request 必须声明当前 projection kind。
+
+=== IRI
+
+IRI 映射为 angle term。Adapter 使用 prefix 生成 compact IRI 时，必须在 header 中声明 prefix。
+
+[source,text]
+----
+prefix ex = <http://example.org/>
+node N1 <ex:Alice>
+----
+
+使用 compact IRI 时，prefix 必须声明。
+
+=== Blank node
+
+Blank node 映射为 node，显示 term 使用 blank node surface。
+
+[source,text]
+----
+node N1 _:b1
+----
+
+Blank node scope 由 RDF Adapter 保证。跨 view 复制 blank node 时，Adapter 必须重新声明，不能要求消费者跨 view 推断同一 blank node。
+
+=== Literal
+
+Literal 保留 lexical form、datatype、language tag 和 directional language tag。Literal surface 必须满足 Core 的 RDF literal suffix 规则。
+
+[source,text]
+----
+prop N1 rdfs:label = "Alice"@en
+prop N1 ex:birthDate = "1912-06-23"^^xsd:date
+----
+
+RDF Adapter 把适合属性阅读的 literal-valued triple 投影为 `prop`。该投影只是阅读表面，不把 RDF graph 改写为 property graph。
+
+=== Ordinary triple
+
+当 object 是资源型 term 时，ordinary triple 映射为 `edge`。
+
+[source,text]
+----
+edge E1: N1 -[ex:knows]-> N2
+----
+
+当 object 是 literal 且 view 适合属性阅读时，ordinary triple 映射为 `prop`。
+
+[source,text]
+----
+prop N1 ex:age = 42
+----
+
+Adapter 必须稳定决定哪些 literal-valued triples 进入 `prop`。查询工具需要保留三元组形态时，把 literal 作为 edge target value 投影；该选择必须在 Adapter 规则中保持一致并进入实现文档。
+
+=== Triple term 与 reifier
+
+RDF 1.2 中，triple term 使 RDF triple 可以作为 RDF term。Reifier 是通过 RDF 1.2 reification 机制指称 triple term 的资源。
+
+RDF Adapter 使用 `stmt` 表达 reifier 与被 reify triple 的投影关系。
+
+[source,text]
+----
+nodes:
+  node N1 <ex:Alan_Turing>
+  node N2 <ex:Bletchley_Park>
+  node N3 <ex:employment_1939>
+edges:
+  edge E1: N1 -[ex:workedAt]-> N2
+statements:
+  stmt S1: N3 reifies E1
+props:
+  prop N3 ex:startYear = 1939
+----
+
+`N3` 是 RDF reifier resource 的 node projection。`E1` 是被 reify triple 的 edge projection。`S1` 是 GTP Core statement projection ID。
+
+`stmt` 不把 RDF reifier 改写为 Neo4j relationship property。它只把 RDF 1.2 reification 关系投影为 GPT/Codex 可读表面。
+
+Reifier resource 同时保留 node 身份。关于 reifier resource 的 RDF triples 继续按普通 triple 规则投影；literal-valued triples 可以进入 `prop N3 ...`，resource-valued triples 进入 `edge`。`stmt S1: N3 reifies E1` 只声明 reifier 与被 reify triple 的投影关系，不吞并 reifier 的其他 RDF 关系。
+
+当 source binding 返回 reifier resource 时，binding 应指向该 reifier resource 的 node projection。Statement projection ID 不冒充 source variable。需要观察 reifier 与被 reify triple 的关系时，消费者读取 `stmt` 语句。
+
+=== Named graph 与 dataset
+
+RDF dataset 中的 named graph 如果进入投影，Adapter 必须声明 graph provenance。GTP Core 使用 view-level `meta graph.term = <...>` 记录当前 view 的 graph term。一个 view 同时包含多个 named graph 时，Adapter 必须拆分 view，或使用 source-specific `meta` key 明确每个投影对象的 graph provenance。
+
+如果 named graph 信息被省略，Adapter 必须输出 warning。
+
+[source,text]
+----
+warning GTP301 rdf-named-graph-omitted
+message = "named graph provenance was not projected"
+where = "subgraph G1"
+end
+----
+
+=== 完整性
+
+RDF Adapter 如果省略 triple、literal datatype、language tag、reifier、named graph 或 dataset 信息，必须输出 `meta`、`warning` 或 `error`。源语义损失不能隐藏。

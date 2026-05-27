@@ -1,0 +1,92 @@
+== Profile View
+
+`profile` view 以一个 focus node 为中心，投影该节点的属性、出边、入边和相关节点声明。
+
+[source,text]
+----
+profile N1 <ex:Alan_Turing>
+props:
+  prop N1 rdf:type = <ex:Scientist>
+  prop N1 ex:birthDate = "1912-06-23"^^xsd:date
+out:
+  edge E1: N1 -[ex:invented]-> N2
+in:
+  edge E2: N3 -[ex:namedAfter]-> N1
+nodes:
+  node N1 <ex:Alan_Turing>
+  node N2 <ex:Turing_Machine>
+  node N3 <ex:ACM_Turing_Award>
+end
+----
+
+=== Focus node
+
+Profile header 声明 focus node。
+
+[source,text]
+----
+profile N1 <ex:Alan_Turing>
+----
+
+Header 中的 `N1` 必须在 `nodes:` section 中声明。Header term 与 node statement 的 term 应一致。
+
+=== `props`
+
+`props:` section 包含归属于 focus node 的属性投影。Neo4j Adapter 把 node properties 投影为 `prop N1 ...`。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 把适合属性阅读的 literal-valued triples 投影为 `prop N1 ...`。
+
+Profile view 中的 `props:` 不承载关系属性。关系属性必须使用对应 edge 或 statement owner。
+
+=== `out`
+
+`out:` section 包含 source 为 focus node 的关系。
+
+[source,text]
+----
+out:
+  edge E1: N1 -[ex:invented]-> N2
+----
+
+`out:` 不改变 edge 语义。它只说明这些 edge 从 focus node 出发。
+
+=== `in`
+
+`in:` section 包含 target 为 focus node 的关系。入边仍按真实方向书写。
+
+[source,text]
+----
+in:
+  edge E2: N3 -[ex:namedAfter]-> N1
+----
+
+GTP Core 不使用反向箭头表面表达入边。该规则避免消费者把 predicate 的 subject/object 方向读反。
+
+=== `nodes`
+
+`nodes:` section 声明 profile 中出现的节点 ID。Focus node、出边 target 和入边 source 都必须在 `nodes:` 中声明。
+
+=== `statements`
+
+`statements:` section 声明与当前 profile 相关的可引用陈述投影。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 在 profile 中需要表达 reifier 与被 reify triple 的关系时使用该 section。
+
+[source,text]
+----
+statements:
+  stmt S1: N4 reifies E1
+----
+
+`statements:` 不改变 focus node。它只为 profile 中出现的 `stmt` ID 建立局部绑定。
+
+Adapter 省略未显示邻居的属性时，必须通过 `meta` 或 `warning` 声明省略行为。
+
+=== 截断
+
+Profile view 容易遇到高出度或高入度节点。Adapter 限制边数时，必须输出完整性信息。
+
+[source,text]
+----
+meta out.count = 327
+meta out.shown = 50
+meta result.complete = false
+----
+
+消费者看到 `result.complete = false` 后，不能把当前 profile 解释为节点的完整邻域。
