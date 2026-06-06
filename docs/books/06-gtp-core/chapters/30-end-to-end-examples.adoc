@@ -2,6 +2,7 @@
 
 本章给出 projection request 与 GTP Core output 的组合示例。示例用于展示规则组合，不替代前文规则。
 
+[[examples-neo4j-profile]]
 === Neo4j Profile
 
 Projection request:
@@ -35,6 +36,7 @@ nodes:
 end
 ----
 
+[[examples-neo4j-path]]
 === Neo4j Path
 
 Projection request:
@@ -63,6 +65,7 @@ props:
 end
 ----
 
+[[examples-rdf12-reifier-subgraph]]
 === RDF 1.2 Reifier Subgraph
 
 Projection request:
@@ -99,6 +102,7 @@ end
 
 If a source binding returns the reifier resource, the binding points to `N4`. `S1` identifies the statement projection and does not replace the source variable.
 
+[[examples-sparql-select-match]]
 === SPARQL SELECT Match
 
 Projection request:
@@ -136,6 +140,7 @@ result 2:
 end
 ----
 
+[[examples-sparql-select-table]]
 === SPARQL SELECT Table
 
 Projection request:
@@ -160,6 +165,7 @@ row 2: ?type = <ex:Engineer>, ?count = 17
 end
 ----
 
+[[examples-sparql-ask-scalar]]
 === SPARQL ASK Scalar
 
 Projection request:
@@ -182,6 +188,7 @@ value true
 end
 ----
 
+[[examples-truncated-subgraph]]
 === Truncated Subgraph
 
 Projection request:
@@ -216,6 +223,7 @@ where = "subgraph G1 edges"
 end
 ----
 
+[[examples-projection-mismatch-error]]
 === Projection Mismatch Error
 
 Projection request:

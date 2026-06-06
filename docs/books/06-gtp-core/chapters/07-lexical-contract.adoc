@@ -5,6 +5,7 @@ GTP Core 的词法契约定义 canonical surface 中 token、term、predicate、
 
 词法契约处理的是 Core 结构如何在一维文本中保持可判定边界。源对象是什么，由 Adapter 归档；源值意味着什么，由源系统语义解释；Core 只规定这些对象进入公共投影表面时，哪些字符形成结构边界，哪些字符保留在 value 内部。
 
+[[lexical-contract-line-boundary]]
 === 行边界
 
 Canonical GTP Core 输出中的每条语句占一行。String、term、list、map 和 diagnostic field 不跨越 structural newline。
@@ -13,12 +14,14 @@ Canonical GTP Core 输出中的每条语句占一行。String、term、list、ma
 
 Parser 把 newline 解释为当前语句结束。Formatter 不输出多行 string、多行 list 或多行 map。
 
+[[lexical-contract-structural-delimiters]]
 === 结构分隔符
 
 GTP Core 的结构分隔符包括 space、colon、equals sign、arrow surface、square brackets、braces、angle brackets、double quote 和 comma。分隔符只有在对应结构层位中才承担 Core 语义。
 
 String、angle term、list 和 map 内部的分隔符不改变外层语句结构。Parser 必须在 string state、angle state 和 bracket depth 之外识别 statement-level 分隔符。
 
+[[lexical-contract-string]]
 === String
 
 String 使用 double-quoted surface。String 从未转义的 double quote 开始，到同一行内下一个未转义的 double quote 结束。
@@ -33,6 +36,7 @@ message = "edge E2 targets missing ref S1"
 where = "subgraph G1 edges"
 ----
 
+[[lexical-contract-angle-term]]
 === Angle term
 
 Angle term 从 `<` 开始，到同一行内下一个 `>` 结束。Angle term 内部承载完整 IRI display 或 compact IRI display。
@@ -47,6 +51,7 @@ Compact IRI display 中的 prefix 必须由 header 中的 `prefix` 声明约束�
 
 缺少闭合 `>` 的 angle term 不是合法 term。Parser 必须把该输入归入词法错误，而不是猜测 term 边界。
 
+[[lexical-contract-predicate]]
 === Predicate
 
 Predicate 是 `edge` 和 `prop` 语句中的关系标签或属性键。Edge predicate 由 `-[` 与 `]->` 定界。Prop predicate 由 owner 后的 space 与 ` = ` 前的 space 定界。
@@ -61,6 +66,7 @@ prop N1 rdfs:label = "Alice"@en
 
 Predicate 的源语义由 Adapter 解释。Core 只规定 predicate 在语句中的边界。
 
+[[lexical-contract-value]]
 === Value
 
 Value 的外层边界由所在语句决定。
@@ -83,6 +89,7 @@ row 1: ?name = "Turing, Alan", ?aliases = ["A. Turing", "Alan Mathison Turing"]
 
 Diagnostic `message` 和 `where` 不使用任意 value；它们使用 String。
 
+[[lexical-contract-list-map-value]]
 === List 与 map value
 
 List value 使用 square bracket surface。Map value 使用 brace surface。Core parser 识别其外层平衡边界，并把完整 list 或 map 保留为单个 value surface。
@@ -99,6 +106,7 @@ prop N1 metadata = {source: "neo4j", score: 0.98}
 
 List 或 map 中包含需要局部 ID 的图对象时，Adapter 不把该对象藏入 value surface。Projection request 必须声明能够暴露这些图对象的 projection kind，例如 `match`、`subgraph`、`path` 或多个明确授权的 view。
 
+[[lexical-contract-rdf-literal-suffix]]
 === RDF literal suffix
 
 RDF literal value 由 quoted lexical form 和可选 literal suffix 组成。Language tag、directional language tag 和 datatype marker 属于同一个 value surface。
@@ -111,6 +119,7 @@ RDF literal value 由 quoted lexical form 和可选 literal suffix 组成。Lang
 
 Datatype 使用 QName 或 angle term 时，其 prefix 解释遵循 header prefix 规则。Core parser 保留 literal surface；RDF 1.2 Adapter 负责解释 datatype、language tag 和 directional language tag 的源语义。
 
+[[lexical-contract-prefix-reference]]
 === Prefix reference
 
 Prefix reference 出现在 compact IRI display 或 QName predicate 中。使用 prefix reference 的 surface 必须能在 header 中找到对应 `prefix` 声明。
@@ -119,6 +128,7 @@ Prefix reference 出现在 compact IRI display 或 QName predicate 中。使用 
 
 Parser 对无法解释的 prefix reference 报告词法或 prefix 错误。它不能把未知 prefix 静默当作普通文本。
 
+[[lexical-contract-lexical-errors]]
 === 词法错误
 
 不能形成合法 token、String、Angle term、balanced value 或 prefix reference 的文本不是完整 GTP Core 文档。Parser 必须输出 error view 或结构化 parser error。

@@ -3,6 +3,7 @@
 
 GTP Core 的完成声明依赖验证。规范存在、formatter 能运行、样例能输出，都不能单独证明投影满足需求。
 
+[[verification-parser-round-trip]]
 === Parser round-trip
 
 Parser round-trip 验证 GTP Core 文本能被解析为结构对象，并能重新输出等价文本。
@@ -17,6 +18,7 @@ Round-trip 检查：
 * stmt reifies 关系；
 * meta、warning 和 error 表面。
 
+[[verification-adapter-fixture]]
 === Adapter fixture
 
 Adapter fixture 验证 projection request 到 GTP Core 的映射。
@@ -29,6 +31,7 @@ Fixture 必须包含错误与截断样例。
 
 Projection request fixture 至少包含 source、query text、projection kind、projection parameters、source result、expected GTP output 和 expected diagnostics。
 
+[[verification-llm-extraction-evaluation]]
 === 语言模型抽取评估
 
 语言模型抽取评估用于判断 GTP Core 是否降低结构误读。
@@ -44,6 +47,7 @@ Projection request fixture 至少包含 source、query text、projection kind、
 
 评估把 GTP Core 与表格、JSON 或源结果格式进行比较。GTP 样本必须来自 declared projection kind。比较结果用于判断投影收益，不用于替代 parser 测试。
 
+[[verification-bad-data-diagnostics]]
 === Bad data diagnostics
 
 Bad data diagnostics 验证错误表面。测试构造 missing ref、duplicate id、invalid edge surface、missing source 和 adapter loss。
@@ -54,6 +58,7 @@ Projection diagnostics fixture 覆盖 projection-kind-missing、projection-resul
 
 实现输出稳定错误码、message 和 where。
 
+[[verification-completion-judgment]]
 === 完成判断
 
 实现满足以下条件时，可以声明 GTP Core 实现完成：

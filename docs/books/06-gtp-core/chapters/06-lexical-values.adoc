@@ -11,6 +11,7 @@ GTP Core 是行级文本格式。每条语句占一行。空行只出现在 view
 
 Core 输出不产生注释。注释容易让 GPT/Codex 混淆规范表面与解释性文字。解释属于文档，查询结果输出属于 Core。
 
+[[lexical-values-id]]
 === ID
 
 ID 是 GTP Core 文档中的局部引用。ID 不等于源数据库持久 ID。
@@ -52,6 +53,7 @@ R1
 
 ID 由 adapter 分配。Adapter 在同一 view 内保持 ID 唯一。ID 分配保持稳定，使同一输入在相同排序规则下产生相同输出。
 
+[[lexical-values-term]]
 === Term
 
 Term 是 GTP Core 中显示源对象或值的表面。Term 的边界规则由 <<lexical-contract>> 定义。
@@ -86,6 +88,7 @@ null
 
 List 和 map 值是 value 表面，不是 GTP Core 的结构语句。Parser 把完整 list 或 map 作为单个 value 解析单元保留；源语义由 adapter 解释。List/map 的平衡边界和 row binding 中的 value 分隔规则见 <<lexical-contract>>。
 
+[[lexical-values-predicate]]
 === Predicate
 
 Predicate 表示关系标签或属性键。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 可使用 QName 或 IRI。Neo4j Adapter 可使用 relationship type 或 property key。Predicate 的语句内边界由 <<lexical-contract>> 定义。
@@ -100,6 +103,7 @@ name
 
 Predicate 出现在 `edge` 或 `prop` 语句中。GTP Core 不使用 `#predicate` 作为 Core 表面，避免与注释、fragment 和私有符号习惯混淆。
 
+[[lexical-values-variable]]
 === Variable
 
 Variable 用于 match 和 table view 中的查询绑定。Variable 使用问号前缀。
