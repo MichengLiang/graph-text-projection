@@ -1,7 +1,7 @@
 [.example, kind=chapter, layer=verification]
 == 端到端示例
 
-本章给出 projection request 与 GTP Core output 的组合示例。示例用于展示规则组合，不替代前文规则。
+端到端示例由 projection request 与 GTP Core output 组成。示例展示规则组合，不替代前文规则。
 
 [#examples-neo4j-profile.example, kind=end-to-end, layer=verification]
 === Neo4j Profile

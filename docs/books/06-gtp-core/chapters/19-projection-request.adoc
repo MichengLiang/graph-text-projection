@@ -13,7 +13,7 @@ Projection request 不属于 GTP Core canonical surface。它属于 SDK/API 与 
 Projection request 必须包含 source、source result 和 projection kind。Query-based source 的 projection request 还必须包含 query text。某些 projection kind 需要 focus、path variable、pattern source 或其他 projection parameters。
 
 `source`::
-声明源适配器。当前源承诺包括 `neo4j`、`rdf12` 和 `sparql12`。
+声明源适配器。GTP Core 的 source-specific Adapter 覆盖 `neo4j`、`rdf12` 和 `sparql12`。
 
 `source result`::
 源系统返回或提供的结果对象。Source result 提供 Adapter 归档 node、edge、statement、property、binding、table row 或 scalar value 所需的源对象和值。Neo4j 和 SPARQL projection request 的 source result 是 query result；RDF 1.2 projection request 的 source result 可以是 RDF graph 或 dataset。
@@ -27,7 +27,7 @@ Query-based source 的源查询原文，例如 Cypher 或 SPARQL。Query text �
 [#projection-request-kind.contract, kind=rule, status=active, layer=adapter]
 === Projection kind
 
-Projection kind 是闭合枚举。当前取值与 GTP Core view 类型一致：
+Projection kind 是闭合枚举，取值与 GTP Core view 类型一致：
 
 * `profile`
 * `path`

@@ -126,7 +126,7 @@ Observation intent::
 Agent-facing tool schema 可选使用的动作化意图。Observation intent 可以由工具层映射为 projection kind，但不属于 GTP Core canonical surface。
 
 Adapter::
-读取 projection request、归档源对象、验证 declared projection kind 并输出 GTP Core document 或 diagnostics 的组件。Neo4j Adapter、RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 是当前源承诺。
+读取 projection request、归档源对象、验证 declared projection kind 并输出 GTP Core document 或 diagnostics 的组件。本书的 source-specific Adapter 覆盖 Neo4j Adapter、RDF 1.2 Adapter 与 SPARQL 1.2 Adapter。
 
 Source semantics archiving::
 Adapter 把源对象归档为 GTP Core 可投影对象的职责。归档决定源对象进入 node、edge、stmt、prop、binding 或 meta 的方式，不把源语言合并成通用图本体。
