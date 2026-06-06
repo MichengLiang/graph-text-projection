@@ -10,26 +10,26 @@ Parser round-trip 验证 GTP Core 文本能被解析为结构对象，并能重�
 
 Round-trip 检查：
 
-* view 边界；
-* string、angle term、predicate 和 value 边界；
-* ID 唯一性；
-* edge direction；
-* prop owner；
-* stmt reifies 关系；
-* meta、warning 和 error 表面。
+* xref:document-structure-view[view 边界, rel=verifies]；
+* xref:lexical-contract[string、angle term、predicate 和 value 边界, rel=verifies]；
+* xref:core-semantics-id-binding[ID 唯一性, rel=verifies]；
+* xref:core-semantics-edge-direction[edge direction, rel=verifies]；
+* xref:core-semantics-property-ownership[prop owner, rel=verifies]；
+* xref:core-semantics-statement-semantics[stmt reifies 关系, rel=verifies]；
+* xref:errors-completeness[meta、warning 和 error 表面, rel=verifies]。
 
 [[verification-adapter-fixture]]
 === Adapter fixture
 
-Adapter fixture 验证 projection request 到 GTP Core 的映射。
+Adapter fixture 验证 xref:projection-request[projection request, rel=verifies] 到 GTP Core 的映射。
 
 Neo4j fixture 覆盖 node、relationship、relationship property、path、record、scalar、list、map 和 null。
 
 RDF 1.2 fixture 覆盖 IRI、blank node、literal、ordinary triple、triple term、reifier、graph 和 dataset。SPARQL 1.2 fixture 覆盖 SELECT binding、CONSTRUCT graph、DESCRIBE graph 和 ASK result。
 
-Fixture 必须包含错误与截断样例。
+Fixture 必须包含 xref:errors-completeness[错误与截断样例, rel=verifies]。
 
-Projection request fixture 至少包含 source、query text、projection kind、projection parameters、source result、expected GTP output 和 expected diagnostics。
+Projection request fixture 至少包含 source、query text、projection kind、projection parameters、source result、expected GTP output 和 xref:errors-completeness-projection-diagnostics[expected diagnostics, rel=verifies]。
 
 [[verification-llm-extraction-evaluation]]
 === 语言模型抽取评估
@@ -43,20 +43,20 @@ Projection request fixture 至少包含 source、query text、projection kind、
 * 判断 path 中哪一步为 reverse；
 * 判断属性归属 node、edge 还是 statement；
 * 判断 RDF reifier 对应的 statement；
-* 判断结果是否完整。
+* 判断 xref:errors-completeness-result-complete[结果是否完整, rel=verifies]。
 
 评估把 GTP Core 与表格、JSON 或源结果格式进行比较。GTP 样本必须来自 declared projection kind。比较结果用于判断投影收益，不用于替代 parser 测试。
 
 [[verification-bad-data-diagnostics]]
 === Bad data diagnostics
 
-Bad data diagnostics 验证错误表面。测试构造 missing ref、duplicate id、invalid edge surface、missing source 和 adapter loss。
+Bad data diagnostics 验证 xref:errors-completeness-error[错误表面, rel=verifies]。测试构造 missing ref、duplicate id、invalid edge surface、missing source 和 adapter loss。
 
-词法诊断 fixture 覆盖 unterminated string、unterminated angle term、unbalanced list/map value、invalid prefix reference 和不能进入当前语句位置的 token。
+词法诊断 fixture 覆盖 xref:lexical-contract-lexical-errors[unterminated string、unterminated angle term、unbalanced list/map value、invalid prefix reference 和不能进入当前语句位置的 token, rel=verifies]。
 
-Projection diagnostics fixture 覆盖 projection-kind-missing、projection-result-mismatch、projection-parameter-missing、projection-focus-ambiguous、projection-pattern-unavailable 和 projection-path-unavailable。
+Projection diagnostics fixture 覆盖 xref:errors-completeness-projection-diagnostics[projection-kind-missing、projection-result-mismatch、projection-parameter-missing、projection-focus-ambiguous、projection-pattern-unavailable 和 projection-path-unavailable, rel=verifies]。
 
-实现输出稳定错误码、message 和 where。
+实现输出 xref:errors-completeness-core-codes[稳定错误码, rel=verifies]、message 和 where。
 
 [[verification-completion-judgment]]
 === 完成判断

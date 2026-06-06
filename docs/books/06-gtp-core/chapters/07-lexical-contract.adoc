@@ -135,4 +135,4 @@ Parser 对无法解释的 prefix reference 报告词法或 prefix 错误。它�
 
 词法错误不由 formatter 或 parser 静默修复。错误表面应包含稳定 code、message 和 where，使消费者能够判断失败位置。
 
-Core 词法错误使用 `GTP010` 到 `GTP014`。错误码含义由 <<errors-completeness>> 统一定义。
+Core 词法错误使用 `GTP010` 到 `GTP014`。错误码含义由 xref:errors-completeness[rel=diagnoses] 统一定义。

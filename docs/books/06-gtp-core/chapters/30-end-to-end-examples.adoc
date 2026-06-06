@@ -5,6 +5,8 @@
 [[examples-neo4j-profile]]
 === Neo4j Profile
 
+本示例演示 xref:view-selection-profile[profile view, rel=illustrates] 与 xref:neo4j-adapter[Neo4j Adapter, rel=illustrates] 的组合。
+
 Projection request:
 
 [source,text]
@@ -39,6 +41,8 @@ end
 [[examples-neo4j-path]]
 === Neo4j Path
 
+本示例演示 xref:view-selection-path[path view, rel=illustrates] 与 xref:neo4j-adapter[Neo4j Adapter, rel=illustrates] 的组合。
+
 Projection request:
 
 [source,text]
@@ -67,6 +71,8 @@ end
 
 [[examples-rdf12-reifier-subgraph]]
 === RDF 1.2 Reifier Subgraph
+
+本示例演示 xref:view-selection-subgraph[subgraph view, rel=illustrates] 与 xref:rdf12-adapter[RDF 1.2 Adapter, rel=illustrates] 的组合。
 
 Projection request:
 
@@ -104,6 +110,8 @@ If a source binding returns the reifier resource, the binding points to `N4`. `S
 
 [[examples-sparql-select-match]]
 === SPARQL SELECT Match
+
+本示例演示 xref:view-selection-match[match view, rel=illustrates] 与 xref:sparql12-adapter[SPARQL 1.2 Adapter, rel=illustrates] 的组合。
 
 Projection request:
 
@@ -143,6 +151,8 @@ end
 [[examples-sparql-select-table]]
 === SPARQL SELECT Table
 
+本示例演示 xref:view-selection-table[table view, rel=illustrates] 与 xref:sparql12-adapter[SPARQL 1.2 Adapter, rel=illustrates] 的组合。
+
 Projection request:
 
 [source,text]
@@ -168,6 +178,8 @@ end
 [[examples-sparql-ask-scalar]]
 === SPARQL ASK Scalar
 
+本示例演示 xref:view-selection-scalar[scalar view, rel=illustrates] 与 xref:sparql12-adapter[SPARQL 1.2 Adapter, rel=illustrates] 的组合。
+
 Projection request:
 
 [source,text]
@@ -190,6 +202,8 @@ end
 
 [[examples-truncated-subgraph]]
 === Truncated Subgraph
+
+本示例演示 xref:view-selection-subgraph[subgraph view, rel=illustrates] 与 xref:errors-completeness-truncation[truncation diagnostic, rel=illustrates] 的组合。
 
 Projection request:
 
@@ -225,6 +239,8 @@ end
 
 [[examples-projection-mismatch-error]]
 === Projection Mismatch Error
+
+本示例演示 xref:projection-request-mismatch[projection mismatch, rel=illustrates] 与 xref:errors-completeness-projection-diagnostics[projection diagnostics, rel=illustrates] 的组合。
 
 Projection request:
 
