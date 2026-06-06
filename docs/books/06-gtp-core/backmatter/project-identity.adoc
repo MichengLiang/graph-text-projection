@@ -28,7 +28,7 @@ Graph Text Projection (GTP) 是本项目的公共名称。GTP Core 是 Graph Tex
 
 `gtp` 不作为 Rust 主 crate 名。该缩写在 Rust 生态中已有其他协议含义，不能稳定建立 Graph Text Projection 的对象边界。`GTP` 可以在 `Graph Text Projection` 已经出现后的上下文中作为缩写使用。
 
-公开 crate 拆分时使用 `graph-text-projection-*` 前缀。后缀描述工程职责，而不是源对象愿望。可用后缀包括 `core`、`neo4j`、`rdf12`、`sparql12`、`cli` 和 `conformance`。Source-specific crates 可以使用 `graph-text-projection-neo4j`、`graph-text-projection-rdf12` 和 `graph-text-projection-sparql12`。这些后缀只保留命名空间，不改变当前源承诺、Adapter contract 或完成判断。
+公开 crate 拆分时使用 `graph-text-projection-*` 前缀。后缀描述工程职责，而不是源对象愿望。可用后缀包括 `core`、`neo4j`、`rdf12`、`sparql12`、`cli` 和 `conformance`。Source-specific crates 可以使用 `graph-text-projection-neo4j`、`graph-text-projection-rdf12` 和 `graph-text-projection-sparql12`。这些后缀只保留命名空间，不改变本书的 source-specific Adapter 覆盖范围、Adapter contract 或完成判断。
 
 [[project-identity-python-typescript]]
 === Python 与 TypeScript package

@@ -10,7 +10,7 @@ GTP Core 的首要消费者是 GPT/Codex。GTP Core 的核心语义不依赖颜�
 
 GTP Core 的源承诺包括 Neo4j、RDF 1.2 与 SPARQL 1.2。
 
-Neo4j Adapter 按 Neo4j/Cypher 当前语义解释 node、relationship、path、record、property、label、relationship type、null、list、map 和 scalar。它把这些源对象投影为 GTP Core 中的 node、edge、path、table、match、prop 或 scalar。
+Neo4j Adapter 按本书引用的 Neo4j Cypher Manual 解释 node、relationship、path、record、property、label、relationship type、null、list、map 和 scalar。它把这些源对象投影为 GTP Core 中的 node、edge、path、table、match、prop 或 scalar。
 
 RDF 1.2 Adapter 按本书引用的 W3C RDF 1.2 文档解释 RDF term、triple、triple term、reifier、graph 和 dataset。SPARQL 1.2 Adapter 按本书引用的 W3C SPARQL 1.2 文档解释 SPARQL binding、CONSTRUCT graph、DESCRIBE graph 和 ASK result。它们把这些源对象投影为 GTP Core 中的 node、edge、stmt、prop、subgraph、profile、match、table 或 scalar。
 
