@@ -101,7 +101,7 @@ include::chapters/21-verification.adoc[]
 
 include::chapters/22-end-to-end-examples.adoc[]
 
-[appendix]
+[glossary]
 include::backmatter/glossary.adoc[]
 
 include::backmatter/project-identity.adoc[]
@@ -110,3 +110,6 @@ include::backmatter/adjacent-objects.adoc[]
 
 [bibliography]
 include::backmatter/bibliography.adoc[]
+
+[index]
+include::backmatter/index.adoc[]

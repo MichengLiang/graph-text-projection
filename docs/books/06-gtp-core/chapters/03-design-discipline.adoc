@@ -46,7 +46,7 @@ GTP Core 规范不使用阶段词替代对象边界。规则不能写成“第�
 
 引用坐标只在参与判断时出现。
 
-W3C RDF 1.2 文档用于约束 RDF 1.2 Adapter。W3C SPARQL 1.2 文档用于约束 SPARQL 1.2 Adapter。Neo4j/Cypher 文档用于约束 Neo4j Adapter。Graphviz DOT 与 Mermaid 用于说明 `->`、edge label 和文本图语料的参考地位。Rust diagnostics、Biome 和 Ruff 用于说明 reporter 分层和诊断输出的参考地位。参考坐标列于 <<_参考资料>>。
+W3C RDF 1.2 文档用于约束 RDF 1.2 Adapter。W3C SPARQL 1.2 文档用于约束 SPARQL 1.2 Adapter。Neo4j/Cypher 文档用于约束 Neo4j Adapter。Graphviz DOT 与 Mermaid 用于说明 `->`、edge label 和文本图语料的参考地位。Rust diagnostics、Biome 和 Ruff 用于说明 reporter 分层和诊断输出的参考地位。参考坐标列于 <<bibliography,参考资料>>。
 
 引用不能替代规则。规则必须在 GTP Core 的对象边界内写明。
 
