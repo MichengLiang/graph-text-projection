@@ -34,72 +34,72 @@ include::chapters/04-project-scope-and-layers.adoc[]
 [partintro]
 本部定义 GTP Core canonical surface、词法、语句、文法、语义、view、错误和完整性表面。
 
-include::chapters/04-document-structure.adoc[]
+include::chapters/05-document-structure.adoc[]
 
-include::chapters/05-lexical-values.adoc[]
+include::chapters/06-lexical-values.adoc[]
 
-include::chapters/06-lexical-contract.adoc[]
+include::chapters/07-lexical-contract.adoc[]
 
-include::chapters/06-core-statements.adoc[]
+include::chapters/08-core-statements.adoc[]
 
-include::chapters/07-grammar.adoc[]
+include::chapters/09-grammar.adoc[]
 
-include::chapters/08-core-semantics.adoc[]
+include::chapters/10-core-semantics.adoc[]
 
-include::chapters/09-view-selection.adoc[]
+include::chapters/11-view-selection.adoc[]
 
-include::chapters/10-profile-view.adoc[]
+include::chapters/12-profile-view.adoc[]
 
-include::chapters/11-path-view.adoc[]
+include::chapters/13-path-view.adoc[]
 
-include::chapters/12-subgraph-view.adoc[]
+include::chapters/14-subgraph-view.adoc[]
 
-include::chapters/13-match-view.adoc[]
+include::chapters/15-match-view.adoc[]
 
-include::chapters/14-table-scalar-view.adoc[]
+include::chapters/16-table-scalar-view.adoc[]
 
-include::chapters/19-errors-completeness.adoc[]
+include::chapters/17-errors-completeness.adoc[]
 
-include::chapters/20-ordering-stability.adoc[]
+include::chapters/18-ordering-stability.adoc[]
 
 = 第三部：投影请求与 Adapter 合约
 
 [partintro]
 本部定义 projection request、projection kind、Adapter 输入职责和 source-specific projection rules。
 
-include::chapters/30-projection-request.adoc[]
+include::chapters/19-projection-request.adoc[]
 
-include::chapters/15-adapter-contract.adoc[]
+include::chapters/20-adapter-contract.adoc[]
 
-include::chapters/16-neo4j-adapter.adoc[]
+include::chapters/21-neo4j-adapter.adoc[]
 
-include::chapters/17-rdf12-adapter.adoc[]
+include::chapters/22-rdf12-adapter.adoc[]
 
-include::chapters/18-sparql12-adapter.adoc[]
+include::chapters/23-sparql12-adapter.adoc[]
 
 = 第四部：SDK 与开发者体验合约
 
 [partintro]
 本部定义 GTP SDK 的公共对象、Document API、Projector API、diagnostics API、语言绑定、CLI 和 fixture support。
 
-include::chapters/40-sdk-surface.adoc[]
+include::chapters/24-sdk-surface.adoc[]
 
-include::chapters/41-document-api.adoc[]
+include::chapters/25-document-api.adoc[]
 
-include::chapters/42-projector-api.adoc[]
+include::chapters/26-projector-api.adoc[]
 
-include::chapters/43-language-bindings.adoc[]
+include::chapters/27-language-bindings.adoc[]
 
-include::chapters/44-cli-and-fixtures.adoc[]
+include::chapters/28-cli-and-fixtures.adoc[]
 
 = 第五部：验证、示例与发布边界
 
 [partintro]
 本部定义 conformance、fixture、LLM extraction evaluation、end-to-end examples、project identity 和 adjacent objects。
 
-include::chapters/21-verification.adoc[]
+include::chapters/29-verification.adoc[]
 
-include::chapters/22-end-to-end-examples.adoc[]
+include::chapters/30-end-to-end-examples.adoc[]
 
 [glossary]
 include::backmatter/glossary.adoc[]
