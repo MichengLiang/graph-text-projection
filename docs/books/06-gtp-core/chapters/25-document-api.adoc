@@ -3,6 +3,7 @@
 
 Structured Document API 是 SDK 暴露的解析后对象模型。它使开发者、fixture runner、Pretty Skin、Inspector、context packer 和 Agent runtime 能够基于结构化对象工作，而不是基于字符串搜索工作。
 
+[[structured-document-api-core-objects]]
 === Core objects
 
 Document API 至少应表达以下对象：
@@ -23,6 +24,7 @@ Document API 至少应表达以下对象：
 
 这些对象对应 GTP Core canonical surface。API 名称可以随语言习惯变化，但对象边界不得改变。
 
+[[structured-document-api-required-operations]]
 === Required operations
 
 Document API 必须支持 parse、format、validate、traverse 和 inspect。
@@ -42,12 +44,14 @@ API 允许调用者遍历 view、node、edge、statement、property、meta 和 d
 Inspect::
 API 允许调用者读取 source、prefix、view kind、view ID、section、local IDs 和 diagnostics。
 
+[[structured-document-api-mutation]]
 === Mutation
 
 SDK 可以提供合法 mutation API。Mutation 必须保持 Core invariants。非法 mutation 不得产生 canonical GTP Core text。
 
 SDK 不应鼓励调用者通过字符串拼接修改 GTP Core surface。
 
+[[structured-document-api-source-location]]
 === Source location
 
 Parser 可以保留 source span、line number 或 column information。Source location 服务 diagnostics、Inspector 和 editor tooling。Source location 不进入 GTP Core canonical surface。

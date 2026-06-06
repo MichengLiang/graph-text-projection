@@ -10,6 +10,7 @@ Neo4j Adapter 输出使用：
 source neo4j
 ----
 
+[[neo4j-adapter-projection-request]]
 === Projection request
 
 Neo4j Adapter 接收 Neo4j query text、Neo4j query result、declared projection kind 和 projection parameters。Projection kind 必须在 Adapter 投影前确定。
@@ -18,6 +19,7 @@ Neo4j Adapter 接收 Neo4j query text、Neo4j query result、declared projection
 
 Projection kind 与 query text 或 query result 不匹配时，Neo4j Adapter 输出 diagnostics。Adapter 不 fallback 到另一个 view。
 
+[[neo4j-adapter-node]]
 === Node 映射
 
 Neo4j node 映射为 `node`。Node 的显示 term 必须能稳定标识源 node。Adapter 使用查询工具选择的 Neo4j node identity 表面；该表面可以来自 `elementId`、内部 id 或工具生成的 URI-like display term。Adapter 必须在实现文档中固定一种 identity 选择规则。
@@ -44,6 +46,7 @@ prop N1 name = "Alan Turing"
 prop N1 born = 1912
 ----
 
+[[neo4j-adapter-relationship]]
 === Relationship 映射
 
 Neo4j relationship 映射为 `edge`。Relationship type 映射为 edge predicate。
@@ -65,6 +68,7 @@ Neo4j relationship property 不需要 `stmt`。Relationship 在 Neo4j 中已经�
 
 Relationship direction 使用源 relationship 的真实方向。Cypher pattern 使用无向匹配时，Adapter 仍按 source relationship direction 输出 `edge`，并在 path view 的 `via` 行使用 `forward` 或 `reverse` 表达遍历方向。
 
+[[neo4j-adapter-path]]
 === Path 映射
 
 Declared `path` projection 将 Neo4j path 映射为 `path` view。Path 中的 node 映射为 `step`。Path 中的 relationship 映射为 `via`。
@@ -86,6 +90,7 @@ Path 中每个 relationship 必须在相邻两个 step 之间出现一次。Path
 
 如果 projection kind 是 `path`，但 query result 不包含 Neo4j path value 或可明确恢复的 path result，Adapter 报告 path unavailable diagnostic。
 
+[[neo4j-adapter-record]]
 === Record 映射
 
 Cypher RETURN record 可以支撑 declared `match` 或 `table` projection。
@@ -118,6 +123,7 @@ row 1: ?label = "Person", ?count = 42
 end
 ----
 
+[[neo4j-adapter-scalar-list-map-null]]
 === Scalar、List、Map 和 Null
 
 Neo4j scalar 直接映射为 GTP Core value。List 使用 bracket 表面。Map 使用 brace 表面。Null 使用 `null`。
@@ -133,12 +139,14 @@ Map 和 list 是 value 表面，不是 Core statement。Adapter 负责保证其�
 
 List 中包含 node、relationship 或 path value 时，Adapter 不把该 list 压成不可追踪字符串。Projection request 必须声明能够暴露这些图对象的 projection kind，例如 `match`、`subgraph` 或 `path`。Map 中包含图对象时同样适用。
 
+[[neo4j-adapter-statement-boundary]]
 === Statement 使用边界
 
 Neo4j Adapter 不为普通 relationship property 生成 `stmt`。只有当查询结果需要把 relationship 本身作为可引用对象参与另一个投影关系时，Adapter 才生成 `stmt`。
 
 这种情况属于查询工具的显式结果设计，不是 relationship property 的默认投影。
 
+[[neo4j-adapter-completeness]]
 === 完整性
 
 Neo4j Adapter 如果省略 labels、properties、relationship properties、path segment 或 record values，必须输出 `meta` 或 `warning`。

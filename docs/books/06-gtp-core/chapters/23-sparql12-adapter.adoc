@@ -10,12 +10,14 @@ SPARQL 1.2 Adapter 输出使用：
 source sparql12
 ----
 
+[[sparql12-adapter-projection-request]]
 === Projection request
 
 SPARQL 1.2 Adapter 接收 SPARQL query text、SPARQL query result、declared projection kind 和 projection parameters。Query form 提供投影材料；projection kind 提供消费者动作。
 
 Adapter 不把 `SELECT`、`CONSTRUCT`、`DESCRIBE` 或 `ASK` 自动解释为唯一 view。Projection kind 与 query form 或 query result 不兼容时，Adapter 输出 diagnostics。
 
+[[sparql12-adapter-select]]
 === SELECT
 
 `SELECT` 返回变量绑定。Declared projection kind 决定 SELECT result 进入 `match` 还是 `table`。
@@ -49,6 +51,7 @@ row 1: ?type = <ex:Scientist>, ?count = 42
 end
 ----
 
+[[sparql12-adapter-construct]]
 === CONSTRUCT
 
 `CONSTRUCT` 返回 RDF graph。`CONSTRUCT` 支撑 declared `subgraph` projection。Adapter 使用 RDF 1.2 Adapter 解释 graph，并输出 `subgraph` view。
@@ -66,12 +69,14 @@ end
 
 CONSTRUCT 结果的 RDF term、triple term、reifier 和 literal 规则由 RDF 1.2 Adapter 章节定义。
 
+[[sparql12-adapter-describe]]
 === DESCRIBE
 
 `DESCRIBE` 返回 RDF graph。Declared projection kind 可以是 `profile` 或 `subgraph`。
 
 `profile` projection 需要 focus term。`subgraph` projection 将 DESCRIBE graph 作为局部网络阅读。缺少 focus 或 declared projection kind 与 result 不兼容时，Adapter 输出 diagnostics。
 
+[[sparql12-adapter-ask]]
 === ASK
 
 `ASK` 返回布尔结果。`ASK` 支撑 declared `scalar` projection。
@@ -83,12 +88,14 @@ value true
 end
 ----
 
+[[sparql12-adapter-binding-value]]
 === Binding value
 
 SPARQL binding value 可以是 IRI、blank node、literal、triple term 或 SPARQL 1.2 结果格式允许的其他 RDF term。Adapter 必须按 RDF 1.2 Adapter 规则投影这些 value。
 
 Variable 名称来自 SPARQL 查询结果。Adapter 不重命名变量，除非源变量名无法作为 GTP Core variable 表面表示。重命名时必须输出 meta。
 
+[[sparql12-adapter-result-completeness]]
 === Result completeness
 
 SPARQL result 可能受 `LIMIT`、`OFFSET`、query tool paging 或 endpoint policy 影响。Adapter 知道结果被限制时，必须输出完整性声明。

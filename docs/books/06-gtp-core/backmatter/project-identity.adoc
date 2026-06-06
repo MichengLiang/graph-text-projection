@@ -5,12 +5,14 @@ Graph Text Projection (GTP) 是本项目的公共名称。GTP Core 是 Graph Tex
 
 对外文档、README、仓库描述和发布说明使用 `Graph Text Projection` 建立对象边界。`GTP Core` 用于指称核心语言、canonical surface、view、statement、lexical contract、错误语义和验证规则。Projection request、Adapter contract、SDK/API 和 conformance 属于围绕 GTP Core 的规范层对象。
 
+[[project-identity-layers]]
 === 规范层与工程发布层
 
 公共身份层负责项目如何被外部识别。规范层负责 GTP Core 的对象边界和语义规则。工程发布层负责 Rust crate、SDK、CLI、adapter implementation、fixture package 和 generated documentation。
 
 规范层名称与工程发布层名称可以对应，但不能互相替代。Rust crate 存在不证明 GTP Core 实现完成；仓库存在不扩大 GTP Core 的语义边界。
 
+[[project-identity-github]]
 === GitHub 命名
 
 在没有独立 organization 的发布形态中，仓库名使用完整公共名称的 kebab-case surface：`graph-text-projection`。
@@ -19,6 +21,7 @@ Graph Text Projection (GTP) 是本项目的公共名称。GTP Core 是 Graph Tex
 
 `graphtextprojection/graphtextprojection` 是组织化发布时的可用主仓库形态。该名称属于工程发布层，不属于 GTP Core 语义。
 
+[[project-identity-rust-crate]]
 === Rust crate 命名
 
 工程发布层的 Rust 主 crate 名称使用 `graph-text-projection`。Rust module path 为 `graph_text_projection`。主 crate 可承载 GTP Core AST、parser、formatter、validator、diagnostics、lexical contract、projection request types、adapter contract 和 fixture support。
@@ -27,10 +30,12 @@ Graph Text Projection (GTP) 是本项目的公共名称。GTP Core 是 Graph Tex
 
 公开 crate 拆分时使用 `graph-text-projection-*` 前缀。后缀描述工程职责，而不是源对象愿望。可用后缀包括 `core`、`neo4j`、`rdf12`、`sparql12`、`cli` 和 `conformance`。Source-specific crates 可以使用 `graph-text-projection-neo4j`、`graph-text-projection-rdf12` 和 `graph-text-projection-sparql12`。这些后缀只保留命名空间，不改变当前源承诺、Adapter contract 或完成判断。
 
+[[project-identity-python-typescript]]
 === Python 与 TypeScript package
 
 Python 与 TypeScript package naming 属于工程发布层。它们可以提供 language binding、driver bridge、Document API、Projector API、CLI integration 或 Inspector support，但不扩大 GTP Core canonical surface。
 
+[[project-identity-non-commitments]]
 === 非承诺
 
 公共身份和发布命名不改变 GTP Core 的语义边界。命名空间中出现 `cli`、`sdk`、`adapter`、`conformance` 或 source-specific 后缀，不表示对应实现已经完成，也不表示 Core 承诺执行查询、提供图布局、替代源格式或保证语言模型正确性。

@@ -5,6 +5,7 @@ GTP SDK 是开发者访问 GTP Core 和 Adapter 的公共表面。SDK 提供 par
 
 SDK 不定义 Agent runtime、context packing、conversation-level evidence address、prompt wrapper、graph layout、query execution plan projection、database connection lifecycle 或 transaction retry policy。
 
+[[sdk-surface-public-responsibilities]]
 === Public responsibilities
 
 SDK 必须支持以下职责：
@@ -17,6 +18,7 @@ SDK 必须支持以下职责：
 * support projection request fixtures and snapshot tests；
 * preserve Core semantics across language bindings。
 
+[[sdk-surface-developer-experience]]
 === Developer experience principles
 
 Explicit projection::
@@ -37,6 +39,7 @@ SDK 提供 GTP Core text 与 structured Document API，使上层 context packer�
 Fixture first::
 SDK 和 Adapter 应支持 projection request fixtures、snapshot tests 和 conformance tests。
 
+[[sdk-surface-non-goals]]
 === Non-goals
 
 SDK 可以提供 source driver convenience integration，但 GTP SDK 的核心职责不是执行查询。Database connection、authentication、transaction management、retry policy 和 query execution plan 属于源系统或上层工具。
