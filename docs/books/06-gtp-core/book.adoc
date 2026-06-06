@@ -108,6 +108,8 @@ include::backmatter/project-identity.adoc[]
 
 include::backmatter/adjacent-objects.adoc[]
 
+include::backmatter/relation-vocabulary.adoc[]
+
 [bibliography]
 include::backmatter/bibliography.adoc[]
 

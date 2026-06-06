@@ -1,0 +1,90 @@
+[[relation-vocabulary]]
+== 关系谓词受控词表
+
+关系谓词受控词表定义 GTP Core 书内 xref 的强关系词。该词表约束作者如何标注跨标题关系；工具链投影是否执行自动校验不属于本词表事实。
+
+没有 `rel` 的 xref 表示普通引用。普通引用在 RDF 投影中保留为默认 `aat:references`，用于导航、提示读者参见相邻内容或记录弱提及关系。
+
+defines::
+含义：source heading 给出 target heading 所代表对象的定义。
+允许场景：术语、语句、错误码、view、API 对象或书内受控词表条目的定义位置需要指向被定义对象。
+source heading 要求：source heading 必须承担定义职责，正文必须给出对象边界。
+target heading 要求：target heading 必须是被定义对象、对象族或受控条目。
+不得表达：不得表示普通提及、使用关系、示例关系或宽泛相关性。
+
+constrains::
+含义：source heading 对 target heading 的合法表面、边界、错误语义或行为施加约束。
+允许场景：词法、文法、语义、完整性、排序或 Adapter 规则限制另一个规则对象的可接受形式。
+source heading 要求：source heading 必须包含可审查的约束规则。
+target heading 要求：target heading 必须是被该规则限制的结构、规则、合约或输出表面。
+不得表达：不得表示实现依赖、示例覆盖、一般引用或无方向的关联。
+
+depends-on::
+含义：source heading 的规则成立需要 target heading 的规则或对象先成立。
+允许场景：Projection、Adapter、SDK 或验证规则依赖另一个输入合约、结构规则或语义规则。
+source heading 要求：source heading 必须包含依赖该前提的规则或合约。
+target heading 要求：target heading 必须是依赖前提，而不是仅被提及的背景材料。
+不得表达：不得表示被 source heading 约束的对象，也不得表示例子演示对象。
+
+implements-contract::
+含义：source heading 是 target heading 中公共合约的 source-specific 实现、展开或绑定。
+允许场景：Neo4j、RDF 1.2、SPARQL 1.2、SDK binding、CLI 或 fixture support 章节承接通用合约。
+source heading 要求：source heading 必须描述具体实现面、绑定面或 source-specific 规则。
+target heading 要求：target heading 必须是公共合约、抽象职责或接口边界。
+不得表达：不得表示继承关系、术语定义、普通依赖或示例关系。
+
+specializes::
+含义：source heading 是 target heading 的一种受限类别、子类型或具体形态。
+允许场景：具体 view kind、source-specific Adapter 小节、API 子表面或诊断类别细化一个上位对象。
+source heading 要求：source heading 必须保留 target heading 的对象边界，并添加更窄条件。
+target heading 要求：target heading 必须是上位类别或更一般的规范对象。
+不得表达：不得表示任意相似对象、实现关系或普通导航。
+
+uses-syntax-from::
+含义：source heading 的规则、文法片段或表面示例使用 target heading 定义的 syntax。
+允许场景：文法、语句表面、示例或 Adapter 输出规则引用词法契约、语句语法或 value surface。
+source heading 要求：source heading 必须包含需要解释 syntax 来源的表面。
+target heading 要求：target heading 必须定义被使用的 syntax、token 边界或语句表面。
+不得表达：不得表示语义依赖、示例演示关系或普通引用。
+
+diagnoses::
+含义：source heading 定义、触发或覆盖 target heading 所代表的诊断类别。
+允许场景：词法错误、projection mismatch、adapter loss、bad data fixture 或错误码说明指向对应诊断规则。
+source heading 要求：source heading 必须包含错误条件、诊断输出或测试覆盖。
+target heading 要求：target heading 必须是错误码、诊断类别、warning/error surface 或完整性规则。
+不得表达：不得表示普通失败提及、验证覆盖或示例关系。
+
+verifies::
+含义：source heading 的验证任务检查 target heading 中定义的规则、合约或输出表面。
+允许场景：parser round-trip、adapter fixture、snapshot、bad data diagnostics 或 extraction evaluation 指向被验证对象。
+source heading 要求：source heading 必须描述验证输入、断言或完成判断。
+target heading 要求：target heading 必须是被验证的规范规则、结构对象、合约或诊断表面。
+不得表达：不得表示实现依赖、教程示例或一般参考。
+
+illustrates::
+含义：source heading 提供 target heading 的示例实例。
+允许场景：端到端示例、fixture 示例或局部输出样本展示某个 view、Adapter 规则、projection request 或 diagnostic surface。
+source heading 要求：source heading 必须以示例、样本或 fixture 为主要对象。
+target heading 要求：target heading 必须是示例所实例化的规则、合约、view 或诊断对象。
+不得表达：不得让示例替代规则定义，也不得表示规则依赖示例。
+
+cites::
+含义：source heading 使用 target heading 中的参考资料作为判断坐标。
+允许场景：规范规则需要引用外部标准、工具文档或参考语料作为边界依据。
+source heading 要求：source heading 必须包含依赖该参考坐标的规范判断。
+target heading 要求：target heading 必须是 bibliography 章节或其中的参考条目。
+不得表达：不得表示普通阅读建议、参考资料列表对正文的反向关系或无判断作用的来源提及。
+
+excludes::
+含义：source heading 将 target heading 归档为非目标、相邻对象或边界外对象。
+允许场景：非目标、相邻对象、发布边界或 SDK boundary 章节明确排除某个对象进入当前规范层。
+source heading 要求：source heading 必须说明排除边界或归档位置。
+target heading 要求：target heading 必须是被排除、被归档或被限制在相邻层的对象。
+不得表达：不得表示敌对关系、废弃关系、简单差异或普通不使用。
+
+names::
+含义：source heading 规定 target heading 或项目对象的公共命名。
+允许场景：项目身份、crate/package 命名、public API surface 或书内对象命名规则指向被命名对象。
+source heading 要求：source heading 必须包含命名规则、公共身份规则或命名边界。
+target heading 要求：target heading 必须是被命名的项目对象、规范层对象、API 对象或发布对象。
+不得表达：不得表示定义、实现、依赖或普通引用。
