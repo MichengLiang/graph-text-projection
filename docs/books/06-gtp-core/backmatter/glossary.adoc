@@ -1,56 +1,245 @@
 [[glossary]]
 == 术语表
 
+术语表定义本书使用的 GTP Core 对象边界。外部标准术语只记录其在本书中的归档位置和投影职责。
+
+*核心对象组*
+
 Graph Text Projection (GTP)::
-面向 GPT/Codex 阅读的图查询结果文本投影规范族。它以 GTP Core 为核心语言，并通过 Adapter 把 Neo4j、RDF 1.2 和 SPARQL 1.2 查询结果投影到 canonical text surface。
+面向 GPT/Codex 阅读的图查询结果文本投影规范族。GTP 以 GTP Core 为核心语言，并通过 Adapter 把源查询结果投影到 text surface。
 
 GTP Core::
-Graph Text Projection 的核心语言。它定义 canonical surface、view、statement、lexical contract、adapter contract、错误语义和验证方式。
+Graph Text Projection 的核心语言。GTP Core 定义 canonical surface、document structure、view、statement、lexical contract、adapter contract、diagnostic surface 和验证方式。
 
-Adapter::
-读取 projection request、归档源对象、验证 declared projection kind 并输出 GTP Core 文本或 diagnostics 的组件。Neo4j Adapter、RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 是当前源承诺。
-
-Projection::
-查询结果面向消费者的可见表达。GTP Core 是文本投影，不是源数据格式。
+GTP Core document::
+Adapter 输出的 Core 文本对象。GTP Core document 从 header 开始，包含一个或多个 view，并排除 projection request、query text、tool call metadata、prompt wrapper 和 evidence address。
 
 Canonical surface::
-GTP Core 规定的规范书写表面。
+GTP Core 规定的规范书写表面。Canonical surface 是 parser、formatter、Adapter output 和验证 fixture 共同使用的文本形态。
 
 Text surface::
-查询结果进入 GPT/Codex 上下文时的线性文本承载面。Text surface 是 Projection 的具体输出表面，不等于源数据格式。
+查询结果进入 GPT/Codex 上下文时的一维文本承载面。Text surface 是 projection 的输出表面，不等于源数据格式或图形布局。
+
+Header::
+GTP Core document 中第一个 view 之前的解释前提区域。Header 包含 `source` 声明和零个或多个 `prefix` 声明，不承载查询结果对象。
 
 View::
-服务特定消费者动作的投影结构，例如 `profile`、`path`、`subgraph`、`match`、`table` 和 `scalar`。
+服务特定消费者动作的投影结构。View 使用 view 关键字开启，使用 `end` 闭合，并拥有独立的 view-local scope。
 
-Projection request::
-Adapter 执行投影的输入对象。它至少包含 source、source result 和 declared projection kind；query-based source 还必须包含 query text。
-
-Projection kind::
-声明当前源查询结果应投影为哪一种 GTP Core view 的闭合枚举。当前取值为 `profile`、`path`、`subgraph`、`match`、`table` 和 `scalar`。
-
-Observation intent::
-Agent-facing tool schema 可选使用的动作化意图。它可以映射到 projection kind，但不属于 GTP Core canonical surface。
-
-Node::
-当前投影视图中的节点投影单位。
-
-Edge::
-当前投影视图中的有向关系投影单位。
+Section::
+View 内部的同类语句分组。Section 组织语句，不改变 edge direction、property ownership 或 statement semantics。
 
 Statement::
-当前投影视图中的可引用陈述投影单位。
+当前 view 中的可引用陈述投影单位。`stmt` 语句把 statement ID、reifier node projection 和被 reify 的 edge projection 关联起来。
+
+Diagnostic view::
+以 `warning` 或 `error` 开启的诊断表面。Diagnostic view 使用稳定 code、message、where 和 `end` 暴露失败、限制或不完整状态。
+
+*词法与语法组*
+
+ID::
+GTP Core 文档中的局部引用符号。ID 由 Adapter 分配，在同一 view 内唯一，不等同于源系统持久 ID。
+
+Term::
+GTP Core 中显示源对象或源值的表面。Term 的边界由 lexical contract 定义，源语义由对应 Adapter 解释。
+
+Angle term::
+以 `<` 和 `>` 定界的 term surface。Angle term 承载完整 IRI display 或 compact IRI display，不承担 Turtle 语法解释。
+
+Predicate::
+`edge` 和 `prop` 语句中的关系标签或属性键。Predicate 的语句内边界由 lexical contract 定义，源语义由 Adapter 归档。
+
+Value::
+`prop`、`meta`、row binding 或 scalar `value` 语句中的值表面。Value 的外层边界由所在语句决定，内部源语义不被 Core parser 展开。
+
+String::
+使用 double-quoted surface 的文本值。String 用于 diagnostic `message` 和 `where`，并通过 escape surface 保持单行边界。
+
+Variable::
+Match view 和 table view 中的查询绑定名。Variable 使用问号前缀，名称来自源查询或 Adapter 生成的稳定名称。
+
+Prefix reference::
+Compact IRI display 或 QName predicate 中对 header `prefix` 声明的引用。无法解释的 prefix reference 进入词法或 prefix 错误。
+
+Lexical contract::
+GTP Core token、term、predicate、string 和 value 的文本边界规则。Lexical contract 约束 Core surface，不替代 RDF、SPARQL、Cypher、JSON 或 Turtle 的完整词法。
+
+Grammar::
+GTP Core parser 和 formatter 使用的抽象文法。Grammar 描述 Core statement 的组合形态，解释规则仍由对象章节和语义章节定义。
+
+*语句与语义组*
+
+Node::
+当前 view 中的节点投影单位。Node 语句建立局部 node ID 与显示 term 的映射。
+
+Edge::
+当前 view 中的有向关系投影单位。Edge 语句显式表达 source、predicate、target 和 canonical directed edge surface。
 
 Property::
-归属于 node、edge、statement、view 或 result 的 key-value 投影单位。
+归属于 node、edge、statement、view 或 result 的 key-value 投影单位。Property ownership 由 `prop` owner ID 决定。
 
-Pretty Skin::
-Core 之外的显示层。它添加颜色、Unicode 线条、box drawing 或终端分组，但不改变 Core 语义。
+Meta::
+描述投影完整性、限制或生成条件的 view-level 语句。Meta 描述投影状态，不描述源图事实。
+
+Warning::
+非致命诊断 view。Warning 表示当前 view 可读，但存在影响解释范围的限制。
+
+Error::
+致命诊断 view。Error 表示当前投影无法作为完整 GTP Core 结果使用，或 parser 对无效文档给出失败表面。
+
+ID binding::
+`node`、`edge` 和 `stmt` 语句建立局部 ID 与投影对象之间的绑定关系。ID binding 只在当前 view 内有效。
+
+View-local scope::
+单个 view 内的 ID 作用域。View-local scope 允许不同 view 复用同名 ID，而不要求消费者跨 view 维护同一绑定表。
+
+Edge direction::
+`edge` 语句中的真实投影方向。`in:`、`out:`、path traversal direction 或视觉位置不改变 edge direction。
+
+Property ownership::
+`prop` 语句第一个参数确定的属性归属关系。缩进、section 名称和相邻语句不改变 property ownership。
+
+Completeness::
+当前投影覆盖 Adapter 声明结果范围的状态。Completeness 通过 `meta`、`warning` 或 `error` 暴露，不能隐藏在实现内部。
+
+*投影请求与 Adapter 组*
+
+Projection::
+源结果面向消费者的可见表达。GTP Core projection 是文本投影，不是源数据格式、查询执行结果本体或图布局。
+
+Projection request::
+Adapter 生成 GTP Core document 的输入边界。Projection request 声明 source、source result、projection kind，并为 query-based source 提供 query text 和必要参数。
+
+Projection kind::
+声明 source result 应进入哪一种 GTP Core view 的闭合枚举。Projection kind 是请求契约，不是偏好、启发式提示或 fallback 顺序。
+
+Source result::
+源系统返回或提供的结果对象。Source result 为 Adapter 归档 node、edge、statement、property、binding、table row 或 scalar value 提供材料。
+
+Query text::
+Query-based source 的源查询原文。Query text 为 Adapter 提供 variable、pattern、query form、RETURN item、CONSTRUCT template 或 DESCRIBE target 等投影材料。
+
+Projection parameters::
+Projection kind 所需的附加输入。Projection parameters 可以包括 focus、path variable、pattern source 或 source-specific projection options。
+
+Observation intent::
+Agent-facing tool schema 可选使用的动作化意图。Observation intent 可以由工具层映射为 projection kind，但不属于 GTP Core canonical surface。
+
+Adapter::
+读取 projection request、归档源对象、验证 declared projection kind 并输出 GTP Core document 或 diagnostics 的组件。Neo4j Adapter、RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 是当前源承诺。
+
+Source semantics archiving::
+Adapter 把源对象归档为 GTP Core 可投影对象的职责。归档决定源对象进入 node、edge、stmt、prop、binding 或 meta 的方式，不把源语言合并成通用图本体。
+
+Projection mismatch::
+Declared projection kind 与 query text、source result 或 required parameters 不一致的状态。Projection mismatch 必须输出 diagnostics，不能被静默改写为其他 view。
+
+Adapter loss::
+源语义、源对象或结果范围无法完整进入当前 projection surface 的状态。Adapter loss 必须进入 `meta`、`warning` 或 `error`，不能停留在实现日志中。
+
+*View 组*
+
+Profile view::
+服务焦点节点阅读的 view。Profile view 展示 focus node 的标识、属性、出边、入边和邻居摘要。
+
+Path view::
+服务路径阅读的 view。Path view 按顺序展示 node step、relationship via、真实 edge direction 和 traversal direction。
+
+Subgraph view::
+服务局部网络阅读的 view。Subgraph view 展示一组 node、edge、statement、property 和完整性信息组成的局部图。
+
+Match view::
+服务模式匹配阅读的 view。Match view 展示 graph pattern、局部对象表和一组变量绑定结果。
+
+Table view::
+服务普通记录阅读的 view。Table view 展示不需要恢复 graph topology 的行列记录、聚合结果或统计结果。
+
+Scalar view::
+服务单值阅读的 view。Scalar view 展示布尔值、计数值、exists-like result 或单个 scalar value。
+
+*Source-specific 组*
+
+Neo4j Adapter::
+将 Neo4j/Cypher projection request 投影为 GTP Core 的 source-specific Adapter。Neo4j Adapter 归档 node、relationship、path、record、property、label、relationship type、list、map、null 和 scalar。
+
+RDF 1.2 Adapter::
+将 RDF graph、dataset 或 RDF projection request 投影为 GTP Core 的 source-specific Adapter。RDF 1.2 Adapter 归档 RDF term、triple、triple term、reifier、graph 和 dataset。
+
+SPARQL 1.2 Adapter::
+将 SPARQL query text、query result 和 declared projection kind 投影为 GTP Core 的 source-specific Adapter。SPARQL 1.2 Adapter 按 query form 和 projection kind 生成 match、table、subgraph、profile 或 scalar view。
+
+RDF term::
+RDF 1.2 Adapter 归档的源 term 对象。RDF term 在 GTP Core 中进入 node、term、value、binding 或 statement 相关表面。
+
+Triple term::
+RDF 1.2 中作为 RDF term 出现的 triple。GTP Core 通过 RDF 1.2 Adapter 的 `stmt` 投影规则表达 triple term 与 reifier 的可读关系。
+
+Reifier::
+RDF 1.2 reification 机制中指称 triple term 的资源。Reifier 保留 node 身份，并通过 `stmt` 与被 reify 的 edge projection 建立关系。
+
+Named graph::
+RDF dataset 中带 graph term 的 graph。Named graph 信息进入投影时由 Adapter 通过 view-level `meta` 或 source-specific metadata 暴露。
+
+SPARQL binding::
+SPARQL query result 中变量到 RDF term、literal、triple term 或其他允许 value 的绑定。SPARQL binding 在 match view 或 table view 中进入 binding surface。
+
+*SDK 与验证组*
+
+SDK Surface::
+开发者访问 GTP Core 和 Adapter 的公共表面。SDK Surface 包含 parser、formatter、validator、diagnostics API、Projector API、Structured Document API、CLI、fixture support 和 language bindings。
 
 Structured Document API::
-SDK 暴露的解析后对象模型。它允许上层工具遍历、验证和格式化 Document、View、Node、Edge、Statement、Property、Meta 和 Diagnostic。
+SDK 暴露的解析后对象模型。Structured Document API 允许上层工具遍历、验证和格式化 Document、View、Node、Edge、Statement、Property、Meta 和 Diagnostic。
+
+Projector API::
+SDK 将 projection request 投影为 GTP Core document 的入口。Projector API 连接 Adapter 选择、输入验证、输出文本和 structured diagnostics。
+
+Language binding::
+SDK 在特定编程语言中的公共 API 表面。Language binding 必须保留 Core 对象边界、诊断字段和 canonical formatting 规则。
+
+CLI::
+命令行访问 GTP parser、formatter、projector、validator 或 fixture support 的公共表面。CLI 输出不能改变 GTP Core canonical surface。
+
+Fixture::
+验证实现是否满足规范的输入、期望输出和 expected diagnostics 组合。Fixture 覆盖 projection request、Adapter mapping、bad data diagnostics 和 snapshot stability。
+
+Snapshot stability::
+同一输入在相同规则下产生稳定 GTP output 的性质。Snapshot stability 支撑 fixture 比对、文档示例审计和回归测试。
+
+Parser round-trip::
+解析 GTP Core text、构造结构对象并重新输出等价 canonical text 的验证任务。Parser round-trip 检查语句边界、ID 绑定、属性归属、关系方向和诊断表面。
+
+Conformance::
+实现满足本书规范规则与验证任务的状态。Conformance 需要 parser round-trip、projection request fixture、Adapter fixture、diagnostic fixture、snapshot stability 和 language model extraction evaluation 共同支持。
+
+Language model extraction evaluation::
+评估 GPT/Codex 是否能从 GTP Core output 中抽取结构关系的验证任务。该评估判断投影收益，不替代 parser、formatter 或 Adapter fixture。
+
+*边界组*
+
+Pretty Skin::
+Core 之外的显示层。Pretty Skin 可以添加颜色、Unicode 线条、box drawing 或终端分组，但不改变 Core semantics。
+
+Inspector::
+围绕 GTP Core document 的检查界面。Inspector 可以解析 GTP document 并提供 Web、Jupyter、VS Code 或终端检查视图，但不改变 canonical surface。
 
 Context packer::
-上层相邻对象。它把 GTP Core 文本、自然语言说明、tool call metadata、token budget、citation instruction 或其他上下文组合成发送给 Agent 的消息。
+上层相邻对象。Context packer 把 GTP Core text、tool call metadata、自然语言提示、citation instruction、token budget 或其他上下文组合成发送给 Agent 的消息。
+
+Agent runtime::
+执行工具调用调度、对话状态、重试、memory 和跨轮证据管理的相邻对象。Agent runtime 可以消费 GTP output，但不参与 Core semantics。
+
+Tool call envelope::
+承载一次工具调用输入、输出和元数据的上层包装对象。Tool call envelope 可以引用 GTP view-local ID，但不改变 view-local scope。
 
 Evidence address::
-上层 runtime 或 context packer 对工具调用结果、文档、view 和局部 ID 的组合引用方式。它不属于 GTP Core 语义。
+上层 runtime 或 context packer 对工具调用结果、文档、view 和局部 ID 的组合引用方式。Evidence address 不属于 GTP Core semantics。
+
+Prompt wrapper::
+围绕 GTP Core text 生成自然语言指令或说明的上层对象。Prompt wrapper 不能替代 `meta`、`warning` 或 `error`。
+
+Graph layout::
+节点坐标、边路由、交叉边最小化或浏览器图形渲染形成的二维图表面。Graph layout 是相邻对象，不是 GTP Core input 或 output surface。
+
+Query execution plan projection::
+数据库执行算子、索引使用、成本估计或优化器计划的投影对象。Query execution plan projection 不属于 GTP Core 查询结果投影。

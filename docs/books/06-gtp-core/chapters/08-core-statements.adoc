@@ -1,5 +1,6 @@
 == 核心语句
 
+(((Statement)))
 GTP Core 的核心语句定义查询结果对象的公共表面。每条语句以对象关键字开头。关键字是语句类型的入口，不是自然语言标题。
 
 [[core-statements-source]]
@@ -34,6 +35,7 @@ Prefix reference 的词法边界和未声明 prefix 的错误语义见 xref:lexi
 [[core-statements-node]]
 === `node`
 
+(((Node)))
 `node` 声明当前 view 中的节点投影单位。
 
 [source,text]
@@ -46,6 +48,7 @@ node N1 <ex:Alice>
 [[core-statements-edge]]
 === `edge`
 
+(((Edge)))
 `edge` 声明当前 view 中的有向关系投影单位。
 
 [source,text]
@@ -61,6 +64,7 @@ GTP Core 不使用反向 edge 表面表达同一关系。入边仍按真实方�
 [[core-statements-stmt]]
 === `stmt`
 
+(((Statement)))
 `stmt` 声明当前 view 中的可引用陈述投影单位。
 
 [source,text]
@@ -75,6 +79,7 @@ stmt S1: N4 reifies E1
 [[core-statements-prop]]
 === `prop`
 
+(((Property)))
 `prop` 声明属性投影。
 
 [source,text]
@@ -90,6 +95,7 @@ prop S1 ex:confidence = 0.93
 [[core-statements-meta]]
 === `meta`
 
+(((Meta)))
 `meta` 声明投影完整性、限制或生成条件。`meta` 是 view-level 语句，出现在 view header 之后、section 之前或 section 之间。
 
 [source,text]
@@ -104,6 +110,7 @@ meta out.shown = 50
 [[core-statements-warning]]
 === `warning`
 
+(((Warning)))
 `warning` 开启非致命诊断 view。
 
 [source,text]
@@ -119,6 +126,7 @@ Warning 改变消费者对结果完整性的判断。Warning 不阻止文档被�
 [[core-statements-error]]
 === `error`
 
+(((Error)))(((Diagnostic view)))
 `error` 开启致命诊断 view。
 
 [source,text]

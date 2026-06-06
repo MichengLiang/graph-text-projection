@@ -1,6 +1,7 @@
 [[adapter-contract]]
 == Adapter 合约
 
+(((Adapter)))(((Source semantics archiving)))
 Adapter 是 projection request 到 GTP Core 的语义入口。Adapter 读取 source、source result、declared projection kind、projection parameters，以及 query-based source 所需的 query text，按源系统标准解释对象，按 declared projection kind 生成对应 view，分配局部 ID，并输出规范表面或 diagnostics。
 
 GTP Core 不替 Adapter 解释源语义。Adapter 不把源语义隐含在实现内部。源对象进入投影时，Adapter 必须使消费者能够判断对象类型、引用、方向、属性归属和完整性。

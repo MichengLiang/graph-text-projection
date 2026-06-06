@@ -1,6 +1,7 @@
 [[document-structure]]
 == 文档结构与作用域
 
+(((GTP Core document)))(((Header)))(((View)))
 GTP Core 文档由必需 header 和一个或多个 view 构成。Header 声明 source、prefix 和其他适用于其后 view 的解释前提。View 承载 projection request 生成的一个投影表面，并使用 `end` 显式闭合。
 
 GTP Core 文档不是自然语言段落集合。每个非空行都属于 header、view、section、statement、diagnostic 或闭合标记。实现者可以用行级 parser 读取 GTP Core 文档。
@@ -47,6 +48,7 @@ View 类型包括 `profile`、`path`、`subgraph`、`match`、`table` 和 `scala
 [[document-structure-section]]
 === Section
 
+(((Section)))
 Section 是 view 内部的同类语句分组。Section 名称以冒号结尾。GTP Core 允许的 section 由 view 类型限制。`meta` 是 view-level 语句，不需要放入 section。
 
 [source,text]
@@ -63,6 +65,7 @@ Section 只组织语句，不改变语句语义。`edge` 的方向由 `edge` 语
 [[document-structure-scope]]
 === 作用域
 
+(((View-local scope)))
 GTP Core 的局部 ID 作用域为单个 view。`N1`、`E1`、`S1` 等 ID 只在当前 view 内有效。另一个 view 中出现同名 ID 时，它指向另一个局部对象，除非该 view 重新声明相同显示项。
 
 View-local scope 降低语言模型跨远距离维护 ID 表的成本。它也使每个 view 能够被独立复制、测试和解析。

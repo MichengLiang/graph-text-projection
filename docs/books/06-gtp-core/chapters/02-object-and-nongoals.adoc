@@ -1,5 +1,6 @@
 == 当前对象与非目标
 
+(((GTP Core)))(((GTP Core document)))(((Adapter)))
 GTP Core 是 adapter output language。Neo4j Adapter、RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 接收 projection request，解释各自源系统中的 source result，并在 query-based source 中使用 query text 和 declared projection kind 把结果投影为 GTP Core 文本。GTP Core 规定该文本的规范表面、对象边界、视图结构、错误语义和完整性声明。
 
 GTP Core 的首要消费者是 GPT/Codex。GTP Core 的核心语义不依赖颜色、字体、Unicode box drawing、列对齐、二维连线或浏览器图形布局。人类可读性是必要约束；语言模型可读性是主导约束。
@@ -24,6 +25,7 @@ GTP Core 负责公共表面。`edge E1: N1 -[p]-> N2` 表示当前投影视图�
 
 === 非目标
 
+(((Query execution plan projection)))(((Graph layout)))
 GTP Core 不替代 Neo4j、Cypher、RDF、SPARQL、Turtle、JSON-LD、SPARQL Results JSON、SPARQL CSV/TSV 或任何标准交换格式。
 
 RDF/SPARQL 源语义以本书引用的 W3C RDF 1.2 与 SPARQL 1.2 文档为坐标；这些引用约束 Adapter 归档，不把 GTP Core 变成 RDF 或 SPARQL 的替代规范。
@@ -32,8 +34,10 @@ GTP Core 不定义图查询语言。它不执行查询，不优化查询，不�
 
 GTP Core 不做二维图布局。它不计算节点坐标，不最小化交叉边，不绘制跨行连线，不输出浏览器图形。
 
+(((Pretty Skin)))
 GTP Core 不包含 Pretty Skin。Pretty Skin 把 Core 渲染为有颜色、边框、Unicode 线条或终端分组的输出；这些表面不参与 Core 语义。
 
+(((Agent runtime)))(((Tool call envelope)))(((Evidence address)))(((Context packer)))(((Prompt wrapper)))
 GTP Core 不定义 Agent runtime、tool call envelope、conversation-level evidence address、context packing 或 prompt wrapper。这些对象可以消费 GTP Core text 或 SDK 暴露的 structured Document API，但它们不进入 Core canonical surface。
 
 GTP Core 不保证底层事实正确。它把方向、引用和属性归属暴露为可审查表面；它不能替数据源判断领域事实是否成立。

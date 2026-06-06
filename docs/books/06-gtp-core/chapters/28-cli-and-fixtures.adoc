@@ -1,6 +1,7 @@
 [[cli-and-fixtures]]
 == CLI and Fixtures
 
+(((CLI)))(((Fixture)))
 CLI 和 fixture support 是 GTP SDK 的开发者验证表面。它们使实现者能够检查 canonical output、diagnostics、projection request handling 和 snapshot stability。
 
 [[cli-fixtures-cli-responsibilities]]
@@ -35,6 +36,7 @@ Fixture 至少应包含：
 [[cli-fixtures-snapshot-stability]]
 === Snapshot stability
 
+(((Snapshot stability)))
 Snapshot tests 验证 canonical surface 稳定性。Snapshot input 必须包含 source、query text、query result、projection kind 和 projection options。
 
 Snapshot tests 不替代 semantic validation，但它们能暴露 ID assignment、section order、property ordering、diagnostic output 和 formatting drift。

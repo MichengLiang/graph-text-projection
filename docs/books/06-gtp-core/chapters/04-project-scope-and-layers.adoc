@@ -1,16 +1,19 @@
 [[project-scope-and-layers]]
 == 项目层位
 
+(((SDK Surface)))(((Conformance)))
 本书区分 Core language、Projection request、Adapter contract、SDK/API、Verification and conformance 以及相邻对象。每一层负责不同公共对象。层位边界使 GTP Core 保持可解析的 canonical surface，同时允许上层工具围绕该 surface 构造开发者体验、显示层和 Agent runtime。
 
 === GTP Core language
 
+(((Canonical surface)))(((GTP Core document)))
 GTP Core language 定义 canonical text surface。它规定 xref:document-structure[document structure, rel=depends-on]、xref:lexical-contract[lexical contract, rel=depends-on]、statement、view、ID scope、xref:core-semantics[Core semantics, rel=depends-on]、error、warning、meta 和 xref:ordering-stability[ordering stability, rel=depends-on]。
 
 GTP Core document 从 `source` 声明开始。Projection request、query text、tool call metadata、observation intent、conversation state 和 prompt wrapper 不属于 Core document body。
 
 === Projection request and Adapter contract
 
+(((Projection request)))(((Projection kind)))(((Source result)))(((Query text)))
 xref:projection-request[Projection request, rel=depends-on] 是 Adapter 执行投影的输入对象。它包含 source、source result、declared projection kind，以及 projection kind 所需的 query text 或其他 source-specific materials。
 
 xref:adapter-contract[Adapter, rel=depends-on] 读取 projection request，按源系统规则归档源对象，验证 declared projection kind 是否被 query text、source result 和 projection parameters 支撑，并输出 GTP Core Document 或 diagnostics。Adapter 不从裸 source result 中猜测观察意图。
@@ -29,6 +32,7 @@ xref:verification[Verification and conformance layer, rel=depends-on] 验证实�
 
 === 相邻对象
 
+(((Inspector)))
 Pretty Skin、Inspector、context packer、Agent runtime、tool call envelope、conversation-level evidence address、prompt wrapper、query execution plan projection 和 graph layout 是相邻对象。它们可以消费 GTP Core text 或 SDK 暴露的 structured Document API。
 
 相邻对象不进入 GTP Core 语义。它们不能改变 Core statement、ID scope、view boundary、diagnostic meaning 或 canonical surface。

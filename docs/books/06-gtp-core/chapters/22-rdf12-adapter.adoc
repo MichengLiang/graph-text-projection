@@ -1,6 +1,7 @@
 [[rdf12-adapter]]
 == RDF 1.2 Adapter
 
+(((RDF 1.2 Adapter)))(((RDF term)))(((Triple term)))(((Reifier)))(((Named graph)))
 RDF 1.2 Adapter 将 RDF projection request 投影为 GTP Core。它按本书引用的 W3C RDF 1.2 文档解释 RDF term、triple、triple term、reifier、graph 和 dataset。
 
 RDF 1.2 Adapter 输出使用：

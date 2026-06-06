@@ -1,6 +1,7 @@
 [[lexical-values]]
 == 词法与基本值
 
+(((Lexical contract)))
 GTP Core 的词法使用 ASCII canonical surface。Core 语义不依赖 Unicode 图形符号、颜色、终端列宽或字体渲染。Token、term、predicate、string 和 value 的文本边界由 xref:lexical-contract[rel=uses-syntax-from] 定义。
 
 === 行与空白
@@ -14,6 +15,7 @@ Core 输出不产生注释。注释容易让 GPT/Codex 混淆规范表面与解�
 [[lexical-values-id]]
 === ID
 
+(((ID)))
 ID 是 GTP Core 文档中的局部引用。ID 不等于源数据库持久 ID。
 
 节点 ID 使用 `N` 加正整数。
@@ -56,6 +58,7 @@ ID 由 adapter 分配。Adapter 在同一 view 内保持 ID 唯一。ID 分配�
 [[lexical-values-term]]
 === Term
 
+(((Term)))(((Angle term)))(((Value)))
 Term 是 GTP Core 中显示源对象或值的表面。Term 的边界规则由 xref:lexical-contract[rel=uses-syntax-from] 定义。
 
 IRI term 使用 angle form。Angle form 内部可以是完整 IRI，也可以是已由 `prefix` 声明约束的 compact IRI display。
@@ -91,6 +94,7 @@ List 和 map 值是 value 表面，不是 GTP Core 的结构语句。Parser 把�
 [[lexical-values-predicate]]
 === Predicate
 
+(((Predicate)))
 Predicate 表示关系标签或属性键。RDF 1.2 Adapter 与 SPARQL 1.2 Adapter 可使用 QName 或 IRI。Neo4j Adapter 可使用 relationship type 或 property key。Predicate 的语句内边界由 xref:lexical-contract[rel=uses-syntax-from] 定义。
 
 [source,text]
@@ -106,6 +110,7 @@ Predicate 出现在 `edge` 或 `prop` 语句中。GTP Core 不使用 `#predicate
 [[lexical-values-variable]]
 === Variable
 
+(((Variable)))
 Variable 用于 match 和 table view 中的查询绑定。Variable 使用问号前缀。
 
 [source,text]

@@ -1,6 +1,7 @@
 [[language-bindings]]
 == Language Bindings
 
+(((Language binding)))
 Language bindings 把 GTP Core 和 Adapter contract 暴露给不同开发生态。各语言 binding 必须保持同一 Core semantics 和 canonical output。
 
 [[language-bindings-rust-core]]

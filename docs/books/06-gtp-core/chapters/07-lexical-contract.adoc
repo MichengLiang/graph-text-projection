@@ -1,6 +1,7 @@
 [[lexical-contract]]
 == 词法契约
 
+(((String)))(((Prefix reference)))
 GTP Core 的词法契约定义 canonical surface 中 token、term、predicate、string 和 value 的文本边界。它服务 parser round-trip、Adapter fixture、诊断表面和 GPT/Codex 行级读取。词法契约不解释源系统数据模型，也不把 RDF、SPARQL、Cypher、JSON、Turtle 或 Neo4j value 的完整词法纳入 Core。
 
 词法契约处理的是 Core 结构如何在一维文本中保持可判定边界。源对象是什么，由 Adapter 归档；源值意味着什么，由源系统语义解释；Core 只规定这些对象进入公共投影表面时，哪些字符形成结构边界，哪些字符保留在 value 内部。

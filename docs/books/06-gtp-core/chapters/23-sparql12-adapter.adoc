@@ -1,6 +1,7 @@
 [[sparql12-adapter]]
 == SPARQL 1.2 Adapter
 
+(((SPARQL 1.2 Adapter)))(((SPARQL binding)))
 SPARQL 1.2 Adapter 将 SPARQL projection request 投影为 GTP Core。它按 SPARQL 1.2 query forms 区分 `SELECT`、`CONSTRUCT`、`DESCRIBE` 和 `ASK`，并按 declared projection kind 生成对应 view。
 
 SPARQL 1.2 Adapter 输出使用：

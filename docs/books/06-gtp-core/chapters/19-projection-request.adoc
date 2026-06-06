@@ -1,6 +1,7 @@
 [[projection-request]]
 == Projection Request
 
+(((Projection request)))(((Projection parameters)))
 Projection request 是 Adapter 生成 GTP Core Document 的输入边界。它声明当前源结果应被投影成哪一种 GTP Core view，并提供生成该 view 所需的 source result、query text 或其他 source-specific materials 以及投影参数。
 
 Projection request 不属于 GTP Core canonical surface。它属于 SDK/API 与 Adapter contract 层。
@@ -8,6 +9,7 @@ Projection request 不属于 GTP Core canonical surface。它属于 SDK/API 与 
 [[projection-request-required-fields]]
 === 必需字段
 
+(((Source result)))(((Query text)))
 Projection request 必须包含 source、source result 和 projection kind。Query-based source 的 projection request 还必须包含 query text。某些 projection kind 需要 focus、path variable、pattern source 或其他 projection parameters。
 
 `source`::
@@ -69,11 +71,13 @@ Query text 和 source result 不替代 projection kind。Adapter 不把裸 sourc
 [[projection-request-mismatch]]
 === Mismatch
 
+(((Projection mismatch)))
 Projection kind 与 query text、source result 或 required parameters 不一致时，Adapter 必须输出 diagnostics。Adapter 不得静默选择另一个 view，不得 fallback 到 `table`，也不得把 mismatch 伪装成 empty result。
 
 [[projection-request-observation-intent]]
 === Observation intent
 
+(((Observation intent)))
 Agent-facing tool schema 可以使用 observation intent 表达消费者动作。Observation intent 可以由工具层映射为 projection kind。
 
 Observation intent 不属于 GTP Core canonical surface。Adapter 接收 projection request 时，projection kind 必须已经确定。

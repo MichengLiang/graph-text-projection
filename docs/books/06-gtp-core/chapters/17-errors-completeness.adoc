@@ -1,6 +1,7 @@
 [[errors-completeness]]
 == 错误与完整性语义
 
+(((Adapter loss)))
 GTP Core 的错误与完整性语义用于限制消费者对投影结果的信任范围。查询结果不完整、源语义未投影、引用损坏或语法错误时，输出必须显式暴露这些状态。
 
 [[errors-completeness-result-complete]]

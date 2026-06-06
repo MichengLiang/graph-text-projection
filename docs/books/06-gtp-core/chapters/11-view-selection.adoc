@@ -1,6 +1,7 @@
 [[view-selection]]
 == View 语义与 Projection Kind
 
+(((View)))(((Projection kind)))
 View 是消费者动作的投影结构。Projection request 使用 projection kind 声明当前 source result 应进入哪一种 view。Adapter 按 declared projection kind 生成对应 view，并验证 query text、source result 和 projection parameters 是否支撑该 view。
 
 GTP Core 定义六种 view：`profile`、`path`、`subgraph`、`match`、`table` 和 `scalar`。
@@ -10,6 +11,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 [[view-selection-profile]]
 === `profile`
 
+(((Profile view)))
 `profile` projection kind 服务焦点节点阅读。消费者动作是理解一个节点的标识、属性、出边、入边和邻居摘要。
 
 `profile` 需要 focus node、focus term 或 focus variable。Adapter 无法唯一确定 focus 时报告 diagnostics。
@@ -17,6 +19,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 [[view-selection-path]]
 === `path`
 
+(((Path view)))
 `path` projection kind 服务路径阅读。消费者动作是按顺序追踪节点与关系，判断每一步的真实边方向和遍历方向。
 
 `path` 需要 path value、path variable 或 source-specific path result。结果中没有可投影 path 时，Adapter 报告 diagnostics。
@@ -24,6 +27,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 [[view-selection-subgraph]]
 === `subgraph`
 
+(((Subgraph view)))
 `subgraph` projection kind 服务局部网络阅读。消费者动作是理解一组节点、关系、陈述和属性组成的局部图，包括环路、复用和交叉引用。
 
 `subgraph` 需要可归档为局部图的 source objects，例如 node/relationship collection、RDF graph、dataset fragment 或 source-specific graph result。
@@ -31,6 +35,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 [[view-selection-match]]
 === `match`
 
+(((Match view)))
 `match` projection kind 服务模式匹配阅读。消费者动作是理解一个图模式及其一组变量绑定。
 
 `match` 需要 query pattern 或等价 pattern source，以及 result bindings。无法获得 pattern 时，Adapter 报告 diagnostics。
@@ -38,6 +43,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 [[view-selection-table]]
 === `table`
 
+(((Table view)))
 `table` projection kind 服务普通记录阅读。消费者动作是读取一组行和列，而不需要恢复图拓扑。
 
 聚合结果、分组统计、literal-only SELECT 或 Cypher scalar RETURN 可以支撑 declared `table` projection。
@@ -45,6 +51,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 [[view-selection-scalar]]
 === `scalar`
 
+(((Scalar view)))
 `scalar` projection kind 服务单值阅读。消费者动作是读取一个布尔值、计数值或单个标量结果。
 
 SPARQL `ASK`、单值 count、exists-like 查询或只返回一个 scalar 的 Neo4j 查询可以支撑 declared `scalar` projection。

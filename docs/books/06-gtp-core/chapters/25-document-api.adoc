@@ -1,6 +1,7 @@
 [[structured-document-api]]
 == Structured Document API
 
+(((Structured Document API)))
 Structured Document API 是 SDK 暴露的解析后对象模型。它使开发者、fixture runner、Pretty Skin、Inspector、context packer 和 Agent runtime 能够基于结构化对象工作，而不是基于字符串搜索工作。
 
 [[structured-document-api-core-objects]]

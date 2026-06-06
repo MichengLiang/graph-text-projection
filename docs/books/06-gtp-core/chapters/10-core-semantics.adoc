@@ -6,6 +6,7 @@ GTP Core 的语义是投影语义。它描述文本表面如何建立当前 view
 [[core-semantics-id-binding]]
 === ID 绑定
 
+(((ID binding)))
 `node`、`edge` 和 `stmt` 语句建立局部 ID 绑定。ID 绑定只在当前 view 内有效。重复 ID 是错误。
 
 [source,text]
@@ -19,6 +20,7 @@ edge E1: N1 -[ex:knows]-> N2
 [[core-semantics-edge-direction]]
 === 关系方向
 
+(((Edge direction)))
 `edge` 语句表达真实投影方向。`N1 -[ex:knows]-> N2` 表示该投影关系从 `N1` 指向 `N2`。`in:` 或 `out:` section 不改变该方向。
 
 Profile view 中的入边必须仍以真实方向书写。
@@ -48,6 +50,7 @@ stmt S1: N4 reifies E1
 [[core-semantics-property-ownership]]
 === 属性归属
 
+(((Property ownership)))
 `prop` 的 owner 决定属性归属。
 
 [source,text]
@@ -62,6 +65,7 @@ prop S1 ex:confidence = 0.93
 [[core-semantics-completeness-semantics]]
 === 完整性语义
 
+(((Completeness)))
 `meta` 语句描述投影状态。它不描述源图事实。
 
 [source,text]

@@ -1,6 +1,7 @@
 [[neo4j-adapter]]
 == Neo4j Adapter
 
+(((Neo4j Adapter)))
 Neo4j Adapter 将 Neo4j/Cypher projection request 投影为 GTP Core。它按本书引用的 Neo4j Cypher Manual 解释 node、relationship、path、record、property、label、relationship type、list、map、null 和 scalar。
 
 Neo4j Adapter 输出使用：
