@@ -1,3 +1,4 @@
+[.concept, kind=discipline, status=active, layer=book]
 == 设计纪律
 
 GTP Core 的规则进入规范之前，必须具备判断资格。一个规则能否进入当前对象，取决于它是否回应 Neo4j、RDF 1.2 或 SPARQL 1.2 查询结果中的事实，是否服务 GPT/Codex 的消费动作，是否改变投影规约，是否引入可审查成本，以及是否具有验证方式。

@@ -1,10 +1,10 @@
-[[cli-and-fixtures]]
+[#cli-and-fixtures.verification, kind=chapter, status=active, layer=sdk]
 == CLI and Fixtures
 
 (((CLI)))(((Fixture)))
 CLI 和 fixture support 是 GTP SDK 的开发者验证表面。它们使实现者能够检查 canonical output、diagnostics、projection request handling 和 snapshot stability。
 
-[[cli-fixtures-cli-responsibilities]]
+[#cli-fixtures-cli-responsibilities.api, kind=responsibility-list, status=active, layer=sdk]
 === CLI responsibilities
 
 GTP CLI 可以提供以下能力：
@@ -18,7 +18,7 @@ GTP CLI 可以提供以下能力：
 
 CLI 不改变 Core semantics。CLI 输出的 Pretty Skin 或 human-readable report 属于显示层，不是 Core canonical surface。
 
-[[cli-fixtures-fixture-input]]
+[#cli-fixtures-fixture-input.verification, kind=fixture-contract, status=active, layer=verification]
 === Fixture input
 
 Adapter fixture 的输入边界是 xref:projection-request[projection request, rel=depends-on]。
@@ -33,7 +33,7 @@ Fixture 至少应包含：
 * expected GTP output；
 * expected diagnostics。
 
-[[cli-fixtures-snapshot-stability]]
+[#cli-fixtures-snapshot-stability.verification, kind=rule, status=active, layer=verification]
 === Snapshot stability
 
 (((Snapshot stability)))

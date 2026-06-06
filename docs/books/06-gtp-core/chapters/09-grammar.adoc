@@ -1,4 +1,4 @@
-[[grammar]]
+[#grammar.grammar, kind=chapter, status=active, layer=core]
 == 文法
 
 (((Grammar)))
@@ -88,7 +88,7 @@ VarOrRef      ::= Variable | Ref
 VarOrValue    ::= Variable | Value
 ----
 
-[[grammar-explanation]]
+[#grammar-explanation.grammar, kind=rule, status=active, layer=core]
 === 文法解释
 
 `Ref` 不包含 `EdgeID`。关系 target 需要引用可陈述关系时，adapter 使用 `stmt` 建立 `StmtID`，再把 `StmtID` 用作 target。`BindingValue` 单独允许 `EdgeID`，因为 `match` result 可以把关系变量绑定到当前 view 中已声明的 edge。`prop` 的 owner 使用 `OwnerRef`；`OwnerRef` 包含 `EdgeID`，因为 Neo4j relationship property 和其他关系属性需要以 edge 作为属性 owner。

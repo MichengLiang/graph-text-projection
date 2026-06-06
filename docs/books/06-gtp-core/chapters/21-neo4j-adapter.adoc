@@ -1,4 +1,4 @@
-[[neo4j-adapter]]
+[#neo4j-adapter.adapter, kind=source-specific, status=active, layer=adapter]
 == Neo4j Adapter
 
 (((Neo4j Adapter)))

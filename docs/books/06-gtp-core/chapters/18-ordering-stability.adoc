@@ -1,4 +1,4 @@
-[[ordering-stability]]
+[#ordering-stability.semantics, kind=stability, status=active, layer=core]
 == 排序、稳定性与快照
 
 GTP Core 输出进入 GPT/Codex 上下文，也进入测试 fixture 和快照。相同 source、query text、source result、projection kind 和 projection options 产生不稳定输出会增加审查成本，并使语言模型在重复上下文中读取不同 ID。

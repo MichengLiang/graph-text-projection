@@ -1,4 +1,4 @@
-[[glossary]]
+[#glossary.vocabulary, kind=glossary, status=active, layer=book]
 == 术语表
 
 术语表定义本书使用的 GTP Core 对象边界。外部标准术语只记录其在本书中的归档位置和投影职责。

@@ -1,3 +1,4 @@
+[.surface, kind=view, status=active, layer=core]
 == Subgraph View
 
 `subgraph` view 投影局部图网络。它适合包含多个节点、关系、陈述、属性、环路和交叉引用的查询结果。

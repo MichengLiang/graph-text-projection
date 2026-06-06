@@ -1,3 +1,4 @@
+[.boundary, kind=chapter, status=active, layer=core]
 == 当前对象与非目标
 
 (((GTP Core)))(((GTP Core document)))(((Adapter)))

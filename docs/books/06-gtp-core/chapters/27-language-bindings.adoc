@@ -1,4 +1,4 @@
-[[language-bindings]]
+[#language-bindings.api, kind=chapter, status=active, layer=sdk]
 == Language Bindings
 
 (((Language binding)))

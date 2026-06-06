@@ -1,4 +1,4 @@
-[[projection-request]]
+[#projection-request.contract, kind=chapter, status=active, layer=adapter]
 == Projection Request
 
 (((Projection request)))(((Projection parameters)))
@@ -6,7 +6,7 @@ Projection request 是 Adapter 生成 GTP Core Document 的输入边界。它声
 
 Projection request 不属于 GTP Core canonical surface。它属于 SDK/API 与 Adapter contract 层。
 
-[[projection-request-required-fields]]
+[#projection-request-required-fields.contract, kind=rule, status=active, layer=adapter]
 === 必需字段
 
 (((Source result)))(((Query text)))
@@ -24,7 +24,7 @@ Projection request 必须包含 source、source result 和 projection kind。Que
 `query text`::
 Query-based source 的源查询原文，例如 Cypher 或 SPARQL。Query text 提供 variable、RETURN item、path variable、pattern、prefix、query form、CONSTRUCT template 和 DESCRIBE target 等投影材料。Direct RDF graph projection 可以没有 query text；需要 pattern、focus 或 query form 的 projection kind 必须提供等价 source-specific material。
 
-[[projection-request-kind]]
+[#projection-request-kind.contract, kind=rule, status=active, layer=adapter]
 === Projection kind
 
 Projection kind 是闭合枚举。当前取值与 GTP Core view 类型一致：
@@ -38,7 +38,7 @@ Projection kind 是闭合枚举。当前取值与 GTP Core view 类型一致：
 
 Adapter 必须按 declared projection kind 生成对应 view，或在 query text、source result 或 projection parameters 不支撑该 projection kind 时输出 diagnostics。
 
-[[projection-request-conditional-parameters]]
+[#projection-request-conditional-parameters.contract, kind=rule, status=active, layer=adapter]
 === 条件参数
 
 某些 projection kind 需要附加参数。
@@ -61,20 +61,20 @@ Adapter 必须按 declared projection kind 生成对应 view，或在 query text
 `scalar`::
 用于 ASK result、single count、exists-like result 或单个 scalar value。
 
-[[projection-request-query-text-source-result]]
+[#projection-request-query-text-source-result.contract, kind=rule, status=active, layer=adapter]
 === Query text and source result
 
 Query text 和 source result 是投影材料。它们帮助 Adapter 构造和验证 declared projection kind。
 
 Query text 和 source result 不替代 projection kind。Adapter 不把裸 source result 或 `query text + source result` 当作消费者观察意图的充分来源。
 
-[[projection-request-mismatch]]
+[#projection-request-mismatch.diagnostic, kind=rule, status=active, layer=adapter]
 === Mismatch
 
 (((Projection mismatch)))
 Projection kind 与 query text、source result 或 required parameters 不一致时，Adapter 必须输出 diagnostics。Adapter 不得静默选择另一个 view，不得 fallback 到 `table`，也不得把 mismatch 伪装成 empty result。
 
-[[projection-request-observation-intent]]
+[#projection-request-observation-intent.contract, kind=boundary, status=active, layer=adapter]
 === Observation intent
 
 (((Observation intent)))

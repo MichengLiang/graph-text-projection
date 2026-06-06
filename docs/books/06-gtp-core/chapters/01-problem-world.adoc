@@ -1,3 +1,4 @@
+[.concept, kind=chapter, status=active, layer=core]
 == 问题世界
 
 GTP Core 的问题世界由 Codex 环境中的图查询工具、Neo4j 数据源、RDF 1.2/SPARQL 1.2 数据源、SDK/Adapter 实现和 GPT/Codex 消费者共同构成。查询工具从图数据系统取得结果；GPT/Codex 读取这些结果，并在随后的对话中执行解释、核对、归纳、路径追踪、代码生成或文档生成。

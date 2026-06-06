@@ -1,3 +1,4 @@
+[.surface, kind=view, status=active, layer=core]
 == Profile View
 
 `profile` view 以一个 focus node 为中心，投影该节点的属性、出边、入边和相关节点声明。

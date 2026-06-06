@@ -1,4 +1,4 @@
-[[relation-vocabulary]]
+[#relation-vocabulary.vocabulary, kind=relation-vocabulary, status=active, layer=book]
 == 关系谓词受控词表
 
 关系谓词受控词表定义 GTP Core 书内 xref 的强关系词。该词表约束作者如何标注跨标题关系；工具链投影是否执行自动校验不属于本词表事实。

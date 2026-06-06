@@ -1,4 +1,4 @@
-[[project-identity]]
+[#project-identity.boundary, kind=project-identity, status=active, layer=publishing]
 == 项目公共身份与发布边界
 
 Graph Text Projection (GTP) 是本项目的公共名称。GTP Core 是 Graph Text Projection 的核心语言名称。公共叙述首次出现时使用全名 `Graph Text Projection (GTP)`；上下文已经建立后，可以使用 `GTP` 指称该规范族。

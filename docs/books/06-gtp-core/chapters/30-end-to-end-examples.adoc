@@ -1,8 +1,9 @@
+[.example, kind=chapter, layer=verification]
 == 端到端示例
 
 本章给出 projection request 与 GTP Core output 的组合示例。示例用于展示规则组合，不替代前文规则。
 
-[[examples-neo4j-profile]]
+[#examples-neo4j-profile.example, kind=end-to-end, layer=verification]
 === Neo4j Profile
 
 本示例演示 xref:view-selection-profile[profile view, rel=illustrates] 与 xref:neo4j-adapter[Neo4j Adapter, rel=illustrates] 的组合。
@@ -38,7 +39,7 @@ nodes:
 end
 ----
 
-[[examples-neo4j-path]]
+[#examples-neo4j-path.example, kind=end-to-end, layer=verification]
 === Neo4j Path
 
 本示例演示 xref:view-selection-path[path view, rel=illustrates] 与 xref:neo4j-adapter[Neo4j Adapter, rel=illustrates] 的组合。
@@ -69,7 +70,7 @@ props:
 end
 ----
 
-[[examples-rdf12-reifier-subgraph]]
+[#examples-rdf12-reifier-subgraph.example, kind=end-to-end, layer=verification]
 === RDF 1.2 Reifier Subgraph
 
 本示例演示 xref:view-selection-subgraph[subgraph view, rel=illustrates] 与 xref:rdf12-adapter[RDF 1.2 Adapter, rel=illustrates] 的组合。
@@ -108,7 +109,7 @@ end
 
 If a source binding returns the reifier resource, the binding points to `N4`. `S1` identifies the statement projection and does not replace the source variable.
 
-[[examples-sparql-select-match]]
+[#examples-sparql-select-match.example, kind=end-to-end, layer=verification]
 === SPARQL SELECT Match
 
 本示例演示 xref:view-selection-match[match view, rel=illustrates] 与 xref:sparql12-adapter[SPARQL 1.2 Adapter, rel=illustrates] 的组合。
@@ -148,7 +149,7 @@ result 2:
 end
 ----
 
-[[examples-sparql-select-table]]
+[#examples-sparql-select-table.example, kind=end-to-end, layer=verification]
 === SPARQL SELECT Table
 
 本示例演示 xref:view-selection-table[table view, rel=illustrates] 与 xref:sparql12-adapter[SPARQL 1.2 Adapter, rel=illustrates] 的组合。
@@ -175,7 +176,7 @@ row 2: ?type = <ex:Engineer>, ?count = 17
 end
 ----
 
-[[examples-sparql-ask-scalar]]
+[#examples-sparql-ask-scalar.example, kind=end-to-end, layer=verification]
 === SPARQL ASK Scalar
 
 本示例演示 xref:view-selection-scalar[scalar view, rel=illustrates] 与 xref:sparql12-adapter[SPARQL 1.2 Adapter, rel=illustrates] 的组合。
@@ -200,7 +201,7 @@ value true
 end
 ----
 
-[[examples-truncated-subgraph]]
+[#examples-truncated-subgraph.example, kind=end-to-end, layer=verification]
 === Truncated Subgraph
 
 本示例演示 xref:view-selection-subgraph[subgraph view, rel=illustrates] 与 xref:errors-completeness-truncation[truncation diagnostic, rel=illustrates] 的组合。
@@ -237,7 +238,7 @@ where = "subgraph G1 edges"
 end
 ----
 
-[[examples-projection-mismatch-error]]
+[#examples-projection-mismatch-error.example, kind=end-to-end, layer=verification]
 === Projection Mismatch Error
 
 本示例演示 xref:projection-request-mismatch[projection mismatch, rel=illustrates] 与 xref:errors-completeness-projection-diagnostics[projection diagnostics, rel=illustrates] 的组合。

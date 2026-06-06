@@ -1,8 +1,9 @@
+[.surface, kind=chapter, status=active, layer=core]
 == 核心语句
 
 GTP Core 的核心语句定义查询结果对象的公共表面。每条语句以对象关键字开头。关键字是语句类型的入口，不是自然语言标题。
 
-[[core-statements-source]]
+[#core-statements-source.surface, kind=statement, status=active, layer=core]
 === `source`
 
 `source` 声明文档的源适配器。
@@ -18,7 +19,7 @@ source sparql12
 
 缺少 source 的文档缺少解释前提。规范输出必须包含 source；parser 对缺少 source 的文档报告 `GTP006 source-missing`。
 
-[[core-statements-prefix]]
+[#core-statements-prefix.surface, kind=statement, status=active, layer=core]
 === `prefix`
 
 `prefix` 声明紧凑 IRI 前缀。
@@ -31,7 +32,7 @@ prefix ex = <http://example.org/>
 使用 QName 表面时，对应 prefix 必须可解释。Prefix 声明只定义显示展开关系，不改变源数据。
 Prefix reference 的词法边界和未声明 prefix 的错误语义见 xref:lexical-contract[rel=uses-syntax-from]。
 
-[[core-statements-node]]
+[#core-statements-node.surface, kind=statement, status=active, layer=core]
 === `node`
 
 (((Node)))
@@ -44,7 +45,7 @@ node N1 <ex:Alice>
 
 `N1` 是当前 view 中的局部节点 ID。`<ex:Alice>` 是节点显示 term。Node 语句建立 ID 与显示 term 的映射。Node 属性不写入 node 语句；属性使用 `prop` 语句表达。
 
-[[core-statements-edge]]
+[#core-statements-edge.surface, kind=statement, status=active, layer=core]
 === `edge`
 
 (((Edge)))
@@ -60,7 +61,7 @@ Predicate 的边界由 `-[` 与 `]->` 定界；完整规则见 xref:lexical-cont
 
 GTP Core 不使用反向 edge 表面表达同一关系。入边仍按真实方向书写，并由 view section 说明它相对于 focus node 的位置。
 
-[[core-statements-stmt]]
+[#core-statements-stmt.surface, kind=statement, status=active, layer=core]
 === `stmt`
 
 (((Statement)))
@@ -75,7 +76,7 @@ stmt S1: N4 reifies E1
 
 在 `source rdf12` 下，RDF 1.2 Adapter 使用 `stmt` 表达 RDF 1.2 reifier 与被 reify triple 的投影关系。在 `source sparql12` 下，SPARQL 1.2 Adapter 通过 RDF 1.2 Adapter 规则生成同类 `stmt` 表面。在 `source neo4j` 下，普通 relationship property 不产生 `stmt`；Neo4j Adapter 仅在查询结果需要把 relationship value 作为可引用对象时使用 `stmt`。
 
-[[core-statements-prop]]
+[#core-statements-prop.surface, kind=statement, status=active, layer=core]
 === `prop`
 
 (((Property)))
@@ -91,7 +92,7 @@ prop S1 ex:confidence = 0.93
 `prop` 的第一个参数是 owner。Owner 是 node、edge、statement、view 或 result 的局部 ID。属性归属由 owner ID 决定，不由缩进或相邻语句决定。
 `prop` value 的边界由 ` = ` 后的位置和行尾决定；row binding 中的 value 分隔规则见 xref:lexical-contract[rel=uses-syntax-from]。
 
-[[core-statements-meta]]
+[#core-statements-meta.surface, kind=statement, status=active, layer=core]
 === `meta`
 
 (((Meta)))
@@ -106,7 +107,7 @@ meta out.shown = 50
 
 `meta` 不是数据源事实。它描述投影结果本身的状态。消费者必须把 `meta result.complete = false` 解释为结果不完整，而不是图中存在一个名为 `result.complete` 的属性。完整性键的解释规则见 xref:errors-completeness[rel=depends-on]。
 
-[[core-statements-warning]]
+[#core-statements-warning.diagnostic, kind=statement, status=active, layer=core]
 === `warning`
 
 (((Warning)))
@@ -122,7 +123,7 @@ end
 
 Warning 改变消费者对结果完整性的判断。Warning 不阻止文档被读取。Warning 使用 `end` 闭合，不出现在其他 view 的 section 内。
 
-[[core-statements-error]]
+[#core-statements-error.diagnostic, kind=statement, status=active, layer=core]
 === `error`
 
 (((Error)))(((Diagnostic view)))

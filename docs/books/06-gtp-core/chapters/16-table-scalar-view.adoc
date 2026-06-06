@@ -1,3 +1,4 @@
+[.surface, kind=view, status=active, layer=core]
 == Table 与 Scalar View
 
 `table` 和 `scalar` view 投影非拓扑查询结果。它们防止普通记录或单值结果被强行伪装成图结构。

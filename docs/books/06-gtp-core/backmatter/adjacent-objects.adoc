@@ -1,4 +1,4 @@
-[[adjacent-objects]]
+[#adjacent-objects.boundary, kind=adjacent-objects, status=active, layer=adjacent]
 == 相邻对象
 
 Pretty Skin 是 GTP Core 的相邻对象。它负责人类终端视觉效果，不参与 Core 语义。

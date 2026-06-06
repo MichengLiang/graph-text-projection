@@ -1,4 +1,4 @@
-[[view-selection]]
+[#view-selection.semantics, kind=chapter, status=active, layer=core]
 == View 语义与 Projection Kind
 
 (((View)))(((Projection kind)))
@@ -8,7 +8,7 @@ GTP Core 定义六种 view：`profile`、`path`、`subgraph`、`match`、`table`
 
 Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 projection kind 时，Adapter input 不足以生成规范投影。Projection kind 与 query text 或 source result 不匹配时，Adapter 报告 diagnostics。
 
-[[view-selection-profile]]
+[#view-selection-profile.surface, kind=view, status=active, layer=core]
 === `profile`
 
 (((Profile view)))
@@ -16,7 +16,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 
 `profile` 需要 focus node、focus term 或 focus variable。Adapter 无法唯一确定 focus 时报告 diagnostics。
 
-[[view-selection-path]]
+[#view-selection-path.surface, kind=view, status=active, layer=core]
 === `path`
 
 (((Path view)))
@@ -24,7 +24,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 
 `path` 需要 path value、path variable 或 source-specific path result。结果中没有可投影 path 时，Adapter 报告 diagnostics。
 
-[[view-selection-subgraph]]
+[#view-selection-subgraph.surface, kind=view, status=active, layer=core]
 === `subgraph`
 
 (((Subgraph view)))
@@ -32,7 +32,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 
 `subgraph` 需要可归档为局部图的 source objects，例如 node/relationship collection、RDF graph、dataset fragment 或 source-specific graph result。
 
-[[view-selection-match]]
+[#view-selection-match.surface, kind=view, status=active, layer=core]
 === `match`
 
 (((Match view)))
@@ -40,7 +40,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 
 `match` 需要 query pattern 或等价 pattern source，以及 result bindings。无法获得 pattern 时，Adapter 报告 diagnostics。
 
-[[view-selection-table]]
+[#view-selection-table.surface, kind=view, status=active, layer=core]
 === `table`
 
 (((Table view)))
@@ -48,7 +48,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 
 聚合结果、分组统计、literal-only SELECT 或 Cypher scalar RETURN 可以支撑 declared `table` projection。
 
-[[view-selection-scalar]]
+[#view-selection-scalar.surface, kind=view, status=active, layer=core]
 === `scalar`
 
 (((Scalar view)))
@@ -56,7 +56,7 @@ Projection kind 不是偏好、启发式提示或 fallback 顺序。缺少 proje
 
 SPARQL `ASK`、单值 count、exists-like 查询或只返回一个 scalar 的 Neo4j 查询可以支撑 declared `scalar` projection。
 
-[[view-selection-projection-mismatch]]
+[#view-selection-projection-mismatch.diagnostic, kind=rule, status=active, layer=core]
 === Projection mismatch
 
 同一 query text 和 source result 可能支撑多个消费者动作。Adapter 不从这些材料猜测当前动作。Projection request 必须声明 projection kind。

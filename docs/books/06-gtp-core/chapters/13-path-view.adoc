@@ -1,3 +1,4 @@
+[.surface, kind=view, status=active, layer=core]
 == Path View
 
 `path` view 投影节点与关系的有序行走。它同时表达真实关系方向和路径遍历方向。

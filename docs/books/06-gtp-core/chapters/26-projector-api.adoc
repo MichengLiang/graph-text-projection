@@ -1,10 +1,10 @@
-[[projector-api]]
+[#projector-api.api, kind=chapter, status=active, layer=sdk]
 == Projector API
 
 (((Projector API)))
 Projector API 把 xref:projection-request[projection request, rel=depends-on] 投影为 GTP Core Document。它是 SDK 面向 Adapter 使用者的主要入口。
 
-[[projector-api-input]]
+[#projector-api-input.api, kind=contract, status=active, layer=sdk]
 === Input contract
 
 Projector 接收 source、source result、projection kind、projection options，以及 query-based source 所需的 query text。
@@ -17,7 +17,7 @@ project_query(source, query_text, query_result, projection_kind, options) -> Doc
 
 该接口形状是对象契约说明，不是 GTP Core syntax。
 
-[[projector-api-projection-kind]]
+[#projector-api-projection-kind.api, kind=rule, status=active, layer=sdk]
 === Projection kind
 
 Projection kind 必填。Projector 不使用 `prefer`、`auto`、`guess` 或 best-effort view selection。
@@ -43,14 +43,14 @@ Projection options 可以包含 focus、path variable、pattern source、budget�
 
 Projection options 不改变 Core grammar。它们只影响 Adapter 如何从 source query/result 生成 declared projection kind 的 Document。
 
-[[projector-api-diagnostics]]
+[#projector-api-diagnostics.diagnostic, kind=rule, status=active, layer=sdk]
 === Diagnostics
 
 Projector 遇到 projection mismatch 时必须返回 structured diagnostics。它不能静默选择另一个 projection kind，也不能把 mismatch 表示为空结果。
 
 Diagnostics 至少应能表达 missing projection kind、missing parameter、focus ambiguity、path unavailable、pattern unavailable、unsupported source feature 和 adapter loss。
 
-[[projector-api-output]]
+[#projector-api-output.api, kind=contract, status=active, layer=sdk]
 === Output
 
 Projector 输出 structured Document 或 diagnostics。Canonical GTP Core text 是 Document 的格式化表面。

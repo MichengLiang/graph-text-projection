@@ -1,4 +1,4 @@
-[[project-scope-and-layers]]
+[#project-scope-and-layers.boundary, kind=layer-map, status=active, layer=book]
 == 项目层位
 
 (((SDK Surface)))(((Conformance)))

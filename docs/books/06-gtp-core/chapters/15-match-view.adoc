@@ -1,3 +1,4 @@
+[.surface, kind=view, status=active, layer=core]
 == Match View
 
 `match` view 投影图模式和结果绑定。Declared `match` projection 适合 SPARQL `SELECT`、Cypher `MATCH ... RETURN` 和 motif 查询结果。

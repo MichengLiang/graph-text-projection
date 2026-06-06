@@ -1,9 +1,9 @@
-[[verification]]
+[#verification.verification, kind=chapter, status=active, layer=verification]
 == 验证方法
 
 GTP Core 的完成声明依赖验证。规范存在、formatter 能运行、样例能输出，都不能单独证明投影满足需求。
 
-[[verification-parser-round-trip]]
+[#verification-parser-round-trip.verification, kind=task, status=active, layer=verification]
 === Parser round-trip
 
 (((Parser round-trip)))
@@ -19,7 +19,7 @@ Round-trip 检查：
 * xref:core-semantics-statement-semantics[stmt reifies 关系, rel=verifies]；
 * xref:errors-completeness[meta、warning 和 error 表面, rel=verifies]。
 
-[[verification-adapter-fixture]]
+[#verification-adapter-fixture.verification, kind=task, status=active, layer=verification]
 === Adapter fixture
 
 Adapter fixture 验证 xref:projection-request[projection request, rel=verifies] 到 GTP Core 的映射。
@@ -32,7 +32,7 @@ Fixture 必须包含 xref:errors-completeness[错误与截断样例, rel=verifie
 
 Projection request fixture 至少包含 source、query text、projection kind、projection parameters、source result、expected GTP output 和 xref:errors-completeness-projection-diagnostics[expected diagnostics, rel=verifies]。
 
-[[verification-llm-extraction-evaluation]]
+[#verification-llm-extraction-evaluation.verification, kind=task, status=active, layer=verification]
 === 语言模型抽取评估
 
 (((Language model extraction evaluation)))
@@ -49,7 +49,7 @@ Projection request fixture 至少包含 source、query text、projection kind、
 
 评估把 GTP Core 与表格、JSON 或源结果格式进行比较。GTP 样本必须来自 declared projection kind。比较结果用于判断投影收益，不用于替代 parser 测试。
 
-[[verification-bad-data-diagnostics]]
+[#verification-bad-data-diagnostics.verification, kind=task, status=active, layer=verification]
 === Bad data diagnostics
 
 Bad data diagnostics 验证 xref:errors-completeness-error[错误表面, rel=verifies]。测试构造 missing ref、duplicate id、invalid edge surface、missing source 和 adapter loss。
@@ -60,7 +60,7 @@ Projection diagnostics fixture 覆盖 xref:errors-completeness-projection-diagno
 
 实现输出 xref:errors-completeness-core-codes[稳定错误码, rel=verifies]、message 和 where。
 
-[[verification-completion-judgment]]
+[#verification-completion-judgment.verification, kind=completion-rule, status=active, layer=verification]
 === 完成判断
 
 (((Conformance)))
