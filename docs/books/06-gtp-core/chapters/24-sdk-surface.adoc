@@ -1,7 +1,7 @@
 [[sdk-surface]]
 == SDK Surface
 
-GTP SDK 是开发者访问 GTP Core 和 Adapter 的公共表面。SDK 提供 parser、formatter、validator、diagnostics、<<projector-api,projector>>、<<structured-document-api,structured Document API>>、<<cli-and-fixtures,fixture support>> 和 <<language-bindings,language bindings>>。
+GTP SDK 是开发者访问 GTP Core 和 Adapter 的公共表面。SDK 提供 parser、formatter、validator、diagnostics、xref:projector-api[projector, rel=depends-on]、xref:structured-document-api[structured Document API, rel=depends-on]、xref:cli-and-fixtures[fixture support, rel=depends-on] 和 xref:language-bindings[language bindings, rel=depends-on]。
 
 SDK 不定义 Agent runtime、context packing、conversation-level evidence address、prompt wrapper、graph layout、query execution plan projection、database connection lifecycle 或 transaction retry policy。
 

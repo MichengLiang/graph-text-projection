@@ -26,7 +26,7 @@ RDF 1.2 Adapter 归档 IRI、blank node、literal、triple、triple term、reifi
 [[adapter-contract-fulfillment]]
 === Projection fulfillment responsibility
 
-Adapter 按 projection request 中声明的 projection kind 生成对应 view。Projection kind 与 view 的关系在 <<view-selection>> 和 <<projection-request>> 中定义。
+Adapter 按 projection request 中声明的 projection kind 生成对应 view。Projection kind 与 view 的关系在 xref:view-selection[rel=depends-on] 和 xref:projection-request[rel=depends-on] 中定义。
 
 节点邻域由 `profile` projection kind 表达。路径结果由 `path` projection kind 表达。局部网络由 `subgraph` projection kind 表达。模式匹配结果由 `match` projection kind 表达。普通记录由 `table` projection kind 表达。单值结果由 `scalar` projection kind 表达。
 
@@ -37,7 +37,7 @@ Adapter 不从裸 source result 或 `query text + source result` 猜测观察意
 [[adapter-contract-id-allocation]]
 === ID 分配职责
 
-Adapter 分配 view-local ID。ID 必须在 view 内唯一。Adapter 使用稳定顺序分配 ID，使相同输入在相同排序规则下产生相同输出。稳定性规则见 <<ordering-stability>>。
+Adapter 分配 view-local ID。ID 必须在 view 内唯一。Adapter 使用稳定顺序分配 ID，使相同输入在相同排序规则下产生相同输出。稳定性规则见 xref:ordering-stability[rel=depends-on]。
 
 Adapter 不把源系统内部 ID 直接当作 GTP Core ID。源系统内部 ID 可以出现在显示 term 或 property 中。
 
@@ -52,7 +52,7 @@ Adapter 不能把不完整投影伪装成完整结果。
 === 输出职责
 
 Adapter 输出必须包含 `source`。输出必须使用 GTP Core canonical surface。Adapter 不输出 Pretty Skin。
-Adapter 输出的 string、term、predicate、list、map 和 literal surface 必须满足 <<lexical-contract>>。源值包含会破坏行边界或结构分隔符的内容时，Adapter 负责选择合法 value surface。
+Adapter 输出的 string、term、predicate、list、map 和 literal surface 必须满足 xref:lexical-contract[rel=depends-on]。源值包含会破坏行边界或结构分隔符的内容时，Adapter 负责选择合法 value surface。
 
 Adapter 允许输出多个 view。每个 view 独立闭合，并拥有自己的 ID scope。
 

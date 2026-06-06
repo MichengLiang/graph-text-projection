@@ -20,7 +20,7 @@ CLI 不改变 Core semantics。CLI 输出的 Pretty Skin 或 human-readable repo
 [[cli-fixtures-fixture-input]]
 === Fixture input
 
-Adapter fixture 的输入边界是 <<projection-request,projection request>>。
+Adapter fixture 的输入边界是 xref:projection-request[projection request, rel=depends-on]。
 
 Fixture 至少应包含：
 

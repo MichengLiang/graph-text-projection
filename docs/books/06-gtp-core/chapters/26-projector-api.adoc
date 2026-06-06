@@ -1,7 +1,7 @@
 [[projector-api]]
 == Projector API
 
-Projector API 把 <<projection-request,projection request>> 投影为 GTP Core Document。它是 SDK 面向 Adapter 使用者的主要入口。
+Projector API 把 xref:projection-request[projection request, rel=depends-on] 投影为 GTP Core Document。它是 SDK 面向 Adapter 使用者的主要入口。
 
 [[projector-api-input]]
 === Input contract

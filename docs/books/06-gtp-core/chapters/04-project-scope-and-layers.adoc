@@ -5,25 +5,25 @@
 
 === GTP Core language
 
-GTP Core language 定义 canonical text surface。它规定 <<document-structure,document structure>>、<<lexical-contract,lexical contract>>、statement、view、ID scope、<<core-semantics,Core semantics>>、error、warning、meta 和 <<ordering-stability,ordering stability>>。
+GTP Core language 定义 canonical text surface。它规定 xref:document-structure[document structure, rel=depends-on]、xref:lexical-contract[lexical contract, rel=depends-on]、statement、view、ID scope、xref:core-semantics[Core semantics, rel=depends-on]、error、warning、meta 和 xref:ordering-stability[ordering stability, rel=depends-on]。
 
 GTP Core document 从 `source` 声明开始。Projection request、query text、tool call metadata、observation intent、conversation state 和 prompt wrapper 不属于 Core document body。
 
 === Projection request and Adapter contract
 
-<<projection-request,Projection request>> 是 Adapter 执行投影的输入对象。它包含 source、source result、declared projection kind，以及 projection kind 所需的 query text 或其他 source-specific materials。
+xref:projection-request[Projection request, rel=depends-on] 是 Adapter 执行投影的输入对象。它包含 source、source result、declared projection kind，以及 projection kind 所需的 query text 或其他 source-specific materials。
 
-<<adapter-contract,Adapter>> 读取 projection request，按源系统规则归档源对象，验证 declared projection kind 是否被 query text、source result 和 projection parameters 支撑，并输出 GTP Core Document 或 diagnostics。Adapter 不从裸 source result 中猜测观察意图。
+xref:adapter-contract[Adapter, rel=depends-on] 读取 projection request，按源系统规则归档源对象，验证 declared projection kind 是否被 query text、source result 和 projection parameters 支撑，并输出 GTP Core Document 或 diagnostics。Adapter 不从裸 source result 中猜测观察意图。
 
 === SDK/API layer
 
-<<sdk-surface,SDK/API layer>> 是开发者访问 GTP Core 和 Adapter 的公共表面。它提供 parser、formatter、validator、<<structured-document-api,structured Document API>>、diagnostics API、<<projector-api,projector API>>、<<cli-and-fixtures,fixture support>> 和 <<language-bindings,language bindings>>。
+xref:sdk-surface[SDK/API layer, rel=depends-on] 是开发者访问 GTP Core 和 Adapter 的公共表面。它提供 parser、formatter、validator、xref:structured-document-api[structured Document API, rel=depends-on]、diagnostics API、xref:projector-api[projector API, rel=depends-on]、xref:cli-and-fixtures[fixture support, rel=depends-on] 和 xref:language-bindings[language bindings, rel=depends-on]。
 
 SDK/API layer 不改变 GTP Core canonical surface。它可以把 GTP Core text 解析为结构化 Document，也可以把合法 Document 格式化为 canonical text。
 
 === Verification and conformance layer
 
-<<verification,Verification and conformance layer>> 验证实现是否满足规范。它覆盖 parser round-trip、projection request fixtures、adapter fixtures、diagnostics fixtures、snapshot stability 和 language model extraction evaluation。
+xref:verification[Verification and conformance layer, rel=depends-on] 验证实现是否满足规范。它覆盖 parser round-trip、projection request fixtures、adapter fixtures、diagnostics fixtures、snapshot stability 和 language model extraction evaluation。
 
 同一 source、query text、source result、projection kind 和 projection options 应产生稳定 GTP output。
 

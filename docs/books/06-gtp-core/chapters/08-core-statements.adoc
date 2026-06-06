@@ -29,7 +29,7 @@ prefix ex = <http://example.org/>
 ----
 
 使用 QName 表面时，对应 prefix 必须可解释。Prefix 声明只定义显示展开关系，不改变源数据。
-Prefix reference 的词法边界和未声明 prefix 的错误语义见 <<lexical-contract>>。
+Prefix reference 的词法边界和未声明 prefix 的错误语义见 xref:lexical-contract[rel=uses-syntax-from]。
 
 [[core-statements-node]]
 === `node`
@@ -54,7 +54,7 @@ edge E1: N1 -[ex:knows]-> N2
 ----
 
 `E1` 是当前 view 中的局部关系 ID。`N1` 是 source。`ex:knows` 是 predicate 或 relationship type。`N2` 是 target。`->` 是唯一 directed edge canonical surface。
-Predicate 的边界由 `-[` 与 `]->` 定界；完整规则见 <<lexical-contract>>。
+Predicate 的边界由 `-[` 与 `]->` 定界；完整规则见 xref:lexical-contract[rel=uses-syntax-from]。
 
 GTP Core 不使用反向 edge 表面表达同一关系。入边仍按真实方向书写，并由 view section 说明它相对于 focus node 的位置。
 
@@ -85,7 +85,7 @@ prop S1 ex:confidence = 0.93
 ----
 
 `prop` 的第一个参数是 owner。Owner 是 node、edge、statement、view 或 result 的局部 ID。属性归属由 owner ID 决定，不由缩进或相邻语句决定。
-`prop` value 的边界由 ` = ` 后的位置和行尾决定；row binding 中的 value 分隔规则见 <<lexical-contract>>。
+`prop` value 的边界由 ` = ` 后的位置和行尾决定；row binding 中的 value 分隔规则见 xref:lexical-contract[rel=uses-syntax-from]。
 
 [[core-statements-meta]]
 === `meta`
@@ -99,7 +99,7 @@ meta out.count = 327
 meta out.shown = 50
 ----
 
-`meta` 不是数据源事实。它描述投影结果本身的状态。消费者必须把 `meta result.complete = false` 解释为结果不完整，而不是图中存在一个名为 `result.complete` 的属性。完整性键的解释规则见 <<errors-completeness>>。
+`meta` 不是数据源事实。它描述投影结果本身的状态。消费者必须把 `meta result.complete = false` 解释为结果不完整，而不是图中存在一个名为 `result.complete` 的属性。完整性键的解释规则见 xref:errors-completeness[rel=depends-on]。
 
 [[core-statements-warning]]
 === `warning`

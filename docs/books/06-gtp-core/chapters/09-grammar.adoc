@@ -1,7 +1,7 @@
 [[grammar]]
 == 文法
 
-本章给出 GTP Core 的抽象文法。文法用于实现 parser 和 formatter；解释规则仍由对象章节和语义章节定义。`Term`、`Predicate`、`Value` 和 `String` 的文本边界由 <<lexical-contract>> 定义。
+本章给出 GTP Core 的抽象文法。文法用于实现 parser 和 formatter；解释规则仍由对象章节和语义章节定义。`Term`、`Predicate`、`Value` 和 `String` 的文本边界由 xref:lexical-contract[rel=uses-syntax-from] 定义。
 
 [source,text]
 ----
