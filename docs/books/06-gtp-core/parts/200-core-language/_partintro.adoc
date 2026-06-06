@@ -1,0 +1,1 @@
+本部定义 GTP Core canonical surface、词法、语句、文法、语义、view、错误和完整性表面。

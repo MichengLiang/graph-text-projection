@@ -1,0 +1,1 @@
+本部定义 GTP SDK 的公共对象、Document API、Projector API、diagnostics API、语言绑定、CLI 和 fixture support。

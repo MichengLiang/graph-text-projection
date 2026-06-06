@@ -19,87 +19,87 @@ include::frontmatter/preface.adoc[]
 = 第一部：问题世界与对象边界
 
 [partintro]
-本部定义 GTP 的问题世界、消费者、当前对象、非目标、设计纪律和项目层位。
+include::parts/100-problem-world-and-boundary/_partintro.adoc[]
 
-include::chapters/01-problem-world.adoc[]
+include::parts/100-problem-world-and-boundary/010-problem-world.adoc[]
 
-include::chapters/02-object-and-nongoals.adoc[]
+include::parts/100-problem-world-and-boundary/020-object-and-nongoals.adoc[]
 
-include::chapters/03-design-discipline.adoc[]
+include::parts/100-problem-world-and-boundary/030-design-discipline.adoc[]
 
-include::chapters/04-project-scope-and-layers.adoc[]
+include::parts/100-problem-world-and-boundary/040-project-scope-and-layers.adoc[]
 
 = 第二部：GTP Core 语言规范
 
 [partintro]
-本部定义 GTP Core canonical surface、词法、语句、文法、语义、view、错误和完整性表面。
+include::parts/200-core-language/_partintro.adoc[]
 
-include::chapters/05-document-structure.adoc[]
+include::parts/200-core-language/010-document-structure.adoc[]
 
-include::chapters/06-lexical-values.adoc[]
+include::parts/200-core-language/020-lexical-values.adoc[]
 
-include::chapters/07-lexical-contract.adoc[]
+include::parts/200-core-language/030-lexical-contract.adoc[]
 
-include::chapters/08-core-statements.adoc[]
+include::parts/200-core-language/040-core-statements.adoc[]
 
-include::chapters/09-grammar.adoc[]
+include::parts/200-core-language/050-grammar.adoc[]
 
-include::chapters/10-core-semantics.adoc[]
+include::parts/200-core-language/060-core-semantics.adoc[]
 
-include::chapters/11-view-selection.adoc[]
+include::parts/200-core-language/070-view-selection.adoc[]
 
-include::chapters/12-profile-view.adoc[]
+include::parts/200-core-language/080-profile-view.adoc[]
 
-include::chapters/13-path-view.adoc[]
+include::parts/200-core-language/090-path-view.adoc[]
 
-include::chapters/14-subgraph-view.adoc[]
+include::parts/200-core-language/100-subgraph-view.adoc[]
 
-include::chapters/15-match-view.adoc[]
+include::parts/200-core-language/110-match-view.adoc[]
 
-include::chapters/16-table-scalar-view.adoc[]
+include::parts/200-core-language/120-table-scalar-view.adoc[]
 
-include::chapters/17-errors-completeness.adoc[]
+include::parts/200-core-language/130-errors-completeness.adoc[]
 
-include::chapters/18-ordering-stability.adoc[]
+include::parts/200-core-language/140-ordering-stability.adoc[]
 
 = 第三部：投影请求与 Adapter 合约
 
 [partintro]
-本部定义 projection request、projection kind、Adapter 输入职责和 source-specific projection rules。
+include::parts/300-projection-request-and-adapters/_partintro.adoc[]
 
-include::chapters/19-projection-request.adoc[]
+include::parts/300-projection-request-and-adapters/010-projection-request.adoc[]
 
-include::chapters/20-adapter-contract.adoc[]
+include::parts/300-projection-request-and-adapters/020-adapter-contract.adoc[]
 
-include::chapters/21-neo4j-adapter.adoc[]
+include::parts/300-projection-request-and-adapters/030-neo4j-adapter.adoc[]
 
-include::chapters/22-rdf12-adapter.adoc[]
+include::parts/300-projection-request-and-adapters/040-rdf12-adapter.adoc[]
 
-include::chapters/23-sparql12-adapter.adoc[]
+include::parts/300-projection-request-and-adapters/050-sparql12-adapter.adoc[]
 
 = 第四部：SDK 与开发者体验合约
 
 [partintro]
-本部定义 GTP SDK 的公共对象、Document API、Projector API、diagnostics API、语言绑定、CLI 和 fixture support。
+include::parts/400-sdk-and-developer-contract/_partintro.adoc[]
 
-include::chapters/24-sdk-surface.adoc[]
+include::parts/400-sdk-and-developer-contract/010-sdk-surface.adoc[]
 
-include::chapters/25-document-api.adoc[]
+include::parts/400-sdk-and-developer-contract/020-document-api.adoc[]
 
-include::chapters/26-projector-api.adoc[]
+include::parts/400-sdk-and-developer-contract/030-projector-api.adoc[]
 
-include::chapters/27-language-bindings.adoc[]
+include::parts/400-sdk-and-developer-contract/040-language-bindings.adoc[]
 
-include::chapters/28-cli-and-fixtures.adoc[]
+include::parts/400-sdk-and-developer-contract/050-cli-and-fixtures.adoc[]
 
 = 第五部：验证、示例与发布边界
 
 [partintro]
-本部定义 conformance、fixture、LLM extraction evaluation、end-to-end examples、project identity 和 adjacent objects。
+include::parts/500-verification-examples-and-publishing-boundary/_partintro.adoc[]
 
-include::chapters/29-verification.adoc[]
+include::parts/500-verification-examples-and-publishing-boundary/010-verification.adoc[]
 
-include::chapters/30-end-to-end-examples.adoc[]
+include::parts/500-verification-examples-and-publishing-boundary/020-end-to-end-examples.adoc[]
 
 [glossary]
 include::backmatter/glossary.adoc[]

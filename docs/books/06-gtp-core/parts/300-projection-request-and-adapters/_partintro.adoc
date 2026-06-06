@@ -1,0 +1,1 @@
+本部定义 projection request、projection kind、Adapter 输入职责和 source-specific projection rules。

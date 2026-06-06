@@ -1,0 +1,1 @@
+本部定义 conformance、fixture、LLM extraction evaluation、end-to-end examples、project identity 和 adjacent objects。
